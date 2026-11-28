@@ -1,26 +1,27 @@
-# Contribuer
+# Contributing
 
-Toute contribution est bienvenue : une faute relevée, une question qui révèle
-une ambiguïté, une mise en œuvre dans un autre langage, un format nouveau.
+Every contribution is welcome: a typo noticed, a question that reveals an
+ambiguity, an implementation in another language, a new format.
 
-## Par où commencer
+## Where to start
 
-| Vous voulez | Faites |
+| You want to | Do this |
 | --- | --- |
-| Poser une question, signaler une ambiguïté | Ouvrez un ticket. Une règle que deux personnes lisent différemment est un défaut. |
-| Corriger une faute ou préciser une phrase | Une demande de fusion. Un mainteneur suffit. |
-| Ajouter un code de vocabulaire | Une demande de fusion motivée : ce que le code désigne, qui en a besoin, son libellé en français et en arabe. |
-| Faire évoluer un format, en proposer un nouveau, toucher au socle | Une proposition : [la méthode](process/README.md). Commencez par une discussion. |
-| Signaler un défaut de sécurité | **Pas en public** : [SECURITY.md](SECURITY.md). |
-| Annoncer votre mise en œuvre | Ajoutez-la à [registry/implementations.json](registry/implementations.json). |
-| Réserver un préfixe d'extension | Ajoutez-le à [registry/vendors.json](registry/vendors.json). |
+| Ask a question, report an ambiguity | Open an issue. A rule that two people read differently is a defect. |
+| Fix a typo or make a sentence precise | A pull request. One maintainer is enough. |
+| Add a vocabulary code | A pull request with reasons: what the code designates, who needs it, its label in English and in Arabic. |
+| Evolve a format, propose a new one, touch the core | A proposal: [the process](process/README.md). Start with a discussion. |
+| Report a security defect | **Not in public**: [SECURITY.md](SECURITY.md). |
+| Announce your implementation | Add it to [registry/implementations.json](registry/implementations.json). |
+| Reserve an extension prefix | Add it to [registry/vendors.json](registry/vendors.json). |
 
-## Les règles d'une demande de fusion
+## The rules of a pull request
 
-1. **La spécification, les schémas, les exemples et les tests changent
-   ensemble.** Une règle sans test n'entre pas ; un test sans règle non plus.
-2. **Les exemples se reconstruisent à l'octet près**, avec la version de Node
-   de l'intégration continue (24). Après un changement :
+1. **The specification, the schemas, the examples and the tests change
+   together.** A rule without a test does not enter; neither does a test
+   without a rule.
+2. **The examples rebuild to the byte**, with the version of Node of the
+   continuous integration (24). After a change:
 
    ```sh
    cd impl/js
@@ -29,27 +30,27 @@ une ambiguïté, une mise en œuvre dans un autre langage, un format nouveau.
    pnpm test
    ```
 
-   Si un fichier d'exemple change, dites pourquoi dans la demande.
-3. **Chaque règle qui s'appuie sur la loi cite le texte et l'article**, lus à
-   la source et non dans un résumé. Ce qui n'a pas pu être vérifié est dit.
-4. **Aucune donnée réelle.** Les personnes, les entreprises et les numéros des
-   exemples sont inventés.
-5. **Aucune clé privée**, hormis les clés d'essai des exemples, nommées
+   If an example file changes, say why in the pull request.
+3. **Each rule that rests on the law cites the text and the article**, read at
+   the source and not in a summary. What could not be checked is said.
+4. **No real data.** The people, the companies and the numbers of the examples
+   are invented.
+5. **No private key**, except the test keys of the examples, named
    `*.test-key.json`.
-6. **Chaque commit porte une ligne `Signed-off-by`** (`git commit -s`) : vous
-   attestez que vous avez le droit d'apporter ce que vous apportez
+6. **Each commit bears a line `Signed-off-by`** (`git commit -s`): you certify
+   that you have the right to bring what you bring
    ([GOVERNANCE.md](GOVERNANCE.md), section 6).
 
-## La langue
+## Language
 
-La spécification est écrite en français. Les identifiants (noms de champs,
-codes, types) sont en anglais, en ASCII, pour être les mêmes dans tous les
-langages. Les libellés des vocabulaires sont en français et en arabe.
+The specification is written in English. Identifiers (field names, codes,
+types) are in English, in ASCII, so that they are the same in every programming
+language. Vocabulary labels are in English and in Arabic.
 
-Une traduction de la spécification est bienvenue. En cas d'écart, le texte
-français fait foi.
+An Arabic translation of the documents is welcome. Where the two differ, the
+English text prevails.
 
-## Le ton
+## Tone
 
-On discute des textes, pas des personnes. On répond aux objections par écrit.
-On dit ce qu'on n'a pas vérifié.
+We discuss texts, not people. We answer objections in writing. We say what we
+did not check.

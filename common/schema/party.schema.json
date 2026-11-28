@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aos:common:0.1:party",
+  "title": "common party 0.1: a company or an organisation, as a format names it",
+  "description": "A legal entity or a registered sole trader: anything that holds registration numbers. Enough to know which one is meant (its name, its country, its numbers), and what several formats need of it: its legal form, its address, its activity in words, how to reach it. The issuer of a segment of the core is a party. A consumer is not a party (a person), nor is an administration that issues a document (the issuing body of a document). A format names a company by a party and never copies its company card (.firm); the card itself is a party with the fields of its own.",
+  "type": "object",
+  "required": [
+    "name",
+    "country",
+    "identifiers"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The legal name, as registered, in the script of the register: in Latin script when the register gives one, in Arabic when that is the only name registered"
+    },
+    "nameAr": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The Arabic name, when `name` is in Latin script and the register also gives an Arabic one"
+    },
+    "legalForm": {
+      "type": "string",
+      "minLength": 1,
+      "description": "As written in the register: SARL, EURL, SPA… (not checked against a list in this version)"
+    },
+    "country": {
+      "$ref": "urn:aos:common:0.1:types#/$defs/country",
+      "description": "The country where it is registered"
+    },
+    "identifiers": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "urn:aos:common:0.1:identifier"
+      },
+      "description": "Its numbers: dz:nif, dz:nis, dz:rc… (registry/identifier-schemes.json). At least one"
+    },
+    "address": {
+      "$ref": "urn:aos:common:0.1:address",
+      "description": "For a company, its registered office"
+    },
+    "activity": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The nature of its activity, in words"
+    },
+    "activityAr": {
+      "type": "string",
+      "minLength": 1
+    },
+    "contact": {
+      "$ref": "urn:aos:common:0.1:contact"
+    }
+  }
+}

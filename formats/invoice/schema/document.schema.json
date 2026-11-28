@@ -1,0 +1,502 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aos:format:invoice:0.1:document",
+  "title": "invoice.document 0.1: one commercial document of décret exécutif n° 05-468, or a credit note",
+  "description": "What the document says: its kind and number, the seller, the buyer, the lines, the charges and reductions, the taxes, the totals and how it is paid. This schema says what is well formed. Whether every mention the law asks for is there is said by the reader's checks (formats/invoice/README.md, 5), each with its article: a missing mention is reported, not hidden in a schema error.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "version",
+    "kind",
+    "number",
+    "issuedOn",
+    "currency",
+    "seller",
+    "buyer",
+    "lines",
+    "totals"
+  ],
+  "properties": {
+    "type": {
+      "const": "invoice.document"
+    },
+    "version": {
+      "const": "0.1"
+    },
+    "salt": {
+      "$ref": "urn:aos:common:0.1:types#/$defs/salt",
+      "description": "A random string that states nothing (urn:aos:common:0.1:types#/$defs/salt). Withholding is not a use of this format, and a salt is seldom needed (formats/invoice/README.md, 3)"
+    },
+    "kind": {
+      "enum": [
+        "invoice",
+        "summary-invoice",
+        "delivery-note",
+        "credit-note"
+      ],
+      "description": "invoice: décret 05-468, art. 2 to 11. summary-invoice: art. 17. delivery-note: art. 14 to 16. credit-note: not defined by a text read (formats/invoice/README.md, 2.3)"
+    },
+    "number": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "The sequence number of the document in the seller's uninterrupted and chronological series (décret 05-468, art. 3 and 10)"
+    },
+    "issuedOn": {
+      "$ref": "urn:aos:common:0.1:types#/$defs/date"
+    },
+    "currency": {
+      "$ref": "urn:aos:common:0.1:types#/$defs/currency"
+    },
+    "seller": {
+      "$ref": "#/$defs/seller"
+    },
+    "buyer": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/businessBuyer"
+        },
+        {
+          "$ref": "#/$defs/consumerBuyer"
+        }
+      ]
+    },
+    "lines": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/line"
+      }
+    },
+    "charges": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/charge"
+      },
+      "description": "What the seller adds to the lines when it is not in a unit price: transport (art. 7), price supplements (art. 8), deposits on returnable packaging and costs advanced for a third party (art. 9)"
+    },
+    "allowances": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/allowance"
+      },
+      "description": "Reductions on the whole document, determined at the sale (art. 5 and 6)"
+    },
+    "taxes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/tax"
+      },
+      "description": "One entry per tax and rate: its nature, its rate, its base and its amount (art. 3; VAT shown apart, code des taxes sur le chiffre d'affaires, art. 64)"
+    },
+    "totals": {
+      "$ref": "#/$defs/totals"
+    },
+    "payment": {
+      "$ref": "#/$defs/payment"
+    },
+    "credits": {
+      "$ref": "urn:aos:common:0.1:reference",
+      "description": "For a credit note: the invoice it reduces"
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1,
+      "description": "For a credit note: why the amount is reduced"
+    },
+    "month": {
+      "$ref": "urn:aos:common:0.1:types#/$defs/month",
+      "description": "For a summary invoice: the month it sums up (art. 17)"
+    },
+    "deliveryNotes": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:aos:common:0.1:reference"
+      },
+      "description": "For a summary invoice: the numbers and dates of the delivery notes it sums up (art. 17)"
+    },
+    "authorisation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "number",
+        "date"
+      ],
+      "properties": {
+        "number": {
+          "type": "string",
+          "minLength": 1
+        },
+        "date": {
+          "$ref": "urn:aos:common:0.1:types#/$defs/date"
+        }
+      },
+      "description": "For a delivery note: the decision of the commerce administration that authorises it (art. 15 and 16)"
+    },
+    "carrier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "person"
+      ],
+      "description": "For a delivery note: who delivers, with the number of the identity card among the person's identifiers, as dz:cni (art. 15)",
+      "properties": {
+        "person": {
+          "$ref": "urn:aos:common:0.1:person"
+        }
+      }
+    },
+    "orderReference": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The buyer's order, when there is one. Not a mention of the decree"
+    }
+  },
+  "$defs": {
+    "seller": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "party"
+      ],
+      "description": "The seller: a common party, which carries the mentions of art. 3, 1° (name or company name, legal form, numbers, address, nature of the activity, telephone, fax, e-mail), and beside it what an invoice alone asks",
+      "properties": {
+        "party": {
+          "$ref": "urn:aos:common:0.1:party"
+        },
+        "person": {
+          "$ref": "urn:aos:common:0.1:person",
+          "description": "When the seller is a natural person: surname and given names (art. 3, 1°)"
+        },
+        "capital": {
+          "$ref": "urn:aos:common:0.1:money",
+          "description": "The share capital, when there is one (art. 3, 1°)"
+        },
+        "taxRegime": {
+          "enum": [
+            "normal",
+            "ifu"
+          ],
+          "description": "ifu: the seller is under the impôt forfaitaire unique and may not mention VAT (code des taxes sur le chiffre d'affaires, art. 64)"
+        }
+      }
+    },
+    "businessBuyer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "party"
+      ],
+      "description": "A buyer that is a trader: a common party, which carries the mentions of art. 3, 2°",
+      "properties": {
+        "kind": {
+          "const": "business"
+        },
+        "party": {
+          "$ref": "urn:aos:common:0.1:party"
+        },
+        "person": {
+          "$ref": "urn:aos:common:0.1:person",
+          "description": "When the buyer is a natural person trading: surname and given names (art. 3, 2°)"
+        },
+        "vatExempt": {
+          "type": "boolean",
+          "description": "The buyer is exempt from VAT: the VAT is then not mentioned (art. 3, 1°)"
+        }
+      }
+    },
+    "consumerBuyer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "person"
+      ],
+      "properties": {
+        "kind": {
+          "const": "consumer"
+        },
+        "person": {
+          "$ref": "urn:aos:common:0.1:person",
+          "description": "Only the surname and the given names are asked (art. 3, last paragraph)"
+        },
+        "address": {
+          "$ref": "urn:aos:common:0.1:address"
+        }
+      }
+    },
+    "line": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "designation",
+        "quantity",
+        "unitPrice",
+        "amount"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "nature": {
+          "enum": [
+            "goods",
+            "service"
+          ]
+        },
+        "designation": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The name of the goods or the service (art. 3, 1°)"
+        },
+        "designationAr": {
+          "type": "string",
+          "minLength": 1
+        },
+        "productId": {
+          "$ref": "urn:aos:common:0.1:identifier",
+          "description": "A number of the goods when there is one: gs1:gtin for the number under a barcode. Not a mention of the decree"
+        },
+        "quantity": {
+          "$ref": "urn:aos:common:0.1:types#/$defs/decimal"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "description": "What the quantity counts: day, hour, kg, piece"
+        },
+        "unitPrice": {
+          "$ref": "urn:aos:common:0.1:types#/$defs/decimal",
+          "description": "Excluding taxes (art. 3, 1°)"
+        },
+        "allowances": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/lineAllowance"
+          }
+        },
+        "amount": {
+          "$ref": "urn:aos:common:0.1:types#/$defs/decimal",
+          "description": "Excluding taxes: quantity times unit price, less the reductions of the line, rounded as section 6 of the README says"
+        },
+        "vatRate": {
+          "oneOf": [
+            {
+              "$ref": "urn:aos:common:0.1:types#/$defs/percent"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The rate of VAT, or null when the line bears none"
+        },
+        "vatExemption": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Why a line bears no VAT, in words"
+        }
+      }
+    },
+    "lineAllowance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "amount"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "remise",
+            "rabais",
+            "ristourne"
+          ],
+          "description": "The three reductions of décret 05-468, art. 6"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "amount": {
+          "$ref": "urn:aos:common:0.1:types#/$defs/decimal"
+        }
+      }
+    },
+    "allowance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "amount",
+        "vatRate"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "remise",
+            "rabais",
+            "ristourne"
+          ]
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "amount": {
+          "$ref": "urn:aos:common:0.1:types#/$defs/decimal"
+        },
+        "vatRate": {
+          "oneOf": [
+            {
+              "$ref": "urn:aos:common:0.1:types#/$defs/percent"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The rate of the lines it reduces"
+        }
+      }
+    },
+    "charge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "label",
+        "amount",
+        "vatRate"
+      ],
+      "properties": {
+        "kind": {
+          "$ref": "urn:aos:common:0.1:types#/$defs/code",
+          "description": "A code of vocab/charge-kinds.json. transport: art. 7. interest, commission, brokerage, insurance: price supplements of art. 8. packaging-deposit, disbursement (costs advanced for a third party): art. 9"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "amount": {
+          "$ref": "urn:aos:common:0.1:types#/$defs/decimal"
+        },
+        "vatRate": {
+          "oneOf": [
+            {
+              "$ref": "urn:aos:common:0.1:types#/$defs/percent"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "tax": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "rate",
+        "base",
+        "amount"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "vat",
+            "other"
+          ]
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The nature of the tax, in words; required for \"other\""
+        },
+        "rate": {
+          "$ref": "urn:aos:common:0.1:types#/$defs/percent"
+        },
+        "base": {
+          "$ref": "urn:aos:common:0.1:types#/$defs/decimal"
+        },
+        "amount": {
+          "$ref": "urn:aos:common:0.1:types#/$defs/decimal"
+        }
+      },
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "other"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "label"
+        ]
+      }
+    },
+    "totals": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "excludingTax",
+        "tax",
+        "includingTax"
+      ],
+      "properties": {
+        "excludingTax": {
+          "$ref": "urn:aos:common:0.1:types#/$defs/decimal",
+          "description": "Total price excluding taxes (art. 3, 1°)"
+        },
+        "tax": {
+          "$ref": "urn:aos:common:0.1:types#/$defs/decimal"
+        },
+        "includingTax": {
+          "$ref": "urn:aos:common:0.1:types#/$defs/decimal",
+          "description": "Total price including all taxes, in figures (art. 3, 1°)"
+        },
+        "inWords": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The total including taxes in words (art. 3, 1°), in Latin script"
+        },
+        "inWordsAr": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The same in Arabic. The decree names no language: one of the two is given, or both"
+        }
+      }
+    },
+    "payment": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "method": {
+          "$ref": "urn:aos:common:0.1:types#/$defs/code",
+          "description": "A code of vocab/payment-methods.json. The method of payment (art. 3, 1°). The non-cash means are those of décret exécutif n° 15-153"
+        },
+        "dueOn": {
+          "$ref": "urn:aos:common:0.1:types#/$defs/date",
+          "description": "The date of settlement (art. 3, 1°)"
+        },
+        "account": {
+          "$ref": "urn:aos:common:0.1:bank-account",
+          "description": "The account to pay. A reader compares it with the seller's sealed company card (.firm)"
+        },
+        "terms": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

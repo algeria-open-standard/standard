@@ -4,3 +4,16 @@ node_modules/
 # a private key never enters the repository: only the test keys of the examples do
 key.json
 *.key.json
+# official texts are downloaded copies: only their index (README.md) and extracts are kept
+sources/**/*.pdf
+sources/**/*.txt
+sources/**/*.png
+# the texts read for the standard are indexed in sources/*/README.md; the files themselves stay out of git
+sources/**/*.pdf
+sources/**/*.png
+sources/**/*.jpg
+sources/**/*.zip
+sources/**/*.doc
+sources/**/*.docx
+sources/**/*.xls
+sources/**/*.xlsx

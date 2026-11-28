@@ -1,0 +1,85 @@
+{
+  "about": "The kinds of a document that a reference names (common/schema/reference.schema.json): what an entry of the books rests on (loi n° 07-11, art. 17 and 18), the invoice a credit note reduces, the delivery notes a summary invoice sums up. A reference names the document; it does not copy it. The kinds of .invoice are among them, under the same codes. The Arabic labels were not compared with an Arabic edition.",
+  "version": "0.1",
+  "codes": [
+    {
+      "code": "invoice",
+      "label": {
+        "en": "Invoice",
+        "ar": "فاتورة"
+      },
+      "note": "Named by its number and the identifiers of its issuer (the seller): an .invoice of that seller with that number is the document"
+    },
+    {
+      "code": "credit-note",
+      "label": {
+        "en": "Credit note",
+        "ar": "فاتورة إلغاء"
+      }
+    },
+    {
+      "code": "summary-invoice",
+      "label": {
+        "en": "Summary invoice",
+        "ar": "فاتورة إجمالية"
+      }
+    },
+    {
+      "code": "delivery-note",
+      "label": {
+        "en": "Delivery note",
+        "ar": "وصل تسليم"
+      }
+    },
+    {
+      "code": "payroll-statement",
+      "label": {
+        "en": "Payroll statement of the period",
+        "ar": "كشف الأجور للفترة"
+      },
+      "note": "The summary of the payslips of a period, from which the payroll entries are drawn"
+    },
+    {
+      "code": "bank-statement",
+      "label": {
+        "en": "Bank statement",
+        "ar": "كشف حساب بنكي"
+      }
+    },
+    {
+      "code": "receipt",
+      "label": {
+        "en": "Receipt",
+        "ar": "وصل"
+      }
+    },
+    {
+      "code": "tax-return",
+      "label": {
+        "en": "Tax or social return",
+        "ar": "تصريح جبائي أو اجتماعي"
+      }
+    },
+    {
+      "code": "contract",
+      "label": {
+        "en": "Contract",
+        "ar": "عقد"
+      }
+    },
+    {
+      "code": "internal",
+      "label": {
+        "en": "Internal document (adjustment, closing, accountant's working paper)",
+        "ar": "وثيقة داخلية"
+      }
+    },
+    {
+      "code": "other",
+      "label": {
+        "en": "Other document",
+        "ar": "وثيقة أخرى"
+      }
+    }
+  ]
+}

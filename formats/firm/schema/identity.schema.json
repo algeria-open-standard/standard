@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aos:format:firm:0.1:identity",
+  "title": "firm.identity 0.1: who the company is",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "version",
+    "asOf",
+    "company",
+    "status"
+  ],
+  "properties": {
+    "type": {
+      "const": "firm.identity"
+    },
+    "version": {
+      "const": "0.1"
+    },
+    "salt": {
+      "$ref": "urn:aos:common:0.1:types#/$defs/salt",
+      "description": "A random string that states nothing (urn:aos:common:0.1:types#/$defs/salt). A writer SHOULD give one to a part the company may withhold, the bank part first (formats/firm/README.md, 2.3)"
+    },
+    "asOf": {
+      "$ref": "urn:aos:common:0.1:types#/$defs/date",
+      "description": "The day on which what follows was true. A card is a statement at a date"
+    },
+    "company": {
+      "description": "The company the card is about. A card always gives its registered office",
+      "allOf": [
+        {
+          "$ref": "urn:aos:common:0.1:party"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "address": true
+          },
+          "required": [
+            "address"
+          ]
+        }
+      ]
+    },
+    "tradeName": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The name it trades under, when it differs"
+    },
+    "establishments": {
+      "type": "array",
+      "description": "Places of business other than the registered office",
+      "items": {
+        "type": "object",
+        "required": [
+          "address"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "address": {
+            "$ref": "urn:aos:common:0.1:address"
+          },
+          "identifiers": {
+            "type": "array",
+            "items": {
+              "$ref": "urn:aos:common:0.1:identifier"
+            },
+            "description": "For example the NIS of the establishment: the 15 digits of the head office and 3 more"
+          }
+        }
+      }
+    },
+    "incorporatedOn": {
+      "$ref": "urn:aos:common:0.1:types#/$defs/date"
+    },
+    "capital": {
+      "$ref": "urn:aos:common:0.1:money"
+    },
+    "status": {
+      "enum": [
+        "active",
+        "ceased"
+      ]
+    },
+    "ceasedOn": {
+      "$ref": "urn:aos:common:0.1:types#/$defs/date"
+    }
+  },
+  "description": "The company is a common party (urn:aos:common:0.1:party): `name` is the name as registered (dénomination sociale), `address` the registered office, and its activity in words and its contact are those of the party. What only a card says of a company sits beside it: its trade name, its other establishments, the day it was incorporated, its capital, whether it still exists.",
+  "if": {
+    "properties": {
+      "status": {
+        "const": "ceased"
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "ceasedOn": true
+    },
+    "required": [
+      "ceasedOn"
+    ]
+  }
+}

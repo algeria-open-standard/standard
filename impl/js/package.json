@@ -1,8 +1,8 @@
 {
   "name": "aos-reference",
   "private": true,
-  "version": "0.1.0",
-  "description": "Reference implementation of the Algeria Open Standard: the container, the seals, the chain, the format .hr. It exists to prove the specification and to give test vectors, not to be the fastest.",
+  "version": "0.3.0",
+  "description": "Reference implementation of the Algeria Open Standard: the container, the seals and their time, the chain, the formats .hr, .firm, .books and .invoice. It exists to prove the specification and to give test vectors, not to be the fastest.",
   "type": "module",
   "engines": {
     "node": ">=22.2"
@@ -12,7 +12,7 @@
   },
   "scripts": {
     "test": "node --test \"test/*.test.mjs\"",
-    "examples": "node ../../formats/hr/examples/build.mjs"
+    "examples": "node ../../formats/hr/examples/build.mjs && node ../../formats/firm/examples/build.mjs && node ../../formats/books/examples/build.mjs && node ../../formats/invoice/examples/build.mjs"
   },
   "devDependencies": {
     "ajv": "^8.17.1",

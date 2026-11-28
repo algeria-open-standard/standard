@@ -1,0 +1,1121 @@
+{
+  "about": "Every finding a reader of the standard can report: the core, the seals and their time, trust, the common building blocks, and each format. A finding is { level, code, message, segment }: the code is what programs compare and what the test vectors hold (formats/<format>/examples/vectors.json); the message is each implementation's own words. Each code has one level, error or warning: an error makes the file invalid, a warning does not. No code has two levels; what could be either is two codes. `defined` names the document and the section that state the rule. A code enters here with the rule that reports it; the reference implementation is held to this list by its tests, in both directions.",
+  "version": "0.1",
+  "layers": [
+    "core",
+    "seals",
+    "trust",
+    "common",
+    "hr",
+    "firm",
+    "books",
+    "invoice"
+  ],
+  "codes": [
+    {
+      "code": "container",
+      "layer": "core",
+      "level": "error",
+      "defined": {
+        "document": "spec/core.md",
+        "section": "2"
+      },
+      "label": {
+        "en": "The archive does not follow the rules of the container: it is not read further",
+        "ar": "الأرشيف لا يحترم قواعد الحاوية: لا يُقرأ ما بعده"
+      }
+    },
+    {
+      "code": "header",
+      "layer": "core",
+      "level": "error",
+      "defined": {
+        "document": "spec/core.md",
+        "section": "3.1"
+      },
+      "label": {
+        "en": "The header of a segment is malformed",
+        "ar": "ترويسة مقطع غير سليمة البناء"
+      }
+    },
+    {
+      "code": "format",
+      "layer": "core",
+      "level": "error",
+      "defined": {
+        "document": "spec/core.md",
+        "section": "3.1"
+      },
+      "label": {
+        "en": "A segment is of another format than the file",
+        "ar": "مقطع بصيغة غير صيغة الملف"
+      }
+    },
+    {
+      "code": "unlisted-file",
+      "layer": "core",
+      "level": "error",
+      "defined": {
+        "document": "spec/core.md",
+        "section": "3.3"
+      },
+      "label": {
+        "en": "A segment holds a file that its header does not list: nobody answers for it",
+        "ar": "في المقطع ملف لا تذكره ترويسته: لا أحد يتحمّل مسؤوليته"
+      }
+    },
+    {
+      "code": "part-altered",
+      "layer": "core",
+      "level": "error",
+      "defined": {
+        "document": "spec/core.md",
+        "section": "3.3"
+      },
+      "label": {
+        "en": "A part is not what the header of its segment says: it was changed",
+        "ar": "جزء لا يطابق ما تقوله ترويسة مقطعه: لقد غُيّر"
+      }
+    },
+    {
+      "code": "unsealed",
+      "layer": "core",
+      "level": "warning",
+      "defined": {
+        "document": "spec/core.md",
+        "section": "3.5"
+      },
+      "label": {
+        "en": "A segment bears no seal: nothing proves who wrote it or that it was not changed",
+        "ar": "مقطع بلا ختم: لا شيء يثبت من كتبه ولا أنه لم يُغيَّر"
+      }
+    },
+    {
+      "code": "chain",
+      "layer": "core",
+      "level": "error",
+      "defined": {
+        "document": "spec/core.md",
+        "section": "4"
+      },
+      "label": {
+        "en": "A segment does not follow the one before it as it is in the file, or a segment that follows nothing is not the first",
+        "ar": "مقطع لا يتبع الذي قبله كما هو في الملف، أو مقطع لا يتبع شيئًا وليس الأول"
+      }
+    },
+    {
+      "code": "chain-incomplete",
+      "layer": "core",
+      "level": "warning",
+      "defined": {
+        "document": "spec/core.md",
+        "section": "4"
+      },
+      "label": {
+        "en": "The file does not hold the segment that one of its segments follows: what came before is not shown",
+        "ar": "الملف لا يحوي المقطع الذي يتبعه أحد مقاطعه: ما سبق غير معروض"
+      }
+    },
+    {
+      "code": "chain-dates",
+      "layer": "core",
+      "level": "warning",
+      "defined": {
+        "document": "spec/core.md",
+        "section": "4"
+      },
+      "label": {
+        "en": "A segment is dated before the segment it follows",
+        "ar": "مقطع مؤرَّخ قبل المقطع الذي يتبعه"
+      }
+    },
+    {
+      "code": "seal-removed",
+      "layer": "core",
+      "level": "error",
+      "defined": {
+        "document": "spec/core.md",
+        "section": "4.1"
+      },
+      "label": {
+        "en": "A segment bears no seal although the next one recorded that it was sealed: its seal was removed",
+        "ar": "مقطع بلا ختم مع أن المقطع الموالي سجّل أنه كان مختومًا: نُزع ختمه"
+      }
+    },
+    {
+      "code": "sealed-later",
+      "layer": "core",
+      "level": "warning",
+      "defined": {
+        "document": "spec/core.md",
+        "section": "4.1"
+      },
+      "label": {
+        "en": "A segment bears a seal although the next one recorded that it bore none: it was sealed afterwards",
+        "ar": "مقطع يحمل ختمًا مع أن المقطع الموالي سجّل أنه كان بلا ختم: خُتم لاحقًا"
+      }
+    },
+    {
+      "code": "seals-not-checked",
+      "layer": "core",
+      "level": "warning",
+      "defined": {
+        "document": "spec/core.md",
+        "section": "5"
+      },
+      "label": {
+        "en": "A segment bears seals and this reader does not verify seals: they were not checked",
+        "ar": "المقطع يحمل أختامًا وهذا القارئ لا يتحقق من الأختام: لم تُفحص"
+      }
+    },
+    {
+      "code": "content-not-checked",
+      "layer": "core",
+      "level": "warning",
+      "defined": {
+        "document": "spec/core.md",
+        "section": "5"
+      },
+      "label": {
+        "en": "The reader does not hold the rules of the format of the file: the container, the digests, the chain and the seals were verified, what the parts say was not",
+        "ar": "القارئ لا يملك قواعد صيغة الملف: تم التحقق من الحاوية والبصمات والسلسلة والأختام، ولم يُتحقق مما تقوله الأجزاء"
+      }
+    },
+    {
+      "code": "seals-malformed",
+      "layer": "seals",
+      "level": "error",
+      "defined": {
+        "document": "spec/seal.md",
+        "section": "3"
+      },
+      "label": {
+        "en": "The file of the seals of a segment is malformed",
+        "ar": "ملف أختام المقطع غير سليم البناء"
+      }
+    },
+    {
+      "code": "seal-invalid",
+      "layer": "seals",
+      "level": "error",
+      "defined": {
+        "document": "spec/seal.md",
+        "section": "4"
+      },
+      "label": {
+        "en": "A seal does not hold on the header of its segment",
+        "ar": "ختم لا يصحّ على ترويسة مقطعه"
+      }
+    },
+    {
+      "code": "no-issuer-seal",
+      "layer": "seals",
+      "level": "error",
+      "defined": {
+        "document": "spec/seal.md",
+        "section": "4"
+      },
+      "label": {
+        "en": "A segment bears seals and none is a valid seal of its issuer",
+        "ar": "المقطع يحمل أختامًا وليس بينها ختم صحيح لمُصدِره"
+      }
+    },
+    {
+      "code": "witness-invalid",
+      "layer": "seals",
+      "level": "error",
+      "defined": {
+        "document": "spec/seal.md",
+        "section": "6.4"
+      },
+      "label": {
+        "en": "A receipt beside a seal is malformed, is of another seal, or bears a seal of a known directory that does not hold",
+        "ar": "وصل بجانب ختم غير سليم، أو يخصّ ختمًا آخر، أو يحمل ختم دليل معروف لا يصحّ"
+      }
+    },
+    {
+      "code": "witness-unknown",
+      "layer": "seals",
+      "level": "warning",
+      "defined": {
+        "document": "spec/seal.md",
+        "section": "6.4"
+      },
+      "label": {
+        "en": "A receipt bears the seal of a directory this verifier does not know: it is not counted",
+        "ar": "وصل يحمل ختم دليل لا يعرفه هذا المتحقِّق: لا يُعتدّ به"
+      }
+    },
+    {
+      "code": "evidence-unknown",
+      "layer": "seals",
+      "level": "warning",
+      "defined": {
+        "document": "spec/seal.md",
+        "section": "6.4"
+      },
+      "label": {
+        "en": "An evidence beside a seal is of a type this reader does not know: it is not counted",
+        "ar": "دليل إثبات بجانب ختم من نوع لا يعرفه هذا القارئ: لا يُعتدّ به"
+      }
+    },
+    {
+      "code": "declared-after-proven",
+      "layer": "seals",
+      "level": "warning",
+      "defined": {
+        "document": "spec/seal.md",
+        "section": "6.5"
+      },
+      "label": {
+        "en": "The date a segment declares is later than the moment a directory witnessed its seal",
+        "ar": "التاريخ الذي يصرّح به المقطع لاحق للحظة التي أثبت فيها دليلٌ ختمَه"
+      }
+    },
+    {
+      "code": "origin-unknown",
+      "layer": "trust",
+      "level": "warning",
+      "defined": {
+        "document": "spec/seal.md",
+        "section": "5"
+      },
+      "label": {
+        "en": "The verifier does not know the key of a seal: the seal proves that the segment was not changed, not who made it",
+        "ar": "المتحقِّق لا يعرف مفتاح الختم: الختم يثبت أن المقطع لم يُغيَّر، لا من وضعه"
+      }
+    },
+    {
+      "code": "origin-holder-mismatch",
+      "layer": "trust",
+      "level": "error",
+      "defined": {
+        "document": "spec/seal.md",
+        "section": "5"
+      },
+      "label": {
+        "en": "The key of a seal is known and belongs to another holder than the issuer the segment names",
+        "ar": "مفتاح الختم معروف ويعود لصاحب غير المُصدِر الذي يسمّيه المقطع"
+      }
+    },
+    {
+      "code": "origin-outside-validity",
+      "layer": "trust",
+      "level": "error",
+      "defined": {
+        "document": "spec/trust.md",
+        "section": "3.1"
+      },
+      "label": {
+        "en": "A seal was made outside the validity of its key",
+        "ar": "خُتم خارج مدة صلاحية المفتاح"
+      }
+    },
+    {
+      "code": "origin-revoked",
+      "layer": "trust",
+      "level": "error",
+      "defined": {
+        "document": "spec/trust.md",
+        "section": "3.1"
+      },
+      "label": {
+        "en": "The key of a seal was revoked, and nothing proves that the seal was made before",
+        "ar": "مفتاح الختم أُلغي، ولا شيء يثبت أن الختم وُضع قبل ذلك"
+      }
+    },
+    {
+      "code": "origin-note",
+      "layer": "trust",
+      "level": "warning",
+      "defined": {
+        "document": "spec/trust.md",
+        "section": "3.1"
+      },
+      "label": {
+        "en": "A seal is believed with a remark: its key was revoked or ended since, and what places the seal before is said",
+        "ar": "الختم مصدَّق مع ملاحظة: مفتاحه أُلغي أو انتهى بعد ذلك، ويُذكر ما يضع الختم قبله"
+      }
+    },
+    {
+      "code": "identifier-form",
+      "layer": "common",
+      "level": "error",
+      "defined": {
+        "document": "common/README.md",
+        "section": "2.7"
+      },
+      "label": {
+        "en": "A number does not have the form that the text of the body which assigns it gives",
+        "ar": "رقم ليس على الشكل الذي يحدده نص الهيئة التي تمنحه"
+      }
+    },
+    {
+      "code": "code-unknown",
+      "layer": "common",
+      "level": "warning",
+      "defined": {
+        "document": "common/README.md",
+        "section": "1"
+      },
+      "label": {
+        "en": "A code is not in its vocabulary and is not a code of the writer's own (x-…): it is kept as written",
+        "ar": "رمز ليس في قائمته وليس رمزًا خاصًّا بالكاتب (x-…): يُحتفظ به كما كُتب"
+      }
+    },
+    {
+      "code": "hr-part-missing",
+      "layer": "hr",
+      "level": "error",
+      "defined": {
+        "document": "formats/hr/README.md",
+        "section": "4"
+      },
+      "label": {
+        "en": "A segment holds no identity part or no employment part",
+        "ar": "مقطع بلا جزء الهوية أو بلا جزء التشغيل"
+      }
+    },
+    {
+      "code": "hr-identity",
+      "layer": "hr",
+      "level": "error",
+      "defined": {
+        "document": "formats/hr/README.md",
+        "section": "4"
+      },
+      "label": {
+        "en": "The identity part is not JSON",
+        "ar": "جزء الهوية ليس JSON"
+      }
+    },
+    {
+      "code": "hr-identity-withheld",
+      "layer": "hr",
+      "level": "warning",
+      "defined": {
+        "document": "formats/hr/README.md",
+        "section": "4"
+      },
+      "label": {
+        "en": "The identity was withheld from a segment: it cannot be told whose it is",
+        "ar": "حُجبت الهوية من مقطع: لا يمكن معرفة من يخصّه"
+      }
+    },
+    {
+      "code": "hr-subject",
+      "layer": "hr",
+      "level": "error",
+      "defined": {
+        "document": "formats/hr/README.md",
+        "section": "4"
+      },
+      "label": {
+        "en": "A segment is about another person than the first",
+        "ar": "مقطع يخصّ شخصًا غير صاحب المقطع الأول"
+      }
+    },
+    {
+      "code": "hr-version-unknown",
+      "layer": "hr",
+      "level": "warning",
+      "defined": {
+        "document": "formats/hr/README.md",
+        "section": "4"
+      },
+      "label": {
+        "en": "A part declares a version this reader does not know: it is kept and read for what is recognised",
+        "ar": "جزء يصرّح بإصدار لا يعرفه هذا القارئ: يُحتفظ به ويُقرأ منه ما يُعرف"
+      }
+    },
+    {
+      "code": "hr-payroll-month",
+      "layer": "hr",
+      "level": "error",
+      "defined": {
+        "document": "formats/hr/README.md",
+        "section": "4"
+      },
+      "label": {
+        "en": "A payslip is not of the year, or of the month, that its part says it holds",
+        "ar": "كشف راتب ليس من السنة أو الشهر الذي يصرّح به جزؤه"
+      }
+    },
+    {
+      "code": "hr-payslip-duplicate",
+      "layer": "hr",
+      "level": "error",
+      "defined": {
+        "document": "formats/hr/README.md",
+        "section": "4"
+      },
+      "label": {
+        "en": "A month has two payslips in one segment: a month has one",
+        "ar": "لشهر واحد كشفا راتب في المقطع نفسه: للشهر كشف واحد"
+      }
+    },
+    {
+      "code": "firm-part-missing",
+      "layer": "firm",
+      "level": "error",
+      "defined": {
+        "document": "formats/firm/README.md",
+        "section": "5"
+      },
+      "label": {
+        "en": "A segment holds no identity part",
+        "ar": "مقطع بلا جزء الهوية"
+      }
+    },
+    {
+      "code": "firm-identity",
+      "layer": "firm",
+      "level": "error",
+      "defined": {
+        "document": "formats/firm/README.md",
+        "section": "5"
+      },
+      "label": {
+        "en": "The identity part is not JSON",
+        "ar": "جزء الهوية ليس JSON"
+      }
+    },
+    {
+      "code": "firm-identity-withheld",
+      "layer": "firm",
+      "level": "warning",
+      "defined": {
+        "document": "formats/firm/README.md",
+        "section": "5"
+      },
+      "label": {
+        "en": "The identity was withheld from a segment: it cannot be told which company it is about",
+        "ar": "حُجبت الهوية من مقطع: لا يمكن معرفة المؤسسة التي يخصّها"
+      }
+    },
+    {
+      "code": "firm-subject",
+      "layer": "firm",
+      "level": "error",
+      "defined": {
+        "document": "formats/firm/README.md",
+        "section": "5"
+      },
+      "label": {
+        "en": "A segment is about another company than the first",
+        "ar": "مقطع يخصّ مؤسسة غير مؤسسة المقطع الأول"
+      }
+    },
+    {
+      "code": "firm-identifiers",
+      "layer": "firm",
+      "level": "error",
+      "defined": {
+        "document": "formats/firm/README.md",
+        "section": "5"
+      },
+      "label": {
+        "en": "An Algerian company gives none of its tax, statistical or commercial register numbers",
+        "ar": "مؤسسة جزائرية لا تذكر رقمها الجبائي ولا الإحصائي ولا رقم السجل التجاري"
+      }
+    },
+    {
+      "code": "firm-not-self-issued",
+      "layer": "firm",
+      "level": "warning",
+      "defined": {
+        "document": "formats/firm/README.md",
+        "section": "5"
+      },
+      "label": {
+        "en": "The issuer of a segment is not the company it is about: it is what that issuer says of it",
+        "ar": "مُصدِر المقطع ليس المؤسسة التي يخصّها: هو ما يقوله ذلك المُصدِر عنها"
+      }
+    },
+    {
+      "code": "firm-bank",
+      "layer": "firm",
+      "level": "error",
+      "defined": {
+        "document": "formats/firm/README.md",
+        "section": "5"
+      },
+      "label": {
+        "en": "The bank part is not JSON",
+        "ar": "جزء الحسابات البنكية ليس JSON"
+      }
+    },
+    {
+      "code": "firm-bank-changed",
+      "layer": "firm",
+      "level": "warning",
+      "defined": {
+        "document": "formats/firm/README.md",
+        "section": "4"
+      },
+      "label": {
+        "en": "The bank details differ from the last ones known: to be confirmed with the company before paying",
+        "ar": "البيانات البنكية تختلف عن آخر ما عُرف: تُؤكَّد لدى المؤسسة قبل الدفع"
+      }
+    },
+    {
+      "code": "firm-bank-not-proven",
+      "layer": "firm",
+      "level": "warning",
+      "defined": {
+        "document": "formats/firm/README.md",
+        "section": "4"
+      },
+      "label": {
+        "en": "No seal of the company itself, of known origin, covers the bank details",
+        "ar": "لا ختم للمؤسسة نفسها، معروف المصدر، يغطي البيانات البنكية"
+      }
+    },
+    {
+      "code": "books-part-missing",
+      "layer": "books",
+      "level": "error",
+      "defined": {
+        "document": "formats/books/README.md",
+        "section": "7"
+      },
+      "label": {
+        "en": "A segment holds no header or no entries, or the first segment declares no accounts",
+        "ar": "مقطع بلا ترويسة أو بلا قيود، أو المقطع الأول لا يصرّح بالحسابات"
+      }
+    },
+    {
+      "code": "books-part-unreadable",
+      "layer": "books",
+      "level": "error",
+      "defined": {
+        "document": "formats/books/README.md",
+        "section": "7"
+      },
+      "label": {
+        "en": "A part is not JSON",
+        "ar": "جزء ليس JSON"
+      }
+    },
+    {
+      "code": "books-part-withheld",
+      "layer": "books",
+      "level": "warning",
+      "defined": {
+        "document": "formats/books/README.md",
+        "section": "7"
+      },
+      "label": {
+        "en": "A part was withheld: what it holds is not checked",
+        "ar": "حُجب جزء: محتواه لم يُفحص"
+      }
+    },
+    {
+      "code": "books-subject",
+      "layer": "books",
+      "level": "error",
+      "defined": {
+        "document": "formats/books/README.md",
+        "section": "7"
+      },
+      "label": {
+        "en": "A segment holds the books of another entity than the first",
+        "ar": "مقطع يحوي دفاتر كيان غير كيان المقطع الأول"
+      }
+    },
+    {
+      "code": "books-year",
+      "layer": "books",
+      "level": "error",
+      "defined": {
+        "document": "formats/books/README.md",
+        "section": "7"
+      },
+      "label": {
+        "en": "A segment is about another financial year than the first",
+        "ar": "مقطع يخصّ سنة مالية غير سنة المقطع الأول"
+      }
+    },
+    {
+      "code": "books-scope",
+      "layer": "books",
+      "level": "error",
+      "defined": {
+        "document": "formats/books/README.md",
+        "section": "7"
+      },
+      "label": {
+        "en": "A segment does not say whether it is the books or an extract of them, or says otherwise than the first",
+        "ar": "مقطع لا يقول إن كان الدفاتر أو مستخرجًا منها، أو يقول غير ما قاله الأول"
+      }
+    },
+    {
+      "code": "books-currency-differs",
+      "layer": "books",
+      "level": "error",
+      "defined": {
+        "document": "formats/books/README.md",
+        "section": "7"
+      },
+      "label": {
+        "en": "A segment is kept in another currency than the first",
+        "ar": "مقطع ممسوك بعملة غير عملة المقطع الأول"
+      }
+    },
+    {
+      "code": "books-chart-differs",
+      "layer": "books",
+      "level": "error",
+      "defined": {
+        "document": "formats/books/README.md",
+        "section": "7"
+      },
+      "label": {
+        "en": "A segment uses another chart of accounts than the first",
+        "ar": "مقطع يستعمل مخطط حسابات غير مخطط المقطع الأول"
+      }
+    },
+    {
+      "code": "books-closing-in-extract",
+      "layer": "books",
+      "level": "error",
+      "defined": {
+        "document": "formats/books/README.md",
+        "section": "7"
+      },
+      "label": {
+        "en": "A segment of an extract closes the financial year",
+        "ar": "مقطع من مستخرج يُقفل السنة المالية"
+      }
+    },
+    {
+      "code": "books-period",
+      "layer": "books",
+      "level": "error",
+      "defined": {
+        "document": "formats/books/README.md",
+        "section": "7"
+      },
+      "label": {
+        "en": "The period of a segment does not lie within its financial year",
+        "ar": "فترة المقطع ليست ضمن سنته المالية"
+      }
+    },
+    {
+      "code": "books-not-self-issued",
+      "layer": "books",
+      "level": "warning",
+      "defined": {
+        "document": "formats/books/README.md",
+        "section": "7"
+      },
+      "label": {
+        "en": "The issuer is not the entity and does not say it writes as its accountant",
+        "ar": "المُصدِر ليس الكيان ولا يقول إنه يكتب بصفته محاسبه"
+      }
+    },
+    {
+      "code": "books-currency",
+      "layer": "books",
+      "level": "warning",
+      "defined": {
+        "document": "formats/books/README.md",
+        "section": "7"
+      },
+      "label": {
+        "en": "The books of an Algerian entity are not kept in the national currency",
+        "ar": "دفاتر كيان جزائري غير ممسوكة بالعملة الوطنية"
+      }
+    },
+    {
+      "code": "books-journal-unknown",
+      "layer": "books",
+      "level": "error",
+      "defined": {
+        "document": "formats/books/README.md",
+        "section": "7"
+      },
+      "label": {
+        "en": "An entry is in a journal the file does not declare",
+        "ar": "قيد في يومية لا يصرّح بها الملف"
+      }
+    },
+    {
+      "code": "books-account-unknown",
+      "layer": "books",
+      "level": "error",
+      "defined": {
+        "document": "formats/books/README.md",
+        "section": "7"
+      },
+      "label": {
+        "en": "A line is on an account the file does not declare",
+        "ar": "سطر على حساب لا يصرّح به الملف"
+      }
+    },
+    {
+      "code": "books-account-outside-cadre",
+      "layer": "books",
+      "level": "error",
+      "defined": {
+        "document": "formats/books/README.md",
+        "section": "7"
+      },
+      "label": {
+        "en": "A declared account is outside the mandatory framework of the chart of accounts",
+        "ar": "حساب مصرَّح به خارج الإطار الإلزامي لمخطط الحسابات"
+      }
+    },
+    {
+      "code": "books-auxiliary",
+      "layer": "books",
+      "level": "error",
+      "defined": {
+        "document": "formats/books/README.md",
+        "section": "7"
+      },
+      "label": {
+        "en": "A line names an auxiliary account the file does not declare, or one that sits under another collective account",
+        "ar": "سطر يذكر حسابًا فرعيًّا لا يصرّح به الملف، أو تابعًا لحساب جماعي آخر"
+      }
+    },
+    {
+      "code": "books-entry-lines",
+      "layer": "books",
+      "level": "error",
+      "defined": {
+        "document": "formats/books/README.md",
+        "section": "7"
+      },
+      "label": {
+        "en": "An entry has fewer than two lines, or no debit, or no credit",
+        "ar": "قيد بأقل من سطرين، أو بلا مدين، أو بلا دائن"
+      }
+    },
+    {
+      "code": "books-unbalanced",
+      "layer": "books",
+      "level": "error",
+      "defined": {
+        "document": "formats/books/README.md",
+        "section": "7"
+      },
+      "label": {
+        "en": "The debits of an entry do not equal its credits",
+        "ar": "مجموع المدين في قيد لا يساوي مجموع الدائن"
+      }
+    },
+    {
+      "code": "books-amount-decimals",
+      "layer": "books",
+      "level": "error",
+      "defined": {
+        "document": "formats/books/README.md",
+        "section": "7"
+      },
+      "label": {
+        "en": "A debit or a credit has more decimals than the currency of the books has",
+        "ar": "مبلغ مدين أو دائن بأرقام عشرية أكثر مما لعملة الدفاتر"
+      }
+    },
+    {
+      "code": "books-entry-duplicate",
+      "layer": "books",
+      "level": "error",
+      "defined": {
+        "document": "formats/books/README.md",
+        "section": "7"
+      },
+      "label": {
+        "en": "An entry has the number of another in the same journal: an entry is never rewritten",
+        "ar": "قيد يحمل رقم قيد آخر في اليومية نفسها: القيد لا يُعاد كتابته أبدًا"
+      }
+    },
+    {
+      "code": "books-entry-outside-period",
+      "layer": "books",
+      "level": "error",
+      "defined": {
+        "document": "formats/books/README.md",
+        "section": "7"
+      },
+      "label": {
+        "en": "An entry is dated outside the period of its segment",
+        "ar": "قيد مؤرَّخ خارج فترة مقطعه"
+      }
+    },
+    {
+      "code": "books-correction-target",
+      "layer": "books",
+      "level": "error",
+      "defined": {
+        "document": "formats/books/README.md",
+        "section": "7"
+      },
+      "label": {
+        "en": "An entry corrects an entry the file does not hold before it",
+        "ar": "قيد يصحّح قيدًا لا يحويه الملف قبله"
+      }
+    },
+    {
+      "code": "books-after-closing",
+      "layer": "books",
+      "level": "error",
+      "defined": {
+        "document": "formats/books/README.md",
+        "section": "7"
+      },
+      "label": {
+        "en": "A segment adds entries after the segment that closed the year",
+        "ar": "مقطع يضيف قيودًا بعد المقطع الذي أقفل السنة"
+      }
+    },
+    {
+      "code": "books-totals",
+      "layer": "books",
+      "level": "error",
+      "defined": {
+        "document": "formats/books/README.md",
+        "section": "7"
+      },
+      "label": {
+        "en": "The control totals of a segment are not those of its entries",
+        "ar": "مجاميع المراقبة للمقطع ليست مجاميع قيوده"
+      }
+    },
+    {
+      "code": "books-personal-data",
+      "layer": "books",
+      "level": "warning",
+      "defined": {
+        "document": "formats/books/README.md",
+        "section": "7"
+      },
+      "label": {
+        "en": "The file holds auxiliary accounts of employees: it names people and their pay",
+        "ar": "الملف يحوي حسابات فرعية للعمال: يسمّي أشخاصًا ويذكر أجورهم"
+      }
+    },
+    {
+      "code": "invoice-part-missing",
+      "layer": "invoice",
+      "level": "error",
+      "defined": {
+        "document": "formats/invoice/README.md",
+        "section": "5"
+      },
+      "label": {
+        "en": "The first segment holds no document",
+        "ar": "المقطع الأول بلا وثيقة"
+      }
+    },
+    {
+      "code": "invoice-document",
+      "layer": "invoice",
+      "level": "error",
+      "defined": {
+        "document": "formats/invoice/README.md",
+        "section": "5"
+      },
+      "label": {
+        "en": "The document part is not JSON",
+        "ar": "جزء الوثيقة ليس JSON"
+      }
+    },
+    {
+      "code": "invoice-document-withheld",
+      "layer": "invoice",
+      "level": "warning",
+      "defined": {
+        "document": "formats/invoice/README.md",
+        "section": "5"
+      },
+      "label": {
+        "en": "The document was withheld: nothing of it can be checked",
+        "ar": "حُجبت الوثيقة: لا يمكن فحص شيء منها"
+      }
+    },
+    {
+      "code": "invoice-mention-missing",
+      "layer": "invoice",
+      "level": "error",
+      "defined": {
+        "document": "formats/invoice/README.md",
+        "section": "5.1"
+      },
+      "label": {
+        "en": "A mention the law asks for is missing; the finding names it and its article",
+        "ar": "بيان يفرضه القانون غير موجود؛ تذكره الملاحظة مع مادته"
+      }
+    },
+    {
+      "code": "invoice-mention-fax",
+      "layer": "invoice",
+      "level": "warning",
+      "defined": {
+        "document": "formats/invoice/README.md",
+        "section": "5.1"
+      },
+      "label": {
+        "en": "The fax number of the seller or of a business buyer is missing",
+        "ar": "رقم الفاكس للبائع أو للمشتري المهني غير موجود"
+      }
+    },
+    {
+      "code": "invoice-arithmetic",
+      "layer": "invoice",
+      "level": "error",
+      "defined": {
+        "document": "formats/invoice/README.md",
+        "section": "6"
+      },
+      "label": {
+        "en": "A line, a tax or a total does not add up, or an amount has more decimals than its currency has",
+        "ar": "سطر أو رسم أو مجموع لا يستقيم حسابه، أو مبلغ بأرقام عشرية أكثر مما لعملته"
+      }
+    },
+    {
+      "code": "invoice-vat-not-allowed",
+      "layer": "invoice",
+      "level": "error",
+      "defined": {
+        "document": "formats/invoice/README.md",
+        "section": "5"
+      },
+      "label": {
+        "en": "Value added tax is mentioned although the buyer is exempt from it or the seller may not charge it",
+        "ar": "ذُكر الرسم على القيمة المضافة مع أن المشتري معفى منه أو البائع لا يحق له فوترته"
+      }
+    },
+    {
+      "code": "invoice-vat-rate-unknown",
+      "layer": "invoice",
+      "level": "warning",
+      "defined": {
+        "document": "formats/invoice/README.md",
+        "section": "7"
+      },
+      "label": {
+        "en": "A rate of value added tax is not one this reader knows as in force on the day of the document",
+        "ar": "معدل للرسم على القيمة المضافة لا يعرفه هذا القارئ ساريًا يوم الوثيقة"
+      }
+    },
+    {
+      "code": "invoice-credit-note",
+      "layer": "invoice",
+      "level": "error",
+      "defined": {
+        "document": "formats/invoice/README.md",
+        "section": "2.3"
+      },
+      "label": {
+        "en": "A credit note does not name the invoice it reduces",
+        "ar": "فاتورة إشعار دائن لا تذكر الفاتورة التي تخفّضها"
+      }
+    },
+    {
+      "code": "invoice-summary",
+      "layer": "invoice",
+      "level": "error",
+      "defined": {
+        "document": "formats/invoice/README.md",
+        "section": "4.6"
+      },
+      "label": {
+        "en": "A summary invoice does not give its month and its delivery notes",
+        "ar": "فاتورة إجمالية لا تذكر شهرها ووصولات التسليم التي تجمعها"
+      }
+    },
+    {
+      "code": "invoice-delivery-note",
+      "layer": "invoice",
+      "level": "error",
+      "defined": {
+        "document": "formats/invoice/README.md",
+        "section": "4.6"
+      },
+      "label": {
+        "en": "A delivery note does not give its authorisation or its carrier",
+        "ar": "وصل تسليم لا يذكر رخصته أو ناقله"
+      }
+    },
+    {
+      "code": "invoice-not-self-issued",
+      "layer": "invoice",
+      "level": "warning",
+      "defined": {
+        "document": "formats/invoice/README.md",
+        "section": "5"
+      },
+      "label": {
+        "en": "The issuer of the segment is not the seller the document names: it is what that issuer says",
+        "ar": "مُصدِر المقطع ليس البائع الذي تسمّيه الوثيقة: هو ما يقوله ذلك المُصدِر"
+      }
+    },
+    {
+      "code": "invoice-one-document",
+      "layer": "invoice",
+      "level": "error",
+      "defined": {
+        "document": "formats/invoice/README.md",
+        "section": "2"
+      },
+      "label": {
+        "en": "A later segment holds another document, or neither the document nor its cancellation",
+        "ar": "مقطع لاحق يحوي وثيقة أخرى، أو لا يحوي الوثيقة ولا إلغاءها"
+      }
+    },
+    {
+      "code": "invoice-cancellation",
+      "layer": "invoice",
+      "level": "error",
+      "defined": {
+        "document": "formats/invoice/README.md",
+        "section": "2.4"
+      },
+      "label": {
+        "en": "A cancellation names another document, is not issued by the seller, or comes after another cancellation",
+        "ar": "إلغاء يذكر وثيقة أخرى، أو ليس صادرًا عن البائع، أو يأتي بعد إلغاء آخر"
+      }
+    },
+    {
+      "code": "invoice-cancelled",
+      "layer": "invoice",
+      "level": "warning",
+      "defined": {
+        "document": "formats/invoice/README.md",
+        "section": "2.4"
+      },
+      "label": {
+        "en": "The document was cancelled: it stays in the series of the seller, marked",
+        "ar": "الوثيقة مُلغاة: تبقى في تسلسل البائع مؤشَّرًا عليها"
+      }
+    },
+    {
+      "code": "invoice-cash-deduction",
+      "layer": "invoice",
+      "level": "warning",
+      "defined": {
+        "document": "formats/invoice/README.md",
+        "section": "5"
+      },
+      "label": {
+        "en": "Paid in cash above the threshold of the tax code: the buyer cannot deduct the value added tax",
+        "ar": "دُفعت نقدًا فوق الحدّ الذي يضعه قانون الرسوم: لا يمكن للمشتري خصم الرسم على القيمة المضافة"
+      }
+    },
+    {
+      "code": "invoice-account-not-in-card",
+      "layer": "invoice",
+      "level": "warning",
+      "defined": {
+        "document": "formats/invoice/README.md",
+        "section": "4.5"
+      },
+      "label": {
+        "en": "The account to pay is not among the bank details of the company card of the seller given to the reader",
+        "ar": "حساب الدفع ليس ضمن البيانات البنكية لبطاقة مؤسسة البائع المقدَّمة للقارئ"
+      }
+    }
+  ]
+}

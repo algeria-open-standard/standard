@@ -1,191 +1,223 @@
-# La méthode
+# The process
 
-Comment le standard change : qui propose, ce qu'une proposition doit contenir,
-qui décide, et à quelles conditions un format devient stable. Cette méthode
-s'applique à elle-même : la changer est une proposition.
+How the standard changes: who proposes, what a proposal must hold, who decides,
+and on what conditions a format becomes stable. This process applies to itself:
+changing it is a proposal.
 
-Les mots DOIT, NE DOIT PAS, DEVRAIT et PEUT ont le sens de la RFC 2119.
+The words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY have the meaning of
+RFC 2119.
 
-## 1. Cinq sortes de changement
+## 1. Five kinds of change
 
-Tout changement n'a pas le même poids. La sorte dit le chemin à suivre.
+Not every change has the same weight. The kind says which path to follow.
 
-| Sorte | Exemples | Chemin | Relecture | Délai de revue |
+| Kind | Examples | Path | Review | Review period |
 | --- | --- | --- | --- | --- |
-| **A. Correction** | Une faute, une phrase ambiguë, un test manquant, sans changer ce qu'un fichier valide est | Demande de fusion | 1 mainteneur | aucun |
-| **B. Vocabulaire** | Un code de rubrique de paie, un schéma d'identifiant, une sorte de document | Demande de fusion motivée | 2 relecteurs de deux organisations | 7 jours |
-| **C. Évolution d'un format** | Une partie nouvelle, un champ nouveau, une règle nouvelle | Proposition | Mainteneurs du format | 21 jours |
-| **D. Nouveau format** | `.inv`, `.edu`… | Proposition complète | Comité | 30 jours |
-| **E. Socle, cachets, confiance, méthode** | Le conteneur, les algorithmes, la chaîne, l'annuaire, ce document | Proposition, avec revue de sécurité | Comité, à la majorité des deux tiers | 45 jours |
+| **A. Correction** | A typo, an ambiguous sentence, a missing test, without changing what a valid file is | Pull request | 1 maintainer | none |
+| **B. Vocabulary** | A pay element code, an identifier scheme, a kind of document | Pull request with reasons | 2 reviewers from two organisations | 7 days |
+| **C. Evolution of a format** | A new part, a new field, a new rule; a new or changed common building block | Proposal | Maintainers of the format; for a common block, of every format that uses it | 21 days |
+| **D. New format** | `.inv`, `.edu`… | Full proposal | Committee | 30 days |
+| **E. Core, seals, trust, process** | The container, the algorithms, the chain, the key directory, this document | Proposal, with a security review | Committee, by a two-thirds majority | 45 days |
 
-En cas de doute sur la sorte, c'est la plus lourde qui s'applique.
+When in doubt about the kind, the heavier one applies.
 
-## 2. Le chemin d'une proposition
+## 2. The path of a proposal
 
 ```
-idée → brouillon → revue → décision → mise en œuvre
+idea → draft → review → decision → implementation
 ```
 
-1. **Idée.** Ouvrez une discussion sur le dépôt : le besoin, qui il concerne,
-   ce qui existe déjà. Personne n'écrit de spécification avant que le besoin
-   soit reconnu par au moins une autre organisation que celle qui propose.
-2. **Brouillon.** Copiez [proposals/0000-modele.md](../proposals/0000-modele.md)
-   sous `proposals/NNNN-titre-court.md`, où `NNNN` est le numéro suivant, et
-   ouvrez une demande de fusion. La proposition porte l'état `brouillon`.
-3. **Revue.** Un mainteneur passe la proposition à l'état `revue` quand elle
-   est complète. Le délai de la sorte court à partir de ce jour. Toute
-   objection reçoit une réponse écrite dans la proposition, qu'elle soit
-   retenue ou non.
-4. **Décision.** À la fin du délai, ceux qui décident (section 6) acceptent,
-   refusent ou renvoient en brouillon. La décision et ses raisons sont écrites
-   dans la proposition. Une proposition refusée reste dans le dépôt : elle
-   évite de refaire le même débat.
-5. **Mise en œuvre.** La spécification, les schémas, les exemples et les tests
-   sont fusionnés **ensemble**. Une règle sans test n'entre pas.
+1. **Idea.** Open a discussion on the repository: the need, whom it concerns,
+   what already exists. Nobody writes a specification before the need is
+   recognised by at least one organisation other than the one proposing.
+2. **Draft.** Copy [proposals/0000-template.md](../proposals/0000-template.md)
+   to `proposals/NNNN-short-title.md`, where `NNNN` is the next number, and
+   open a pull request. The proposal bears the state `draft`.
+3. **Review.** A maintainer moves the proposal to the state `review` when it is
+   complete. The period of its kind runs from that day. Every objection
+   receives a written answer in the proposal, whether it is upheld or not.
+4. **Decision.** At the end of the period, those who decide (section 6)
+   accept, refuse or send back to draft. The decision and its reasons are
+   written in the proposal. A refused proposal stays in the repository: it
+   avoids having the same debate again.
+5. **Implementation.** The specification, the schemas, the examples and the
+   tests are merged **together**. A rule without a test does not enter.
 
-## 3. Les états d'un format
+## 3. The states of a format
 
-Un format porte un état dans [registry/formats.json](../registry/formats.json).
+A format bears a state in [registry/formats.json](../registry/formats.json).
 
-| État | Ce qu'on peut en attendre | Pour y entrer |
+| State | What can be expected of it | To enter it |
 | --- | --- | --- |
-| `draft` | Peut changer sans préavis | La proposition est acceptée |
-| `candidate` | Figé, sauf défaut. Cherche des mises en œuvre | Voir 3.1 |
-| `stable` | Ne change plus que de façon compatible | Voir 3.2 |
-| `retired` | N'est plus à émettre ; reste lisible | Une proposition de retrait, avec ce qui le remplace |
+| `draft` | May change without notice | The proposal is accepted |
+| `candidate` | Frozen, except for defects. Looking for implementations | See 3.1 |
+| `stable` | Changes only in a compatible way from now on | See 3.2 |
+| `retired` | No longer to be issued; stays readable | A proposal of retirement, with what replaces it |
 
-### 3.1 Devenir candidat
+### 3.1 Becoming a candidate
 
-- la spécification ne contient plus de « à préciser » ;
-- chaque partie a son schéma, chaque code son libellé en français et en arabe ;
-- des fichiers d'exemple scellés existent, avec le programme qui les construit
-  à l'octet près ;
-- les tests jugent les exemples et refusent ce qui doit l'être ;
-- la mise en œuvre de référence passe ces tests.
+- the specification no longer holds any "to be made precise";
+- each part has its schema, each code its label in English and in Arabic;
+- example files exist, sealed and not, with the verdict expected of each and
+  the program that builds them to the byte;
+- the tests judge the examples and refuse what must be refused;
+- the reference implementation passes these tests.
 
-### 3.2 Devenir stable
+### 3.2 Becoming stable
 
-- **deux mises en œuvre indépendantes**, écrites par deux organisations
-  différentes, jugent tous les exemples de la même façon et lisent chacune les
-  fichiers de l'autre ;
-- au moins une les utilise en production ;
-- la revue de sécurité et la revue des données personnelles (section 5) sont
-  faites et publiées ;
-- chaque règle qui a un fondement légal cite le texte et l'article, lus à la
+- **two independent implementations**, written by two different
+  organisations, judge all the examples the same way and each read the files
+  of the other;
+- at least one uses them in production;
+- the security review and the personal data review (section 5) are done and
+  published;
+- each rule that has a legal basis cites the text and the article, read at the
   source.
 
-Deux mises en œuvre qui se comprennent sont la seule preuve qu'une
-spécification dit ce qu'elle croit dire. C'est la condition qui ne se négocie
-pas.
+Two implementations that understand each other are the only proof that a
+specification says what it believes it says. This is the condition that is not
+negotiable.
 
-## 4. Ce qu'un nouveau format doit montrer
+## 4. What a new format must show
 
-Une proposition de sorte D part de [formats/_template/](../formats/_template/README.md)
-et répond à chacun de ces points.
+A proposal of kind D starts from [formats/_template/](../formats/_template/README.md)
+and answers each of these points.
 
-1. **Le besoin.** Qui échange quoi avec qui aujourd'hui, et ce qui ne marche
-   pas.
-2. **Ce qui existe.** Un standard répond-il déjà au besoin, en Algérie ou
-   ailleurs ? S'il en existe un, la proposition dit pourquoi le reprendre tel
-   quel, s'y raccorder, ou s'en écarter. Inventer n'est jamais le premier
-   choix.
-3. **Les rôles.** Qui émet, qui porte, qui vérifie. Pourquoi un fichier passe
-   par plusieurs émetteurs, s'il le fait.
-4. **Le sujet.** De qui ou de quoi parle un fichier, et comment un vérificateur
-   sait que tous les segments parlent du même.
-5. **Les parties**, découpées selon ce que le porteur peut vouloir retenir.
-6. **Ce que le format ne porte pas**, et pourquoi.
-7. **Les autorités.** Qui reçoit déjà ces données, sous quelle forme, et si le
-   format doit s'y raccorder.
-8. **Le fondement légal** de chaque règle qui en a un.
-9. **Les exemples et les tests.**
-10. **Deux organisations** prêtes à le mettre en œuvre.
+1. **The need.** Who exchanges what with whom today, and what does not work.
+2. **What exists.** Does a standard already answer the need, in Algeria or
+   elsewhere? If one exists, the proposal says why to reuse it as it is,
+   connect to it, or depart from it. Inventing is never the first choice.
+3. **The roles.** Who issues, who holds, who verifies. Why a file goes through
+   several issuers, if it does.
+4. **The subject.** Whom or what a file is about, and how a verifier knows that
+   all the segments are about the same one.
+5. **The parts**, cut according to what the holder may want to withhold.
+6. **What the format does not carry**, and why.
+7. **The authorities.** Who already receives these data, in what form, and
+   whether the format must connect to that.
+8. **The legal basis** of each rule that has one.
+9. **The examples and the tests.**
+10. **Two organisations** ready to implement it.
+11. **The common building blocks it uses** ([common/](../common/README.md)), and
+    the formats it points to and by what ([the map](../MAP.md)).
+12. **The findings of its rules.** Each rule a reader checks has a code that
+    bears the name of the format and one level, error or warning, entered in
+    [registry/findings.json](../registry/findings.json) with the section that
+    states the rule. A code is never reused for another meaning, and what could
+    be an error or a warning is two codes.
 
-Un identifiant de format compte de deux à huit lettres minuscules, ne reprend
-pas une extension de fichier déjà répandue, et se réserve dans le registre dès
-l'acceptation.
+A format MUST build its data from the common building blocks and follow their
+design rules ([common/](../common/README.md), 1): a company is a `party`, an
+address an `address`, a day a `date` of the types, and so on. It does not
+define its own version of a block, nor declare a field of a block under
+another name; what it needs beyond a block sits beside the block. A list of
+codes that the law closes is an enum in the schema; a list that may grow is a
+vocabulary file, and its field takes any code, a reader pointing out the ones
+it does not know without refusing the file. When a format needs something the
+blocks lack, that is proposed to the shared layer **first**, as a change of
+kind C, before the format uses it; a block or a field enters when two formats
+need it. A format names a company or a document that another file holds by a
+`party` or a `reference`, never by copying it. The proposal that adds a format
+updates the map.
 
-## 5. Les deux revues
+Every format publishes its **test vectors**: example files built by a program,
+the same bytes every time, and beside them `examples/vectors.json`, which says
+what a conforming reader gives on each (the answers, the state of each segment,
+the findings by code, level and segment). The table of the README is written
+from that file. An implementation is held to the vectors, not to the wording of
+the reference.
 
-### 5.1 Sécurité
+A format identifier has two to eight lowercase letters, does not reuse a file
+extension already in wide use, and is reserved in the registry upon
+acceptance. Its media type, `application/vnd.aos.<format>+zip`, is in the
+vendor tree, whose names are registered with IANA: the registration is to be
+requested before version 1.0 of the format.
 
-Obligatoire pour la sorte E, et pour tout format avant l'état stable. Elle
-répond par écrit : qu'est-ce qu'un porteur malveillant, un émetteur malveillant
-et un tiers qui intercepte peuvent tenter, et qu'est-ce qui les arrête ? La
-table des menaces de [spec/seal.md](../spec/seal.md) est tenue à jour avec.
+## 5. The two reviews
 
-Un changement qui touche aux algorithmes, au conteneur ou à la chaîne est relu
-par au moins une personne qui n'a pas participé à l'écrire.
+### 5.1 Security
 
-### 5.2 Données personnelles
+Required for kind E, and for any format before the stable state. It answers in
+writing: what can a malicious holder, a malicious issuer and a third party who
+intercepts attempt, and what stops them? The threat table of
+[spec/seal.md](../spec/seal.md) is kept up to date with it.
 
-Obligatoire pour tout format qui porte des données de personnes. Elle répond :
-quelles données, pour quel usage, lesquelles sont sensibles au sens de la loi
-n° 18-07, ce que le porteur peut retenir, ce que l'existence d'une partie
-révèle, et ce qui reste à la charge de celui qui émet et de celui qui reçoit.
+A change that touches the algorithms, the container or the chain is reviewed by
+at least one person who took no part in writing it.
 
-## 6. Qui décide
+### 5.2 Personal data
 
-Les rôles sont dans [GOVERNANCE.md](../GOVERNANCE.md).
+Required for any format that carries data about people. It answers: which
+data, for which use, which ones are sensitive within the meaning of loi
+n° 18-07, what the holder can withhold, what the existence of a part reveals,
+and what remains the responsibility of the one who issues and of the one who
+receives.
 
-| Sorte | Décide | Comment |
+## 6. Who decides
+
+The roles are in [GOVERNANCE.md](../GOVERNANCE.md).
+
+| Kind | Decides | How |
 | --- | --- | --- |
-| A | Un mainteneur | Seul |
-| B | Les mainteneurs du format | Consensus ; à défaut, majorité |
-| C | Les mainteneurs du format | Consensus ; à défaut, renvoi au comité |
-| D | Le comité | Consensus ; à défaut, majorité simple |
-| E | Le comité | Majorité des deux tiers |
+| A | A maintainer | Alone |
+| B | The maintainers of the format | Consensus; failing that, majority |
+| C | The maintainers of the format | Consensus; failing that, referral to the committee |
+| D | The committee | Consensus; failing that, simple majority |
+| E | The committee | Two-thirds majority |
 
-Le consensus est l'absence d'objection maintenue et motivée, pas l'unanimité.
-Une objection qui ne dit pas ce qui la lèverait ne bloque pas.
+Consensus is the absence of a maintained and reasoned objection, not unanimity.
+An objection that does not say what would lift it does not block.
 
-## 7. Les versions et la compatibilité
+## 7. Versions and compatibility
 
-- Une version s'écrit `majeur.mineur`. Le socle et chaque format ont la leur.
-- **Mineur** : on ajoute sans casser. Un champ facultatif nouveau, une partie
-  facultative nouvelle, un code nouveau. Un fichier valide avant reste valide.
-- **Majeur** : tout le reste. Un champ qui devient obligatoire, un sens qui
-  change, une règle qui se durcit.
-- Un lecteur lit une partie avec le schéma de la version qu'elle déclare. S'il
-  ne connaît pas cette version mineure, il lit ce qu'il connaît, garde le reste
-  tel quel, et le dit.
-- Personne ne convertit le segment d'un autre : le convertir romprait son
-  cachet. Un fichier peut donc porter des segments de versions différentes,
-  pour toujours.
-- Un code de vocabulaire n'est jamais retiré ni réutilisé pour un autre sens.
-  Il peut être marqué déconseillé, avec celui qui le remplace.
-- Avant la version 1.0 d'un format, tout peut changer d'une version à l'autre.
+- A version is written `major.minor`. The core, the seals and trust (two
+  documents under one number), and each format have their own. The version a
+  header declares is that of the core.
+- **Minor**: something is added without breaking. A new optional field, a new
+  optional part, a new code. A file that was valid before stays valid.
+- **Major**: everything else. A field that becomes required, a meaning that
+  changes, a rule that becomes stricter.
+- A reader reads a part with the schema of the version the part declares. If it
+  does not know that minor version, it reads what it knows, keeps the rest as
+  it is, and says so.
+- Nobody converts another's segment: converting it would break its seal. A file
+  may therefore carry segments of different versions, for ever.
+- A vocabulary code is never removed nor reused for another meaning. It may be
+  marked as deprecated, with the one that replaces it.
+- Before version 1.0 of a format, anything may change from one version to the
+  next.
 
-## 8. Les extensions
+## 8. Extensions
 
-Un éditeur n'a pas à attendre le standard pour porter ce dont il a besoin.
+A vendor does not have to wait for the standard to carry what it needs.
 
-1. **Le préfixe.** Un éditeur réserve son préfixe dans
-   [registry/vendors.json](../registry/vendors.json) par une demande de fusion
-   de sorte A : `x-<préfixe>`. Premier arrivé, premier servi.
-2. **Ce qu'il peut étendre.** Un type de partie (`x-<préfixe>.<nom>`), un code
-   de vocabulaire (`x-<préfixe>-<nom>`), un schéma d'identifiant
-   (`x-<préfixe>:<nom>`).
-3. **Ce qu'une extension ne peut pas faire.** Changer le sens d'un champ du
-   standard ; être nécessaire pour lire le fichier ; toucher au conteneur, aux
-   empreintes ou aux cachets ; porter des données que le format exclut.
-4. **Ce que fait un lecteur.** Il garde ce qu'il ne connaît pas, tel quel, et
-   le signale. Il ne le supprime pas et ne le refuse pas.
-5. **La promotion.** Une extension que deux éditeurs utilisent pour le même
-   besoin a vocation à entrer dans le standard : c'est une proposition de sorte
-   B ou C, qui lui donne son nom définitif. Le nom en `x-` reste lisible.
+1. **The prefix.** A vendor reserves its prefix in
+   [registry/vendors.json](../registry/vendors.json) by a pull request of kind
+   A: `x-<prefix>`. First come, first served.
+2. **What it may extend.** A part type (`x-<prefix>.<name>`), a vocabulary code
+   (`x-<prefix>-<name>`), an identifier scheme (`x-<prefix>:<name>`).
+3. **What an extension may not do.** Change the meaning of a field of the
+   standard; be necessary to read the file; touch the container, the digests
+   or the seals; carry data that the format excludes.
+4. **What a reader does.** It keeps what it does not know, as it is, and points
+   it out. It does not delete it and does not refuse it.
+5. **Promotion.** An extension that two vendors use for the same need is meant
+   to enter the standard: that is a proposal of kind B or C, which gives it its
+   final name. The name in `x-` stays readable.
 
-## 9. Les mises en œuvre
+## 9. Implementations
 
-Une mise en œuvre qui passe les exemples d'un format s'inscrit dans
-[registry/implementations.json](../registry/implementations.json) : son nom,
-son éditeur, son langage, les formats et les versions qu'elle lit et écrit, et
-la date de son dernier passage des exemples. C'est cette liste qui dit si un
-format a ses deux mises en œuvre indépendantes.
+An implementation that passes the examples of a format is entered in
+[registry/implementations.json](../registry/implementations.json): its name,
+its vendor, its language, the version of the core and its level of adoption
+([spec/core.md](../spec/core.md), 8: 1 for the format alone, 2 with the seals),
+the version of the seals it follows when its level is 2,
+the formats and the versions it reads and writes, and the date it last passed
+the examples. This list is what says whether a format
+has its two independent implementations.
 
-## 10. Les défauts de sécurité
+## 10. Security defects
 
-Un défaut ne s'écrit pas en public : voir [SECURITY.md](../SECURITY.md). Sa
-correction suit la sorte de changement qu'elle représente, en privé jusqu'à ce
-que les adoptants aient pu mettre à jour, puis elle est publiée avec son
-histoire.
+A defect is not written in public: see [SECURITY.md](../SECURITY.md). Its
+correction follows the kind of change it represents, in private until the
+adopters have been able to update, and is then published with its history.

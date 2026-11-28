@@ -1,13 +1,149 @@
 {
-  "about": "Les schémas d’identifiants communs à tous les formats. Un identifiant s’écrit { scheme, value } : le schéma dit de quel numéro il s’agit, la valeur est le numéro tel que l’organisme le donne, sans espace. La version 0.1 ne contrôle pas la forme des numéros : chaque schéma dira la sienne quand elle aura été vérifiée auprès de l’organisme qui l’attribue.",
-  "version": "0.1",
+  "about": "The identifier schemes common to all formats. An identifier is written { scheme, value } (common/schema/identifier.schema.json): the scheme says which number it is, the value is the number as the body that assigns it gives it, without spaces. A scheme is <namespace>:<name>: the namespace is a country (two letters), an international numbering body listed under \"namespaces\", or x-<vendor>. A scheme states the form of its numbers only once that form was read in a text of the body that assigns them (sources/company/README.md); until then \"form\" is null and a reader accepts any value.",
+  "version": "0.3",
+  "namespaces": [
+    {
+      "namespace": "dz",
+      "kind": "country",
+      "label": {
+        "en": "Algeria",
+        "ar": "الجزائر"
+      }
+    },
+    {
+      "namespace": "gs1",
+      "kind": "international",
+      "label": {
+        "en": "GS1",
+        "ar": "GS1"
+      },
+      "note": "A namespace of three to eight characters is an international numbering body. It enters here by a proposal, with the first scheme that needs it."
+    }
+  ],
   "schemes": [
-    { "scheme": "dz:nin", "for": "person", "fr": "Numéro d’identification national", "ar": "رقم التعريف الوطني" },
-    { "scheme": "dz:nss", "for": "person", "fr": "Numéro de sécurité sociale", "ar": "رقم الضمان الاجتماعي" },
-    { "scheme": "dz:nif", "for": "organisation", "fr": "Numéro d’identification fiscale", "ar": "رقم التعريف الجبائي" },
-    { "scheme": "dz:nis", "for": "organisation", "fr": "Numéro d’identification statistique", "ar": "رقم التعريف الإحصائي" },
-    { "scheme": "dz:rc", "for": "organisation", "fr": "Numéro du registre du commerce", "ar": "رقم السجل التجاري" },
-    { "scheme": "dz:cnas-employer", "for": "organisation", "fr": "Numéro d’employeur à la CNAS", "ar": "رقم المستخدم لدى الصندوق الوطني للتأمينات الاجتماعية" },
-    { "scheme": "domain", "for": "organisation", "fr": "Nom de domaine tenu par l’organisation", "ar": "اسم النطاق الذي تملكه المنظمة" }
+    {
+      "scheme": "dz:nin",
+      "label": {
+        "en": "National identification number",
+        "ar": "رقم التعريف الوطني"
+      },
+      "for": "person",
+      "form": null
+    },
+    {
+      "scheme": "dz:nss",
+      "label": {
+        "en": "Social security number",
+        "ar": "رقم الضمان الاجتماعي"
+      },
+      "for": "person",
+      "form": null
+    },
+    {
+      "scheme": "dz:cni",
+      "label": {
+        "en": "National identity card number",
+        "ar": "رقم بطاقة التعريف الوطنية"
+      },
+      "for": "person",
+      "form": null,
+      "note": "The number of the card, not the national identification number (dz:nin) it may also bear. No text giving its form was read; it is not checked."
+    },
+    {
+      "scheme": "dz:nif",
+      "label": {
+        "en": "Tax identification number",
+        "ar": "رقم التعريف الجبائي"
+      },
+      "for": "organisation",
+      "assignedBy": "Direction générale des impôts",
+      "note": "No text giving the form of the NIF was found; it is not checked.",
+      "form": null
+    },
+    {
+      "scheme": "dz:nis",
+      "label": {
+        "en": "Statistical identification number",
+        "ar": "رقم التعريف الإحصائي"
+      },
+      "for": "organisation",
+      "assignedBy": "Office national des statistiques",
+      "form": {
+        "pattern": "^[0-9]{15}([0-9]{3})?$",
+        "description": {
+          "en": "15 digits; for an establishment distinct from the head office, the 15 digits of the head office followed by a sequential number of 3 digits",
+          "ar": "15 رقمًا؛ وللمؤسسة الفرعية المتميزة عن المقر، أرقام المقر الخمسة عشر يليها رقم تسلسلي من 3 أرقام"
+        },
+        "basis": "décret exécutif n° 97-396 du 28 octobre 1997, art. 4 and 5 (JO n° 72 du 2 novembre 1997, p. 11)"
+      }
+    },
+    {
+      "scheme": "dz:rc",
+      "label": {
+        "en": "Commercial register number",
+        "ar": "رقم السجل التجاري"
+      },
+      "for": "organisation",
+      "assignedBy": "Centre national du registre du commerce",
+      "note": "No text giving the form of the number was read; it is not checked.",
+      "form": null
+    },
+    {
+      "scheme": "dz:ai",
+      "label": {
+        "en": "Tax article number (article d'imposition)",
+        "ar": "رقم المادة الجبائية"
+      },
+      "for": "organisation",
+      "assignedBy": "Direction générale des impôts",
+      "note": "No text giving the form of the number was read; it is not checked.",
+      "form": null
+    },
+    {
+      "scheme": "dz:cnas-employer",
+      "label": {
+        "en": "Employer number at the CNAS",
+        "ar": "رقم المستخدم لدى الصندوق الوطني للتأمينات الاجتماعية"
+      },
+      "for": "organisation",
+      "form": null
+    },
+    {
+      "scheme": "dz:rib",
+      "label": {
+        "en": "Bank identity number (RIB)",
+        "ar": "رقم الهوية البنكية"
+      },
+      "for": "bank-account",
+      "assignedBy": "the bank, under the rules of the Banque d'Algérie",
+      "form": {
+        "pattern": "^[0-9]{20}$",
+        "description": {
+          "en": "20 digits: 3 of bank code, 5 of branch code, 10 of account number, 2 of check key. The key is computed by a Modulo 97 method given in an annex that the published copy does not hold: it is not checked",
+          "ar": "20 رقمًا: 3 لرمز البنك، 5 لرمز الوكالة، 10 لرقم الحساب، 2 لمفتاح المراقبة. يُحسب المفتاح بطريقة المقياس 97 المبيّنة في ملحق لا تتضمنه النسخة المنشورة: لا يُتحقق منه"
+        },
+        "basis": "Banque d'Algérie, instruction n° 06-2004 du 2 août 2004 portant identification bancaire, art. 3"
+      }
+    },
+    {
+      "scheme": "domain",
+      "label": {
+        "en": "Domain name held by the organisation",
+        "ar": "اسم النطاق الذي تملكه المنظمة"
+      },
+      "for": "organisation",
+      "form": null
+    },
+    {
+      "scheme": "gs1:gtin",
+      "label": {
+        "en": "Global trade item number (the number under a barcode)",
+        "ar": "الرقم العالمي للسلعة التجارية (الرقم تحت الرمز الشريطي)"
+      },
+      "for": "product",
+      "assignedBy": "GS1, through its member organisations",
+      "form": null,
+      "note": "The GS1 General Specifications were not read for this version: the form and the check digit are not checked."
+    }
   ]
 }

@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aos:format:hr:0.2:payroll",
+  "title": "hr.payroll 0.2: the payslips of one year, or of one month of it",
+  "description": "A part holds the payslips of one year, or of one month of that year when it says which (`month`): by month, the person can give some months and withhold the others. One currency for the part, given once; every figure is a common decimal string (urn:aos:common:0.1:types, decimal) with, on a payslip, exactly two digits after the point.",
+  "type": "object",
+  "required": [
+    "type",
+    "version",
+    "year",
+    "currency",
+    "payslips"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "type": {
+      "const": "hr.payroll"
+    },
+    "version": {
+      "const": "0.2"
+    },
+    "salt": {
+      "$ref": "urn:aos:common:0.1:types#/$defs/salt",
+      "description": "A random string that states nothing (urn:aos:common:0.1:types#/$defs/salt). A writer SHOULD give one to every part of a file handed to the person: it keeps the content of a part the person withholds from being found by trying values against its digest (formats/hr/README.md, 2.6)"
+    },
+    "year": {
+      "type": "integer",
+      "minimum": 1962,
+      "maximum": 2200,
+      "description": "The year of every payslip of the part"
+    },
+    "month": {
+      "$ref": "urn:aos:common:0.1:types#/$defs/month",
+      "description": "When the part holds one month only: that month, of the year of the part. Every payslip of the part is then of that month (formats/hr/README.md, 2.3)"
+    },
+    "currency": {
+      "$ref": "urn:aos:common:0.1:types#/$defs/currency"
+    },
+    "payslips": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "month",
+          "lines",
+          "totals"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "month": {
+            "$ref": "urn:aos:common:0.1:types#/$defs/month",
+            "description": "The month the payslip is for"
+          },
+          "paidOn": {
+            "$ref": "urn:aos:common:0.1:types#/$defs/date"
+          },
+          "daysWorked": {
+            "type": "number",
+            "minimum": 0
+          },
+          "hoursWorked": {
+            "type": "number",
+            "minimum": 0
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "code",
+                "label",
+                "kind",
+                "amount"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "code": {
+                  "$ref": "urn:aos:common:0.1:types#/$defs/code",
+                  "description": "A code of vocab/pay-elements.json, or x-… for a pay element of the issuer's own"
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "The label as it appears on the payslip"
+                },
+                "kind": {
+                  "enum": [
+                    "earning",
+                    "deduction",
+                    "employer-charge",
+                    "information"
+                  ]
+                },
+                "base": {
+                  "$ref": "#/$defs/amount"
+                },
+                "rate": {
+                  "$ref": "urn:aos:common:0.1:types#/$defs/percent",
+                  "description": "In per cent: \"9\" for 9 %"
+                },
+                "quantity": {
+                  "$ref": "urn:aos:common:0.1:types#/$defs/decimal"
+                },
+                "amount": {
+                  "$ref": "#/$defs/amount"
+                },
+                "contributory": {
+                  "type": "boolean",
+                  "description": "Enters the contribution base"
+                },
+                "taxable": {
+                  "type": "boolean",
+                  "description": "Enters the taxable income"
+                }
+              }
+            }
+          },
+          "totals": {
+            "type": "object",
+            "required": [
+              "gross",
+              "net"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "gross": {
+                "$ref": "#/$defs/amount"
+              },
+              "contributoryBase": {
+                "$ref": "#/$defs/amount"
+              },
+              "employeeContributions": {
+                "$ref": "#/$defs/amount"
+              },
+              "taxableBase": {
+                "$ref": "#/$defs/amount"
+              },
+              "incomeTax": {
+                "$ref": "#/$defs/amount"
+              },
+              "net": {
+                "$ref": "#/$defs/amount"
+              },
+              "employerContributions": {
+                "$ref": "#/$defs/amount"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "amount": {
+      "description": "A figure of a payslip, in the currency of the part: the common decimal with exactly two digits after the point",
+      "allOf": [
+        {
+          "$ref": "urn:aos:common:0.1:types#/$defs/decimal"
+        },
+        {
+          "type": "string",
+          "pattern": "\\.[0-9]{2}$"
+        }
+      ]
+    }
+  }
+}

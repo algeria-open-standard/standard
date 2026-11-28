@@ -1,0 +1,62 @@
+{
+  "about": "The kinds of the documents attached to a company card, in firm.documents.",
+  "version": "0.1",
+  "codes": [
+    {
+      "code": "rc-extract",
+      "label": {
+        "en": "Extract of the commercial register",
+        "ar": "مستخرج السجل التجاري"
+      }
+    },
+    {
+      "code": "nif-certificate",
+      "label": {
+        "en": "Tax identification certificate",
+        "ar": "شهادة التعريف الجبائي"
+      }
+    },
+    {
+      "code": "nis-certificate",
+      "label": {
+        "en": "Statistical identification notice",
+        "ar": "إشعار التعريف الإحصائي"
+      }
+    },
+    {
+      "code": "tax-article-certificate",
+      "label": {
+        "en": "Tax article certificate",
+        "ar": "شهادة المادة الجبائية"
+      }
+    },
+    {
+      "code": "statutes",
+      "label": {
+        "en": "Articles of association",
+        "ar": "القانون الأساسي"
+      }
+    },
+    {
+      "code": "bank-identity",
+      "label": {
+        "en": "Bank identity statement (RIB)",
+        "ar": "كشف الهوية البنكية"
+      }
+    },
+    {
+      "code": "power-of-attorney",
+      "label": {
+        "en": "Power of attorney",
+        "ar": "وكالة"
+      }
+    },
+    {
+      "code": "other",
+      "label": {
+        "en": "Other document",
+        "ar": "وثيقة أخرى"
+      }
+    }
+  ]
+}

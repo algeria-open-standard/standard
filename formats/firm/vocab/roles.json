@@ -1,0 +1,55 @@
+{
+  "about": "The roles of the people who act for a company, in firm.representatives. The title the statutes give is written beside the role, as it is.",
+  "version": "0.1",
+  "codes": [
+    {
+      "code": "legal-representative",
+      "label": {
+        "en": "Legal representative",
+        "ar": "الممثل القانوني"
+      }
+    },
+    {
+      "code": "manager",
+      "label": {
+        "en": "Manager (gérant)",
+        "ar": "المسيّر"
+      }
+    },
+    {
+      "code": "chairman",
+      "label": {
+        "en": "Chairman of the board",
+        "ar": "رئيس مجلس الإدارة"
+      }
+    },
+    {
+      "code": "chief-executive",
+      "label": {
+        "en": "Chief executive",
+        "ar": "المدير العام"
+      }
+    },
+    {
+      "code": "director",
+      "label": {
+        "en": "Director",
+        "ar": "مدير"
+      }
+    },
+    {
+      "code": "attorney",
+      "label": {
+        "en": "Holder of a power of attorney",
+        "ar": "وكيل"
+      }
+    },
+    {
+      "code": "other",
+      "label": {
+        "en": "Other",
+        "ar": "أخرى"
+      }
+    }
+  ]
+}

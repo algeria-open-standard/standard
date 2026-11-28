@@ -1,0 +1,628 @@
+{
+  "about": "The wilayas of Algeria, by their number. The number, the name and the seat are fixed by décret n° 84-79 of 3 April 1984, completed twice; the number of wilayas (69) and of communes (1541) by loi n° 84-09, art. 3, as written by loi n° 26-06 of 4 April 2026 (JO n° 25 of 5 April 2026, p. 4). Each wilaya has its seat in the town of the same name. Names are transcribed from the French and Arabic editions of the Journal officiel; the 1984 decree is a scan, and names are written with the accents that can be read on it (Bejaia, Tebessa, Saida, Boumerdes and Naama are printed without). A number is never reused: a wilaya that disappeared would be marked, not removed. Sources: sources/company/README.md.",
+  "version": "0.1",
+  "asOf": "2026-11-28",
+  "wilayas": [
+    {
+      "code": "01",
+      "name": {
+        "fr": "Adrar",
+        "ar": "أدرار"
+      },
+      "text": "décret n° 84-79 du 3 avril 1984, art. 1 (JO n° 14 du 3 avril 1984, p. 295-296)",
+      "since": "1984-04-03"
+    },
+    {
+      "code": "02",
+      "name": {
+        "fr": "Chlef",
+        "ar": "الشلف"
+      },
+      "text": "décret n° 84-79 du 3 avril 1984, art. 1 (JO n° 14 du 3 avril 1984, p. 295-296)",
+      "since": "1984-04-03"
+    },
+    {
+      "code": "03",
+      "name": {
+        "fr": "Laghouat",
+        "ar": "الاغواط"
+      },
+      "text": "décret n° 84-79 du 3 avril 1984, art. 1 (JO n° 14 du 3 avril 1984, p. 295-296)",
+      "since": "1984-04-03"
+    },
+    {
+      "code": "04",
+      "name": {
+        "fr": "Oum El Bouaghi",
+        "ar": "أم البواقي"
+      },
+      "text": "décret n° 84-79 du 3 avril 1984, art. 1 (JO n° 14 du 3 avril 1984, p. 295-296)",
+      "since": "1984-04-03"
+    },
+    {
+      "code": "05",
+      "name": {
+        "fr": "Batna",
+        "ar": "باتنة"
+      },
+      "text": "décret n° 84-79 du 3 avril 1984, art. 1 (JO n° 14 du 3 avril 1984, p. 295-296)",
+      "since": "1984-04-03"
+    },
+    {
+      "code": "06",
+      "name": {
+        "fr": "Bejaia",
+        "ar": "بجاية"
+      },
+      "text": "décret n° 84-79 du 3 avril 1984, art. 1 (JO n° 14 du 3 avril 1984, p. 295-296)",
+      "since": "1984-04-03"
+    },
+    {
+      "code": "07",
+      "name": {
+        "fr": "Biskra",
+        "ar": "بسكرة"
+      },
+      "text": "décret n° 84-79 du 3 avril 1984, art. 1 (JO n° 14 du 3 avril 1984, p. 295-296)",
+      "since": "1984-04-03"
+    },
+    {
+      "code": "08",
+      "name": {
+        "fr": "Béchar",
+        "ar": "بشار"
+      },
+      "text": "décret n° 84-79 du 3 avril 1984, art. 1 (JO n° 14 du 3 avril 1984, p. 295-296)",
+      "since": "1984-04-03"
+    },
+    {
+      "code": "09",
+      "name": {
+        "fr": "Blida",
+        "ar": "البليدة"
+      },
+      "text": "décret n° 84-79 du 3 avril 1984, art. 1 (JO n° 14 du 3 avril 1984, p. 295-296)",
+      "since": "1984-04-03"
+    },
+    {
+      "code": "10",
+      "name": {
+        "fr": "Bouira",
+        "ar": "البويرة"
+      },
+      "text": "décret n° 84-79 du 3 avril 1984, art. 1 (JO n° 14 du 3 avril 1984, p. 295-296)",
+      "since": "1984-04-03"
+    },
+    {
+      "code": "11",
+      "name": {
+        "fr": "Tamanghasset",
+        "ar": "تامنغست"
+      },
+      "text": "décret n° 84-79 du 3 avril 1984, art. 1 (JO n° 14 du 3 avril 1984, p. 295-296)",
+      "since": "1984-04-03"
+    },
+    {
+      "code": "12",
+      "name": {
+        "fr": "Tebessa",
+        "ar": "تبسة"
+      },
+      "text": "décret n° 84-79 du 3 avril 1984, art. 1 (JO n° 14 du 3 avril 1984, p. 295-296)",
+      "since": "1984-04-03"
+    },
+    {
+      "code": "13",
+      "name": {
+        "fr": "Tlemcen",
+        "ar": "تلمسان"
+      },
+      "text": "décret n° 84-79 du 3 avril 1984, art. 1 (JO n° 14 du 3 avril 1984, p. 295-296)",
+      "since": "1984-04-03"
+    },
+    {
+      "code": "14",
+      "name": {
+        "fr": "Tiaret",
+        "ar": "تيارت"
+      },
+      "text": "décret n° 84-79 du 3 avril 1984, art. 1 (JO n° 14 du 3 avril 1984, p. 295-296)",
+      "since": "1984-04-03"
+    },
+    {
+      "code": "15",
+      "name": {
+        "fr": "Tizi Ouzou",
+        "ar": "تيزي وزو"
+      },
+      "text": "décret n° 84-79 du 3 avril 1984, art. 1 (JO n° 14 du 3 avril 1984, p. 295-296)",
+      "since": "1984-04-03"
+    },
+    {
+      "code": "16",
+      "name": {
+        "fr": "Alger",
+        "ar": "الجزائر"
+      },
+      "text": "décret n° 84-79 du 3 avril 1984, art. 1 (JO n° 14 du 3 avril 1984, p. 295-296)",
+      "since": "1984-04-03"
+    },
+    {
+      "code": "17",
+      "name": {
+        "fr": "Djelfa",
+        "ar": "الجلفة"
+      },
+      "text": "décret n° 84-79 du 3 avril 1984, art. 1 (JO n° 14 du 3 avril 1984, p. 295-296)",
+      "since": "1984-04-03"
+    },
+    {
+      "code": "18",
+      "name": {
+        "fr": "Jijel",
+        "ar": "جيجل"
+      },
+      "text": "décret n° 84-79 du 3 avril 1984, art. 1 (JO n° 14 du 3 avril 1984, p. 295-296)",
+      "since": "1984-04-03"
+    },
+    {
+      "code": "19",
+      "name": {
+        "fr": "Sétif",
+        "ar": "سطيف"
+      },
+      "text": "décret n° 84-79 du 3 avril 1984, art. 1 (JO n° 14 du 3 avril 1984, p. 295-296)",
+      "since": "1984-04-03"
+    },
+    {
+      "code": "20",
+      "name": {
+        "fr": "Saida",
+        "ar": "سعيدة"
+      },
+      "text": "décret n° 84-79 du 3 avril 1984, art. 1 (JO n° 14 du 3 avril 1984, p. 295-296)",
+      "since": "1984-04-03"
+    },
+    {
+      "code": "21",
+      "name": {
+        "fr": "Skikda",
+        "ar": "سكيكدة"
+      },
+      "text": "décret n° 84-79 du 3 avril 1984, art. 1 (JO n° 14 du 3 avril 1984, p. 295-296)",
+      "since": "1984-04-03"
+    },
+    {
+      "code": "22",
+      "name": {
+        "fr": "Sidi Bel Abbès",
+        "ar": "سيدي بلعباس"
+      },
+      "text": "décret n° 84-79 du 3 avril 1984, art. 1 (JO n° 14 du 3 avril 1984, p. 295-296)",
+      "since": "1984-04-03"
+    },
+    {
+      "code": "23",
+      "name": {
+        "fr": "Annaba",
+        "ar": "عنابة"
+      },
+      "text": "décret n° 84-79 du 3 avril 1984, art. 1 (JO n° 14 du 3 avril 1984, p. 295-296)",
+      "since": "1984-04-03"
+    },
+    {
+      "code": "24",
+      "name": {
+        "fr": "Guelma",
+        "ar": "قالمة"
+      },
+      "text": "décret n° 84-79 du 3 avril 1984, art. 1 (JO n° 14 du 3 avril 1984, p. 295-296)",
+      "since": "1984-04-03"
+    },
+    {
+      "code": "25",
+      "name": {
+        "fr": "Constantine",
+        "ar": "قسنطينة"
+      },
+      "text": "décret n° 84-79 du 3 avril 1984, art. 1 (JO n° 14 du 3 avril 1984, p. 295-296)",
+      "since": "1984-04-03"
+    },
+    {
+      "code": "26",
+      "name": {
+        "fr": "Médéa",
+        "ar": "المدية"
+      },
+      "text": "décret n° 84-79 du 3 avril 1984, art. 1 (JO n° 14 du 3 avril 1984, p. 295-296)",
+      "since": "1984-04-03"
+    },
+    {
+      "code": "27",
+      "name": {
+        "fr": "Mostaganem",
+        "ar": "مستغانم"
+      },
+      "text": "décret n° 84-79 du 3 avril 1984, art. 1 (JO n° 14 du 3 avril 1984, p. 295-296)",
+      "since": "1984-04-03"
+    },
+    {
+      "code": "28",
+      "name": {
+        "fr": "M'Sila",
+        "ar": "المسيلة"
+      },
+      "text": "décret n° 84-79 du 3 avril 1984, art. 1 (JO n° 14 du 3 avril 1984, p. 295-296)",
+      "since": "1984-04-03"
+    },
+    {
+      "code": "29",
+      "name": {
+        "fr": "Mascara",
+        "ar": "معسكر"
+      },
+      "text": "décret n° 84-79 du 3 avril 1984, art. 1 (JO n° 14 du 3 avril 1984, p. 295-296)",
+      "since": "1984-04-03"
+    },
+    {
+      "code": "30",
+      "name": {
+        "fr": "Ouargla",
+        "ar": "ورقلة"
+      },
+      "text": "décret n° 84-79 du 3 avril 1984, art. 1 (JO n° 14 du 3 avril 1984, p. 295-296)",
+      "since": "1984-04-03"
+    },
+    {
+      "code": "31",
+      "name": {
+        "fr": "Oran",
+        "ar": "وهران"
+      },
+      "text": "décret n° 84-79 du 3 avril 1984, art. 1 (JO n° 14 du 3 avril 1984, p. 295-296)",
+      "since": "1984-04-03"
+    },
+    {
+      "code": "32",
+      "name": {
+        "fr": "El Bayadh",
+        "ar": "البيض"
+      },
+      "text": "décret n° 84-79 du 3 avril 1984, art. 1 (JO n° 14 du 3 avril 1984, p. 295-296)",
+      "since": "1984-04-03"
+    },
+    {
+      "code": "33",
+      "name": {
+        "fr": "Illizi",
+        "ar": "ايليزي"
+      },
+      "text": "décret n° 84-79 du 3 avril 1984, art. 1 (JO n° 14 du 3 avril 1984, p. 295-296)",
+      "since": "1984-04-03"
+    },
+    {
+      "code": "34",
+      "name": {
+        "fr": "Bordj Bou Arréridj",
+        "ar": "برج بوعريريج"
+      },
+      "text": "décret n° 84-79 du 3 avril 1984, art. 1 (JO n° 14 du 3 avril 1984, p. 295-296)",
+      "since": "1984-04-03"
+    },
+    {
+      "code": "35",
+      "name": {
+        "fr": "Boumerdes",
+        "ar": "بومرداس"
+      },
+      "text": "décret n° 84-79 du 3 avril 1984, art. 1 (JO n° 14 du 3 avril 1984, p. 295-296)",
+      "since": "1984-04-03"
+    },
+    {
+      "code": "36",
+      "name": {
+        "fr": "El Tarf",
+        "ar": "الطارف"
+      },
+      "text": "décret n° 84-79 du 3 avril 1984, art. 1 (JO n° 14 du 3 avril 1984, p. 295-296)",
+      "since": "1984-04-03"
+    },
+    {
+      "code": "37",
+      "name": {
+        "fr": "Tindouf",
+        "ar": "تندوف"
+      },
+      "text": "décret n° 84-79 du 3 avril 1984, art. 1 (JO n° 14 du 3 avril 1984, p. 295-296)",
+      "since": "1984-04-03"
+    },
+    {
+      "code": "38",
+      "name": {
+        "fr": "Tissemsilt",
+        "ar": "تيسمسيلت"
+      },
+      "text": "décret n° 84-79 du 3 avril 1984, art. 1 (JO n° 14 du 3 avril 1984, p. 295-296)",
+      "since": "1984-04-03"
+    },
+    {
+      "code": "39",
+      "name": {
+        "fr": "El Oued",
+        "ar": "الوادي"
+      },
+      "text": "décret n° 84-79 du 3 avril 1984, art. 1 (JO n° 14 du 3 avril 1984, p. 295-296)",
+      "since": "1984-04-03"
+    },
+    {
+      "code": "40",
+      "name": {
+        "fr": "Khenchela",
+        "ar": "خنشلة"
+      },
+      "text": "décret n° 84-79 du 3 avril 1984, art. 1 (JO n° 14 du 3 avril 1984, p. 295-296)",
+      "since": "1984-04-03"
+    },
+    {
+      "code": "41",
+      "name": {
+        "fr": "Souk Ahras",
+        "ar": "سوق أهراس"
+      },
+      "text": "décret n° 84-79 du 3 avril 1984, art. 1 (JO n° 14 du 3 avril 1984, p. 295-296)",
+      "since": "1984-04-03"
+    },
+    {
+      "code": "42",
+      "name": {
+        "fr": "Tipaza",
+        "ar": "تيبازة"
+      },
+      "text": "décret n° 84-79 du 3 avril 1984, art. 1 (JO n° 14 du 3 avril 1984, p. 295-296)",
+      "since": "1984-04-03"
+    },
+    {
+      "code": "43",
+      "name": {
+        "fr": "Mila",
+        "ar": "ميلة"
+      },
+      "text": "décret n° 84-79 du 3 avril 1984, art. 1 (JO n° 14 du 3 avril 1984, p. 295-296)",
+      "since": "1984-04-03"
+    },
+    {
+      "code": "44",
+      "name": {
+        "fr": "Aïn Defla",
+        "ar": "عين الدفلى"
+      },
+      "text": "décret n° 84-79 du 3 avril 1984, art. 1 (JO n° 14 du 3 avril 1984, p. 295-296)",
+      "since": "1984-04-03"
+    },
+    {
+      "code": "45",
+      "name": {
+        "fr": "Naama",
+        "ar": "النعامة"
+      },
+      "text": "décret n° 84-79 du 3 avril 1984, art. 1 (JO n° 14 du 3 avril 1984, p. 295-296)",
+      "since": "1984-04-03"
+    },
+    {
+      "code": "46",
+      "name": {
+        "fr": "Aïn Témouchent",
+        "ar": "عين تيموشنت"
+      },
+      "text": "décret n° 84-79 du 3 avril 1984, art. 1 (JO n° 14 du 3 avril 1984, p. 295-296)",
+      "since": "1984-04-03"
+    },
+    {
+      "code": "47",
+      "name": {
+        "fr": "Ghardaïa",
+        "ar": "غرداية"
+      },
+      "text": "décret n° 84-79 du 3 avril 1984, art. 1 (JO n° 14 du 3 avril 1984, p. 295-296)",
+      "since": "1984-04-03"
+    },
+    {
+      "code": "48",
+      "name": {
+        "fr": "Relizane",
+        "ar": "غليزان"
+      },
+      "text": "décret n° 84-79 du 3 avril 1984, art. 1 (JO n° 14 du 3 avril 1984, p. 295-296)",
+      "since": "1984-04-03"
+    },
+    {
+      "code": "49",
+      "name": {
+        "fr": "Timimoun",
+        "ar": "تيميمون"
+      },
+      "text": "décret présidentiel n° 21-117 du 22 mars 2021, art. 1 (JO n° 22 du 25 mars 2021, p. 7)",
+      "since": "2021-03-25"
+    },
+    {
+      "code": "50",
+      "name": {
+        "fr": "Bordj Badji Mokhtar",
+        "ar": "برج باجي مختار"
+      },
+      "text": "décret présidentiel n° 21-117 du 22 mars 2021, art. 1 (JO n° 22 du 25 mars 2021, p. 7)",
+      "since": "2021-03-25"
+    },
+    {
+      "code": "51",
+      "name": {
+        "fr": "Ouled Djellal",
+        "ar": "أولاد جلال"
+      },
+      "text": "décret présidentiel n° 21-117 du 22 mars 2021, art. 1 (JO n° 22 du 25 mars 2021, p. 7)",
+      "since": "2021-03-25"
+    },
+    {
+      "code": "52",
+      "name": {
+        "fr": "Béni Abbès",
+        "ar": "بني عباس"
+      },
+      "text": "décret présidentiel n° 21-117 du 22 mars 2021, art. 1 (JO n° 22 du 25 mars 2021, p. 7)",
+      "since": "2021-03-25"
+    },
+    {
+      "code": "53",
+      "name": {
+        "fr": "In Salah",
+        "ar": "إن صالح"
+      },
+      "text": "décret présidentiel n° 21-117 du 22 mars 2021, art. 1 (JO n° 22 du 25 mars 2021, p. 7)",
+      "since": "2021-03-25"
+    },
+    {
+      "code": "54",
+      "name": {
+        "fr": "In Guezzam",
+        "ar": "إن قزام"
+      },
+      "text": "décret présidentiel n° 21-117 du 22 mars 2021, art. 1 (JO n° 22 du 25 mars 2021, p. 7)",
+      "since": "2021-03-25"
+    },
+    {
+      "code": "55",
+      "name": {
+        "fr": "Touggourt",
+        "ar": "توقرت"
+      },
+      "text": "décret présidentiel n° 21-117 du 22 mars 2021, art. 1 (JO n° 22 du 25 mars 2021, p. 7)",
+      "since": "2021-03-25"
+    },
+    {
+      "code": "56",
+      "name": {
+        "fr": "Djanet",
+        "ar": "جانت"
+      },
+      "text": "décret présidentiel n° 21-117 du 22 mars 2021, art. 1 (JO n° 22 du 25 mars 2021, p. 7)",
+      "since": "2021-03-25"
+    },
+    {
+      "code": "57",
+      "name": {
+        "fr": "El M'Ghaier",
+        "ar": "المغير"
+      },
+      "text": "décret présidentiel n° 21-117 du 22 mars 2021, art. 1 (JO n° 22 du 25 mars 2021, p. 7)",
+      "since": "2021-03-25"
+    },
+    {
+      "code": "58",
+      "name": {
+        "fr": "El Meniaa",
+        "ar": "المنيعة"
+      },
+      "text": "décret présidentiel n° 21-117 du 22 mars 2021, art. 1 (JO n° 22 du 25 mars 2021, p. 7)",
+      "since": "2021-03-25"
+    },
+    {
+      "code": "59",
+      "name": {
+        "fr": "Aflou",
+        "ar": "أفلو"
+      },
+      "text": "décret présidentiel n° 26-206 du 25 mai 2026, art. 1 (JO n° 40 du 3 juin 2026, p. 5)",
+      "since": "2026-06-03"
+    },
+    {
+      "code": "60",
+      "name": {
+        "fr": "Barika",
+        "ar": "بريكة"
+      },
+      "text": "décret présidentiel n° 26-206 du 25 mai 2026, art. 1 (JO n° 40 du 3 juin 2026, p. 5)",
+      "since": "2026-06-03"
+    },
+    {
+      "code": "61",
+      "name": {
+        "fr": "El Kantara",
+        "ar": "القنطرة"
+      },
+      "text": "décret présidentiel n° 26-206 du 25 mai 2026, art. 1 (JO n° 40 du 3 juin 2026, p. 5)",
+      "since": "2026-06-03"
+    },
+    {
+      "code": "62",
+      "name": {
+        "fr": "Bir El Ater",
+        "ar": "بئر العاتر"
+      },
+      "text": "décret présidentiel n° 26-206 du 25 mai 2026, art. 1 (JO n° 40 du 3 juin 2026, p. 5)",
+      "since": "2026-06-03"
+    },
+    {
+      "code": "63",
+      "name": {
+        "fr": "El Aricha",
+        "ar": "العريشة"
+      },
+      "text": "décret présidentiel n° 26-206 du 25 mai 2026, art. 1 (JO n° 40 du 3 juin 2026, p. 5)",
+      "since": "2026-06-03"
+    },
+    {
+      "code": "64",
+      "name": {
+        "fr": "Ksar Chellala",
+        "ar": "قصر الشلالة"
+      },
+      "text": "décret présidentiel n° 26-206 du 25 mai 2026, art. 1 (JO n° 40 du 3 juin 2026, p. 5)",
+      "since": "2026-06-03"
+    },
+    {
+      "code": "65",
+      "name": {
+        "fr": "Aïn Ouessara",
+        "ar": "عين وسارة"
+      },
+      "text": "décret présidentiel n° 26-206 du 25 mai 2026, art. 1 (JO n° 40 du 3 juin 2026, p. 5)",
+      "since": "2026-06-03"
+    },
+    {
+      "code": "66",
+      "name": {
+        "fr": "Messaad",
+        "ar": "مسعد"
+      },
+      "text": "décret présidentiel n° 26-206 du 25 mai 2026, art. 1 (JO n° 40 du 3 juin 2026, p. 5)",
+      "since": "2026-06-03"
+    },
+    {
+      "code": "67",
+      "name": {
+        "fr": "Ksar El Boukhari",
+        "ar": "قصر البخاري"
+      },
+      "text": "décret présidentiel n° 26-206 du 25 mai 2026, art. 1 (JO n° 40 du 3 juin 2026, p. 5)",
+      "since": "2026-06-03"
+    },
+    {
+      "code": "68",
+      "name": {
+        "fr": "Bou Saâda",
+        "ar": "بوسعادة"
+      },
+      "text": "décret présidentiel n° 26-206 du 25 mai 2026, art. 1 (JO n° 40 du 3 juin 2026, p. 5)",
+      "since": "2026-06-03"
+    },
+    {
+      "code": "69",
+      "name": {
+        "fr": "El Abiodh Sidi Cheikh",
+        "ar": "الأبيض سيدي الشيخ"
+      },
+      "text": "décret présidentiel n° 26-206 du 25 mai 2026, art. 1 (JO n° 40 du 3 juin 2026, p. 5)",
+      "since": "2026-06-03"
+    }
+  ]
+}

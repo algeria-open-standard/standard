@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aos:format:invoice:0.1:cancellation",
+  "title": "invoice.cancellation 0.1: the document of this file is cancelled",
+  "description": "The \"facture annulée\" mention of décret exécutif n° 05-468, art. 10, written by the seller in a later segment of the same file. The cancelled document stays in the file and in the seller's series, as a cancelled paper invoice stays in its stub book.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "version",
+    "document",
+    "cancelledOn"
+  ],
+  "properties": {
+    "type": {
+      "const": "invoice.cancellation"
+    },
+    "version": {
+      "const": "0.1"
+    },
+    "salt": {
+      "$ref": "urn:aos:common:0.1:types#/$defs/salt",
+      "description": "A random string that states nothing (urn:aos:common:0.1:types#/$defs/salt). Withholding is not a use of this format, and a salt is seldom needed (formats/invoice/README.md, 3)"
+    },
+    "document": {
+      "$ref": "urn:aos:common:0.1:reference",
+      "description": "The document cancelled: the one of the first segment of this file"
+    },
+    "cancelledOn": {
+      "$ref": "urn:aos:common:0.1:types#/$defs/date"
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "replacedBy": {
+      "$ref": "urn:aos:common:0.1:reference",
+      "description": "The document issued in its place, when there is one"
+    }
+  }
+}

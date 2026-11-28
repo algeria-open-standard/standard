@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aos:format:firm:0.1:representatives",
+  "title": "firm.representatives 0.1: who acts for the company",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "version",
+    "representatives"
+  ],
+  "properties": {
+    "type": {
+      "const": "firm.representatives"
+    },
+    "version": {
+      "const": "0.1"
+    },
+    "salt": {
+      "$ref": "urn:aos:common:0.1:types#/$defs/salt",
+      "description": "A random string that states nothing (urn:aos:common:0.1:types#/$defs/salt). A writer SHOULD give one to a part the company may withhold, the bank part first (formats/firm/README.md, 2.3)"
+    },
+    "representatives": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "person",
+          "role",
+          "period"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "person": {
+            "$ref": "urn:aos:common:0.1:person"
+          },
+          "role": {
+            "$ref": "urn:aos:common:0.1:types#/$defs/code",
+            "description": "A code of vocab/roles.json, or x-… for a role of one's own"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The title as the statutes or the deed write it: gérant, président du conseil d'administration…"
+          },
+          "powers": {
+            "type": "string",
+            "minLength": 1,
+            "description": "What the person may do in the name of the company, in words, when it is limited"
+          },
+          "basis": {
+            "enum": [
+              "statutes",
+              "general-meeting",
+              "board",
+              "power-of-attorney",
+              "other"
+            ],
+            "description": "Where the person draws the power from"
+          },
+          "period": {
+            "$ref": "urn:aos:common:0.1:period",
+            "description": "from: the day the power starts; to: the day it ended, null while it holds"
+          },
+          "document": {
+            "type": "string",
+            "pattern": "^files/.+$",
+            "description": "The attached deed that gives the power, when there is one"
+          }
+        }
+      }
+    }
+  }
+}

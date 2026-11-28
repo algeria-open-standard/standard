@@ -1,9 +1,11 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:aos:spec:0.1:seals",
-  "title": "AOS 0.1, cachets d’un segment (seals.json) : sérialisation JSON générale de JWS (RFC 7515), charge utile détachée",
+  "$id": "urn:aos:spec:0.3:seals",
+  "title": "AOS seals 0.3, the seals of a segment (seals.json): general JSON serialization of JWS (RFC 7515), detached payload. A segment that is not sealed has no seals.json: an empty list is not allowed. Beside a seal, the receipt of the directory that witnessed it.",
   "type": "object",
-  "required": ["signatures"],
+  "required": [
+    "signatures"
+  ],
   "additionalProperties": false,
   "properties": {
     "signatures": {
@@ -11,18 +13,61 @@
       "minItems": 1,
       "items": {
         "type": "object",
-        "required": ["protected", "signature"],
+        "required": [
+          "protected",
+          "signature"
+        ],
         "additionalProperties": false,
         "properties": {
-          "protected": { "type": "string", "pattern": "^[A-Za-z0-9_-]+$" },
-          "signature": { "type": "string", "pattern": "^[A-Za-z0-9_-]+$" },
+          "protected": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]+$"
+          },
+          "signature": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]+$"
+          },
           "header": {
             "type": "object",
-            "description": "Non protégé : preuves ajoutées après l’apposition du cachet (horodatage, reçu de registre). Rien ici n’est couvert par le cachet.",
+            "description": "Unprotected: evidence added after the seal was affixed. Nothing here is covered by the seal. In 0.3 one type is defined, \"aos-witness\": the receipt of a key directory that witnessed the seal (seal.md, 6).",
             "properties": {
               "aosEvidence": {
                 "type": "array",
-                "items": { "type": "object", "required": ["type"], "properties": { "type": { "type": "string" } } }
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "type"
+                  ],
+                  "properties": {
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "if": {
+                    "properties": {
+                      "type": {
+                        "const": "aos-witness"
+                      }
+                    }
+                  },
+                  "then": {
+                    "required": [
+                      "type",
+                      "receipt"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "type": {
+                        "const": "aos-witness"
+                      },
+                      "receipt": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+$",
+                        "description": "The receipt: a JWS in compact serialization, sealed by the directory (see $defs/receiptHeader and $defs/receiptPayload)"
+                      }
+                    }
+                  }
+                }
               }
             }
           }
@@ -32,17 +77,261 @@
   },
   "$defs": {
     "protectedHeader": {
-      "title": "En-tête protégé, une fois décodé",
+      "title": "Protected header, once decoded",
       "type": "object",
-      "required": ["alg", "typ", "kid", "jwk", "aosKind", "aosRole"],
+      "required": [
+        "alg",
+        "typ",
+        "kid",
+        "jwk",
+        "aosKind",
+        "aosRole"
+      ],
       "properties": {
-        "alg": { "enum": ["EdDSA", "ES256"] },
-        "typ": { "const": "aos-seal+jws" },
-        "kid": { "type": "string", "description": "Empreinte de la clé publique, RFC 7638, SHA-256, base64url" },
-        "jwk": { "type": "object", "required": ["kty", "crv", "x"], "properties": { "kty": { "enum": ["OKP", "EC"] }, "crv": { "enum": ["Ed25519", "P-256"] }, "x": { "type": "string" }, "y": { "type": "string" }, "d": false }, "description": "La clé publique, et elle seule : le membre d, qui porte la clé privée, est interdit" },
-        "x5c": { "type": "array", "items": { "type": "string" }, "description": "Chaîne de certificats X.509 (RFC 7515, 4.1.6) quand la clé est certifiée par un prestataire" },
-        "aosKind": { "enum": ["seal", "signature"], "description": "seal : cachet d’une personne morale ; signature : signature d’une personne physique" },
-        "aosRole": { "type": "string", "description": "issuer pour l’émetteur du segment" }
+        "alg": {
+          "enum": [
+            "EdDSA",
+            "ES256"
+          ]
+        },
+        "typ": {
+          "const": "aos-seal+jws"
+        },
+        "kid": {
+          "type": "string",
+          "description": "Thumbprint of the public key, RFC 7638, SHA-256, base64url"
+        },
+        "jwk": {
+          "type": "object",
+          "required": [
+            "kty",
+            "crv",
+            "x"
+          ],
+          "properties": {
+            "kty": {
+              "enum": [
+                "OKP",
+                "EC"
+              ]
+            },
+            "crv": {
+              "enum": [
+                "Ed25519",
+                "P-256"
+              ]
+            },
+            "x": {
+              "type": "string"
+            },
+            "y": {
+              "type": "string"
+            },
+            "d": false
+          },
+          "description": "The public key, and it alone: the member d, which carries the private key, is forbidden"
+        },
+        "x5c": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "X.509 certificate chain (RFC 7515, 4.1.6) when the key is certified by a provider"
+        },
+        "aosKind": {
+          "enum": [
+            "seal",
+            "signature"
+          ],
+          "description": "seal: seal of a legal person; signature: signature of a natural person"
+        },
+        "aosRole": {
+          "type": "string",
+          "description": "issuer for the issuer of the segment"
+        }
+      }
+    },
+    "witnessRequestHeader": {
+      "title": "Protected header of a witness request, once decoded: the request is a compact JWS signed with the key that made the seal",
+      "type": "object",
+      "required": [
+        "alg",
+        "typ",
+        "kid"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "alg": {
+          "enum": [
+            "EdDSA",
+            "ES256"
+          ]
+        },
+        "typ": {
+          "const": "aos-witness-request+jws"
+        },
+        "kid": {
+          "type": "string",
+          "description": "Thumbprint of the key that made the seal: the one the directory publishes"
+        }
+      }
+    },
+    "witnessRequestPayload": {
+      "title": "Payload of a witness request",
+      "type": "object",
+      "required": [
+        "fingerprint",
+        "directory"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "fingerprint": {
+          "type": "string",
+          "pattern": "^sha-256:[0-9a-f]{64}$",
+          "description": "SHA-256 over the ASCII bytes of \"<protected>.<signature>\", the two strings of the seal as seals.json writes them"
+        },
+        "directory": {
+          "type": "string",
+          "description": "The host of the address of the directory the request is for, with its port if it has one, in lowercase"
+        }
+      }
+    },
+    "receiptHeader": {
+      "title": "Protected header of a receipt, once decoded: the receipt is a compact JWS sealed with the key of the directory",
+      "type": "object",
+      "required": [
+        "alg",
+        "typ",
+        "kid"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "alg": {
+          "enum": [
+            "EdDSA",
+            "ES256"
+          ]
+        },
+        "typ": {
+          "const": "aos-witness+jws"
+        },
+        "kid": {
+          "type": "string",
+          "description": "Thumbprint of the key of the directory"
+        }
+      }
+    },
+    "receiptPayload": {
+      "title": "Payload of a receipt: what the directory wrote in its public log, and for which key",
+      "type": "object",
+      "required": [
+        "fingerprint",
+        "kid",
+        "witnessedAt",
+        "directory",
+        "log"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "fingerprint": {
+          "type": "string",
+          "pattern": "^sha-256:[0-9a-f]{64}$"
+        },
+        "kid": {
+          "type": "string",
+          "description": "Thumbprint of the key that made the seal and asked for the receipt"
+        },
+        "witnessedAt": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+          "description": "When the directory received the request: RFC 3339, UTC, to the second. It is the \"at\" of the entry of the log"
+        },
+        "directory": {
+          "type": "string",
+          "description": "The host of the address of the directory. Informative: a verifier knows a directory by its key"
+        },
+        "log": {
+          "type": "object",
+          "required": [
+            "seq",
+            "hash"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "seq": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "The rank of the entry in the public log"
+            },
+            "hash": {
+              "type": "string",
+              "pattern": "^sha-256:[0-9a-f]{64}$",
+              "description": "The hash of that entry"
+            }
+          }
+        }
+      }
+    },
+    "logEntryWitness": {
+      "title": "The entry a directory writes in its public log when it witnesses a seal. It names neither the key nor its holder",
+      "type": "object",
+      "required": [
+        "seq",
+        "at",
+        "kind",
+        "kid",
+        "holder",
+        "detail",
+        "previous",
+        "hash"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "seq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "at": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+        },
+        "kind": {
+          "const": "seal-witnessed"
+        },
+        "kid": {
+          "type": "null"
+        },
+        "holder": {
+          "type": "null"
+        },
+        "detail": {
+          "type": "object",
+          "required": [
+            "fingerprint"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "fingerprint": {
+              "type": "string",
+              "pattern": "^sha-256:[0-9a-f]{64}$"
+            }
+          }
+        },
+        "previous": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "pattern": "^sha-256:[0-9a-f]{64}$"
+            }
+          ]
+        },
+        "hash": {
+          "type": "string",
+          "pattern": "^sha-256:[0-9a-f]{64}$"
+        }
       }
     }
   }

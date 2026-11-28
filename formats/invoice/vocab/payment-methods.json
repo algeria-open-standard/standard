@@ -1,0 +1,62 @@
+{
+  "about": "The methods of payment an invoice.document names (décret exécutif n° 05-468, art. 3, 1°: the method of payment is a mention). The non-cash means are those of décret exécutif n° 15-153. The Arabic labels were not compared with an Arabic edition.",
+  "version": "0.1",
+  "codes": [
+    {
+      "code": "cash",
+      "label": {
+        "en": "Cash",
+        "ar": "نقدًا"
+      }
+    },
+    {
+      "code": "cheque",
+      "label": {
+        "en": "Cheque",
+        "ar": "صك"
+      }
+    },
+    {
+      "code": "transfer",
+      "label": {
+        "en": "Bank transfer",
+        "ar": "تحويل"
+      }
+    },
+    {
+      "code": "card",
+      "label": {
+        "en": "Payment card",
+        "ar": "بطاقة دفع"
+      }
+    },
+    {
+      "code": "direct-debit",
+      "label": {
+        "en": "Direct debit",
+        "ar": "اقتطاع"
+      }
+    },
+    {
+      "code": "bill-of-exchange",
+      "label": {
+        "en": "Bill of exchange",
+        "ar": "سفتجة"
+      }
+    },
+    {
+      "code": "promissory-note",
+      "label": {
+        "en": "Promissory note",
+        "ar": "سند لأمر"
+      }
+    },
+    {
+      "code": "other",
+      "label": {
+        "en": "Other",
+        "ar": "أخرى"
+      }
+    }
+  ]
+}

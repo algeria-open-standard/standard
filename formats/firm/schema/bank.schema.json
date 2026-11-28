@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aos:format:firm:0.1:bank",
+  "title": "firm.bank 0.1: where the company is paid",
+  "type": "object",
+  "additionalProperties": false,
+  "description": "Bank details are what a fraudster changes. A reader shows when they differ from an earlier card of the same company, and whether a seal of the company covers them (formats/firm/README.md, 4).",
+  "required": [
+    "type",
+    "version",
+    "accounts"
+  ],
+  "properties": {
+    "type": {
+      "const": "firm.bank"
+    },
+    "version": {
+      "const": "0.1"
+    },
+    "salt": {
+      "$ref": "urn:aos:common:0.1:types#/$defs/salt",
+      "description": "A random string that states nothing (urn:aos:common:0.1:types#/$defs/salt). A writer SHOULD give one to a part the company may withhold, the bank part first (formats/firm/README.md, 2.3)"
+    },
+    "accounts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "account"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "account": {
+            "$ref": "urn:aos:common:0.1:bank-account"
+          },
+          "purpose": {
+            "enum": [
+              "main",
+              "payments-in",
+              "payments-out",
+              "other"
+            ],
+            "description": "What the account is for. \"main\" or \"payments-in\" is where the company asks to be paid"
+          },
+          "period": {
+            "$ref": "urn:aos:common:0.1:period",
+            "description": "from: the day the company uses the account from; to: null while it does"
+          }
+        }
+      }
+    }
+  }
+}

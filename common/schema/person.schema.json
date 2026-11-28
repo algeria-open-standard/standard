@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aos:common:0.1:person",
+  "title": "common person 0.1: the least that names a person",
+  "description": "Only what the use needs. A format that needs more about a person asks for it in its own part, beside the person, and says why.",
+  "type": "object",
+  "required": [
+    "familyName",
+    "givenNames"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "familyName": {
+      "type": "string",
+      "minLength": 1,
+      "description": "In Latin characters, as on the identity document; in Arabic when the document gives no Latin form"
+    },
+    "givenNames": {
+      "type": "string",
+      "minLength": 1
+    },
+    "familyNameAr": {
+      "type": "string",
+      "minLength": 1,
+      "description": "In Arabic, when `familyName` is in Latin characters and the Arabic form is known"
+    },
+    "givenNamesAr": {
+      "type": "string",
+      "minLength": 1
+    },
+    "birthDate": {
+      "$ref": "urn:aos:common:0.1:types#/$defs/date"
+    },
+    "nationality": {
+      "$ref": "urn:aos:common:0.1:types#/$defs/country"
+    },
+    "identifiers": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:aos:common:0.1:identifier"
+      },
+      "description": "Numbers of the person, only where the use requires one: dz:nin, dz:nss, dz:cni"
+    }
+  }
+}

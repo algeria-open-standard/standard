@@ -1,122 +1,196 @@
 # Algeria Open Standard
 
-Des formats ouverts pour que les logiciels algériens se comprennent : un dossier
-sorti d'un logiciel se lit dans un autre, et celui qui le reçoit peut vérifier
-qui l'a émis et que rien n'y a été changé.
+[العربية](README.ar.md)
 
-**État : brouillon 0.1.** Rien ici n'est figé. Le premier format, `.hr`, est en
-cours de mise en œuvre ; les autres secteurs viendront par le même chemin.
+Open formats so that Algerian software understands each other: a file that
+leaves one program can be read in another, and when its issuer sealed it,
+whoever receives it can check who issued it and that nothing in it was changed.
 
-Algeria Open Standard (AOS) est une initiative d'éditeurs de logiciels. Ce n'est
-pas une norme de l'État ni d'un organisme public, et il ne prétend pas l'être.
+**Status: draft.** The core is at 0.2, the seals and trust at 0.3, the common
+building blocks at 0.1, the format `.hr` at 0.2, `.firm`, `.books` and `.invoice` at 0.1. Nothing
+here is frozen; other sectors will come the same way.
 
-## Ce que le standard définit
+Algeria Open Standard (AOS) is an initiative of software publishers. It is not
+a standard of the State or of a public body, and does not claim to be one.
 
-| Couche | Ce qu'elle fixe | Document |
+## What the standard defines
+
+| Layer | What it fixes | Document |
 | --- | --- | --- |
-| Socle | Le conteneur, les segments, les empreintes, les versions | [spec/core.md](spec/core.md) |
-| Cachets | Comment un émetteur scelle ce qu'il émet, et comment les émetteurs successifs s'enchaînent | [spec/seal.md](spec/seal.md) |
-| Confiance | Comment celui qui vérifie sait à qui appartient une clé, l'annuaire des clés, et ce que dit la loi | [spec/trust.md](spec/trust.md) |
-| Formats | Les données d'un secteur : `.hr` aujourd'hui | [formats/](formats/) |
+| Core | The container, the segments, the digests, the chain, what a reader says of a file, the versions | [spec/core.md](spec/core.md) |
+| Seals | How an issuer seals what it issues, at once or afterwards, how a seal is verified, and how its time is proved | [spec/seal.md](spec/seal.md) |
+| Trust | How a verifier knows whose key a key is, the key directory, and what the law says | [spec/trust.md](spec/trust.md) |
+| Common building blocks | The forms of a day and of a number, a company, a person, an address, a contact, a sum of money, an identifier, a period, an attached document, a reference to a document held elsewhere, a bank account: what every format is built from, and the design rules it follows | [common/](common/README.md) |
+| Formats | The data of a use: `.hr`, `.firm`, `.books` and `.invoice` today | [formats/](formats/) |
 
-Un format ne redéfinit jamais le socle ni les cachets : il dit seulement quelles
-parties un fichier contient et ce qu'elles veulent dire. C'est ce qui permet
-d'ajouter la facturation, la comptabilité, la santé ou l'éducation sans refaire
-la sécurité à chaque fois.
+A format never redefines the core or the seals: it only says which parts a file
+holds and what they mean. That is what lets invoicing, accounting, health or
+education be added without redoing the security each time. How the formats
+use the common blocks and point to each other is on [the map](MAP.md).
 
-## Les formats
+## The format, then the seal
 
-| Extension | Secteur | Version | État |
+Writing a file and sealing it are two acts. Software adopts the standard at one
+of two levels ([spec/core.md](spec/core.md), 8):
+
+| Level | The software | Keys |
+| --- | --- | --- |
+| 1. Format | Reads and writes the files. What it writes is not sealed | None |
+| 2. Seals | Also seals and verifies | The company holds its own |
+
+A file that is not sealed is a conforming file: it carries the data from one
+program to another, and proves nothing about who wrote it. The company may
+seal it afterwards, with a tool it runs on its own premises, without the
+software that wrote the file ever seeing its key. A reader never says "valid"
+alone: it says how much of a file is sealed.
+
+## What a seal proves, and when
+
+A seal proves who sealed a segment and that it did not change since. It does
+not prove when: the date in a segment is its issuer's word. So whoever seals
+sends the fingerprint of the seal to the key directory, which writes it in its
+public log with the time and answers with a receipt, kept in the file beside
+the seal ([spec/seal.md](spec/seal.md), 6). The directory sees a fingerprint,
+never the file.
+
+This matters the day a key is stolen: once a key is revoked, its seals are
+believed only if a receipt places them before the revocation. A date written
+in a file by whoever holds the key is not enough. A reader says of every seal
+whether its time is proven or only declared.
+
+## The formats
+
+| Extension | Sector | Version | Status |
 | --- | --- | --- | --- |
-| [`.hr`](formats/hr/README.md) | Ressources humaines et paie : le dossier d'un salarié | 0.1 | brouillon |
+| [`.hr`](formats/hr/README.md) | Human resources and payroll: the file of an employee | 0.2 | draft |
+| [`.firm`](formats/firm/README.md) | The company card: who a company is, who acts for it, where it is paid | 0.1 | draft |
+| [`.books`](formats/books/README.md) | Accounting entries: the books of one entity for one financial year, in the accounts of the SCF | 0.1 | draft |
+| [`.invoice`](formats/invoice/README.md) | The invoice, the delivery note, the summary invoice and the credit note: one document per file, with the mentions of décret exécutif n° 05-468 | 0.1 | draft |
 
-La liste qui fait foi est [registry/formats.json](registry/formats.json).
+The list that prevails is [registry/formats.json](registry/formats.json).
 
-## Les principes
+## The principles
 
-1. **Le fichier appartient à celui dont il parle.** Un salarié emporte son
-   dossier, choisit à qui il le donne, et peut le donner sans certaines parties.
-2. **Chacun scelle sa part.** Un émetteur répond de ce qu'il a écrit, pas de ce
-   qu'un autre a écrit avant lui. Personne ne réécrit le segment d'un autre.
-3. **La clé privée ne quitte jamais son détenteur.** Chaque entreprise crée la
-   sienne. L'annuaire du standard ne reçoit que des clés publiques.
-4. **Vérifier ne demande la permission de personne.** Un fichier se vérifie hors
-   ligne, avec des outils libres, sans compte ni abonnement.
-5. **Ce qui existe déjà n'est pas réinventé.** ZIP, JSON, JSON Schema, JWS
-   (RFC 7515), Ed25519 (RFC 8032), X.509 : des briques que tous les langages
-   savent lire.
-6. **La spécification est prouvée par du code.** Chaque règle a un test, chaque
-   format a des fichiers d'exemple que toute mise en œuvre doit juger de la même
-   façon.
-7. **Rien que la loi ne permette.** Le standard se tient dans le cadre de la loi
-   sur les services de confiance et de la loi sur les données personnelles, et
-   dit ce qu'il ne garantit pas.
+1. **The file belongs to the person it is about.** An employee takes their file
+   with them, chooses who to give it to, and may give it without some parts.
+2. **Each one seals its own share.** An issuer answers for what it wrote, not
+   for what another wrote before it. Nobody rewrites another's segment. A
+   share that was not sealed is said to be so, in plain words.
+3. **The private key never leaves its holder.** Each company creates its own.
+   The key directory of the standard receives public keys only.
+4. **Verifying needs nobody's permission.** A file is verified offline, with
+   free tools, without an account or a subscription.
+5. **What exists is not reinvented.** ZIP, JSON, JSON Schema, JWS (RFC 7515),
+   Ed25519 (RFC 8032), X.509: building blocks every language can read.
+6. **The specification is proved by code.** Every rule has a test, and every
+   format has example files that every implementation must judge the same way.
+7. **Nothing the law does not allow.** The standard stays within the law on
+   trust services and the law on personal data, and says what it does not
+   guarantee.
 
-## Essayer
+## Trying it
 
-Il faut Node 22.2 ou plus récent.
+Node 22.2 or later is needed.
 
 ```sh
 cd impl/js
 pnpm install
-pnpm test                                   # les tests du socle, des cachets et du format .hr
+pnpm test                                   # the tests of the core, of the seals, of the common blocks and of the .hr, .firm, .books and .invoice formats
 
 node src/cli.mjs verify ../../formats/hr/examples/amine-benali-2028.hr --trust ../../formats/hr/examples/trust.json
 ```
 
-L'exemple est le dossier d'un salarié fictif, scellé par une première entreprise
-en 2026 puis par la suivante en 2028. La commande dit, pour chaque segment, qui
-l'a scellé, si chaque partie est intacte, et si la chaîne est complète.
+The example is the file of a fictitious employee, sealed by a first company in
+2026 and by the next one in 2028. The command says how much of the file is
+sealed and, for each segment, who sealed it, whether each part is intact, and
+whether the chain is complete.
 
-## Le dépôt
+A seal whose time a directory witnessed, and the seal of a key that was
+revoked since, with and without its receipt:
+
+```sh
+cd ../../formats/hr/examples
+node ../../../impl/js/src/cli.mjs verify amine-benali-2026-witnessed.hr --trust trust.json
+node ../../../impl/js/src/cli.mjs verify amine-benali-2031-revoked-key-witnessed.hr --trust trust.json
+node ../../../impl/js/src/cli.mjs verify amine-benali-2031-revoked-key.hr --trust trust.json
+cd ../../../impl/js
+```
+
+The same file as software that does not seal writes it, then sealed afterwards
+with the test key of its issuer:
+
+```sh
+cd ../../formats/hr/examples
+node ../../../impl/js/src/cli.mjs verify amine-benali-2026-unsealed.hr
+node ../../../impl/js/src/cli.mjs seal amine-benali-2026-unsealed.hr --key keys/atlas-conseil.test-key.json --out sealed.hr
+node ../../../impl/js/src/cli.mjs verify sealed.hr --trust trust.json
+```
+
+## The repository
 
 ```
-spec/            le socle, les cachets, la confiance ; spec/schema/ leurs schémas JSON
-formats/hr/      le format .hr : sa spécification, ses schémas, son vocabulaire, ses exemples
-formats/_template/  le point de départ d'un nouveau format
-registry/        les formats, les schémas d'identifiants, les préfixes d'extension, les mises en œuvre
-process/         la méthode
-proposals/       les propositions
-impl/js/         la mise en œuvre de référence et ses tests
+spec/            the core, the seals, trust; spec/schema/ their JSON Schemas
+common/          the common building blocks: their schemas, design rules and vocabularies (the wilayas, the kinds of a reference)
+formats/hr/      the .hr format: its specification, schemas, vocabulary and examples
+formats/firm/    the .firm format: the company card
+formats/books/  the .books format: accounting entries
+formats/invoice/ the .invoice format: the invoice and its family
+sources/         the index of the texts read at the source (the files stay out of git)
+MAP.md           the map of the formats
+formats/_template/  where a new format starts
+registry/        the formats, the identifier schemes, the findings a reader reports, the extension prefixes, the implementations
+process/         the process
+proposals/       the proposals
+impl/js/         the reference implementation and its tests
 ```
 
-## Ajouter un format
+## Adding a format
 
-Un nouveau format part de [formats/_template/](formats/_template/README.md) :
-un identifiant, une extension, les parties qu'il définit avec leurs schémas, un
-vocabulaire, des fichiers d'exemple scellés, et les tests qui les jugent.
+A new format starts from [formats/_template/](formats/_template/README.md): an
+identifier, an extension, the parts it defines with their schemas, a
+vocabulary, example files, sealed and not, and the tests that judge them.
 
-Il suit [la méthode](process/README.md) : une discussion, une proposition, une
-revue publique, une décision écrite. Un format devient stable quand **deux
-mises en œuvre indépendantes**, de deux organisations, se lisent l'une l'autre.
+It follows [the process](process/README.md): a discussion, a proposal, a public
+review, a written decision. A format becomes stable when **two independent
+implementations**, from two organisations, read each other's files.
 
-## Participer
+## Taking part
 
 | | |
 | --- | --- |
-| [CONTRIBUTING.md](CONTRIBUTING.md) | Par où commencer, et les règles d'une demande de fusion |
-| [process/README.md](process/README.md) | La méthode : sortes de changement, propositions, états d'un format, extensions |
-| [GOVERNANCE.md](GOVERNANCE.md) | Les rôles, le comité, la période de démarrage |
-| [proposals/](proposals/README.md) | Les propositions, acceptées ou non |
-| [SECURITY.md](SECURITY.md) | Signaler un défaut de sécurité |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Where to start, and the rules of a pull request |
+| [process/README.md](process/README.md) | The process: kinds of change, proposals, states of a format, extensions |
+| [GOVERNANCE.md](GOVERNANCE.md) | The roles, the committee, the start-up period |
+| [proposals/](proposals/README.md) | The proposals, accepted or not |
+| [SECURITY.md](SECURITY.md) | Reporting a security defect |
 
-## Ce qui n'est pas encore là
+## Around the standard
 
-- Le chiffrement d'un fichier : un `.hr` voyage aujourd'hui en clair et doit
-  être transmis par un moyen protégé.
-- L'annuaire des clés publiques : décidé et décrit dans
-  [spec/trust.md](spec/trust.md), pas encore en service. D'ici là, une clé se
-  remet directement ou se publie sur le domaine de son détenteur.
-- L'horodatage d'un cachet par un tiers.
+- [directory](https://github.com/algeria-open-standard/directory): the site of the standard and the directory of public keys that [spec/trust.md](spec/trust.md) describes.
+- [signer](https://github.com/algeria-open-standard/signer): AOS Signer, the desktop application in which a company creates its key, keeps it, and seals its files.
+
+## What is not there yet
+
+- Encryption of a file: a `.hr` travels in clear today and must be handed over
+  by a protected means.
+- The directory of public keys: decided and described in
+  [spec/trust.md](spec/trust.md), not yet in service. Until then, a key is
+  given directly or published on its holder's domain.
+- The witnessing of seals by the directory: specified in
+  [spec/seal.md](spec/seal.md), 6, and proved by the reference implementation
+  with a stand-in directory, not in service. Whether witnessing is a timestamp
+  within the meaning of the law on trust services is to be settled by a legal
+  audit before it is ([spec/trust.md](spec/trust.md), 1).
+- A proof of time by a timestamping provider (RFC 3161): the place is there,
+  its content is not defined.
 
 ## Licences
 
-- La spécification, les schémas, les vocabulaires et les exemples (`spec/`,
-  `formats/`, `registry/`, les fichiers `.md`) sont sous
-  [Creative Commons Attribution 4.0](LICENSE-CC-BY-4.0) : chacun peut les
-  reprendre, les traduire et les mettre en œuvre, y compris dans un logiciel
-  commercial, en citant Algeria Open Standard.
-- Le code (`impl/`, les programmes `build.mjs`) est sous
-  [Apache 2.0](LICENSE).
+- The specification, the schemas, the vocabularies and the examples (`spec/`,
+  `formats/`, `registry/`, the `.md` files) are under
+  [Creative Commons Attribution 4.0](LICENSE-CC-BY-4.0): anyone may reuse,
+  translate and implement them, in commercial software too, with credit to
+  Algeria Open Standard.
+- The code (`impl/`, the `build.mjs` programs) is under [Apache 2.0](LICENSE).
 
-Copyright des contributeurs d'Algeria Open Standard.
+Copyright of the contributors to Algeria Open Standard.

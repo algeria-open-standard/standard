@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aos:common:0.1:period",
+  "title": "common period 0.1: a span of days",
+  "description": "A period runs from a day to a day, both included. `to` is null while it runs. A span whose two ends are known is `#/$defs/closed`.",
+  "type": "object",
+  "required": [
+    "from",
+    "to"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "from": {
+      "$ref": "urn:aos:common:0.1:types#/$defs/date"
+    },
+    "to": {
+      "oneOf": [
+        {
+          "$ref": "urn:aos:common:0.1:types#/$defs/date"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "closed": {
+      "type": "object",
+      "required": [
+        "from",
+        "to"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "from": {
+          "$ref": "urn:aos:common:0.1:types#/$defs/date"
+        },
+        "to": {
+          "$ref": "urn:aos:common:0.1:types#/$defs/date"
+        }
+      },
+      "description": "A period whose end is known: a financial year, a leave taken"
+    }
+  }
+}

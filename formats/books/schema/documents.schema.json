@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aos:format:books:0.1:documents",
+  "title": "books.documents 0.1: what the attached supporting documents are",
+  "description": "Copies of supporting documents attached to a segment, as files of files/. An entry points to its document by its `attachment`. Attaching them is never required: the reference alone is what the law asks of an entry. Each entry is a common document (urn:aos:common:0.1:document); its kind is a code of common/vocab/reference-kinds.json, or x-… for a kind of one's own.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "version",
+    "documents"
+  ],
+  "properties": {
+    "type": {
+      "const": "books.documents"
+    },
+    "version": {
+      "const": "0.1"
+    },
+    "salt": {
+      "$ref": "urn:aos:common:0.1:types#/$defs/salt",
+      "description": "A random string that states nothing (urn:aos:common:0.1:types#/$defs/salt). Withholding is not a use of this format, and a salt is seldom needed (formats/books/README.md, 5)"
+    },
+    "documents": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "urn:aos:common:0.1:document"
+      }
+    }
+  }
+}

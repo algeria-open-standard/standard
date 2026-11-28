@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aos:format:hr:0.2:employment",
+  "title": "hr.employment 0.2: the employment relationship with the issuer of the segment",
+  "description": "The employer is a common party; every span of days (the employment, each contract, each position) is a common period, whose `to` is null while it runs.",
+  "type": "object",
+  "required": [
+    "type",
+    "version",
+    "employer",
+    "period",
+    "contracts"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "type": {
+      "const": "hr.employment"
+    },
+    "version": {
+      "const": "0.2"
+    },
+    "salt": {
+      "$ref": "urn:aos:common:0.1:types#/$defs/salt",
+      "description": "A random string that states nothing (urn:aos:common:0.1:types#/$defs/salt). A writer SHOULD give one to every part of a file handed to the person: it keeps the content of a part the person withholds from being found by trying values against its digest (formats/hr/README.md, 2.6)"
+    },
+    "employer": {
+      "$ref": "urn:aos:common:0.1:party",
+      "description": "The employer as it was during the period, a common party: name, legal form, country, numbers, address, activity in words"
+    },
+    "employeeNumber": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Employee number with this employer"
+    },
+    "period": {
+      "$ref": "urn:aos:common:0.1:period",
+      "description": "from: the date of entry; to: the date of exit, null while the person is in post"
+    },
+    "leavingReason": {
+      "enum": [
+        "resignation",
+        "end-of-term",
+        "dismissal",
+        "redundancy",
+        "retirement",
+        "mutual-agreement",
+        "death",
+        "other"
+      ],
+      "description": "Optional. To be given only if the person asks for it: the reason for leaving is not stated on a work certificate."
+    },
+    "contracts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "kind",
+          "period",
+          "position"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "enum": [
+              "cdi",
+              "cdd",
+              "apprenticeship",
+              "other"
+            ]
+          },
+          "period": {
+            "$ref": "urn:aos:common:0.1:period",
+            "description": "to: the date on which the contract ended, or its agreed term if it is a fixed-term contract still running; null for an open-ended contract that is running"
+          },
+          "position": {
+            "type": "string",
+            "minLength": 1
+          },
+          "department": {
+            "type": "string",
+            "minLength": 1
+          },
+          "workingTime": {
+            "type": "object",
+            "required": [
+              "regime"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "regime": {
+                "enum": [
+                  "full-time",
+                  "part-time"
+                ]
+              },
+              "weeklyHours": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            }
+          },
+          "trialPeriodDays": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "positions": {
+      "type": "array",
+      "description": "Positions held and the matching periods, in order",
+      "items": {
+        "type": "object",
+        "required": [
+          "period",
+          "title"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "period": {
+            "$ref": "urn:aos:common:0.1:period"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "department": {
+            "type": "string",
+            "minLength": 1
+          },
+          "classification": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Category, step or level in the employer's grid"
+          }
+        }
+      }
+    }
+  }
+}

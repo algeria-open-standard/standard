@@ -1,78 +1,78 @@
-# Gouvernance
+# Governance
 
-Qui fait quoi dans Algeria Open Standard, et comment on entre dans chaque rôle.
-Ce document décrit le fonctionnement visé et la période de démarrage qui y
-mène. Le changer suit [la méthode](process/README.md), sorte E.
+Who does what in Algeria Open Standard, and how each role is entered. This
+document describes the way of working that is aimed at, and the start-up period
+that leads to it. Changing it follows [the process](process/README.md), kind E.
 
-## 1. Les rôles
+## 1. The roles
 
-| Rôle | Ce qu'il fait | Comment on y entre |
+| Role | What it does | How it is entered |
 | --- | --- | --- |
-| **Contributeur** | Propose, relit, discute | En contribuant. Aucune adhésion n'est demandée |
-| **Mainteneur** | Relit et fusionne dans son domaine ; conduit les revues ; tient les exemples et les tests à jour | Proposé par un mainteneur après des contributions suivies, confirmé par le comité |
-| **Adoptant** | Une organisation qui met en œuvre un format, ou s'y est engagée par écrit | En s'inscrivant dans `registry/implementations.json` ou en signant une proposition |
-| **Comité** | Décide des nouveaux formats et de tout ce qui touche au socle, aux cachets, à la confiance et à la méthode ; nomme les mainteneurs ; arbitre | Un siège par organisation adoptante |
+| **Contributor** | Proposes, reviews, discusses | By contributing. No membership is asked |
+| **Maintainer** | Reviews and merges in their area; conducts the reviews; keeps the examples and the tests up to date | Proposed by a maintainer after sustained contributions, confirmed by the committee |
+| **Adopter** | An organisation that implements a format, or has committed to it in writing | By entering itself in `registry/implementations.json` or by signing a proposal |
+| **Committee** | Decides on new formats and on everything that touches the core, the seals, trust and the process; names the maintainers; arbitrates | One seat per adopting organisation |
 
-Les domaines des mainteneurs : le socle et les cachets ; la confiance ; chaque
-format ; la mise en œuvre de référence.
+The areas of the maintainers: the core and the seals; trust; each format; the
+reference implementation.
 
-## 2. Le comité
+## 2. The committee
 
-- **Un siège, une voix par organisation**, quelle que soit sa taille. Deux
-  organisations liées par le capital comptent pour une.
-- Il décide par consensus. À défaut : à la majorité simple, ou des deux tiers
-  pour ce que la méthode range dans la sorte E.
-- Ses décisions sont écrites et publiques, avec leurs raisons. Une délibération
-  qui n'a pas laissé de trace dans le dépôt n'a pas eu lieu.
-- Un membre qui a un intérêt direct dans une décision le dit, et ne vote pas.
-- Un siège se perd après un an sans mise en œuvre tenue à jour ni
-  participation.
+- **One seat, one vote per organisation**, whatever its size. Two
+  organisations linked by capital count as one.
+- It decides by consensus. Failing that: by simple majority, or by two thirds
+  for what the process places in kind E.
+- Its decisions are written and public, with their reasons. A deliberation
+  that left no trace in the repository did not take place.
+- A member that has a direct interest in a decision says so, and does not
+  vote.
+- A seat is lost after one year without an implementation kept up to date and
+  without participation.
 
-## 3. Le standard et l'annuaire
+## 3. The standard and the key directory
 
-L'organisation tient aussi l'annuaire des clés publiques
-([spec/trust.md](spec/trust.md), section 5). Les deux activités sont séparées :
+The organisation also runs the directory of public keys
+([spec/trust.md](spec/trust.md), section 5). The two activities are separate:
 
-- ceux qui valident les comptes de l'annuaire ne décident pas des formats, et
-  inversement ;
-- l'annuaire a sa propre politique publiée : qui est validé, sur quelles
-  pièces, par qui, et comment une décision se conteste ;
-- chaque acte de l'annuaire (validation, refus, retrait) est tracé, et un
-  compte rendu en est publié à intervalle régulier ;
-- le comité reçoit ce compte rendu et peut demander un audit.
+- those who validate the accounts of the directory do not decide on the
+  formats, and the reverse;
+- the directory has its own published policy: who is validated, on which
+  documents, by whom, and how a decision is contested;
+- each act of the directory (validation, refusal, withdrawal) is recorded, and
+  a report of them is published at regular intervals;
+- the committee receives this report and may ask for an audit.
 
-Le standard ne favorise aucun adoptant dans l'annuaire, et l'annuaire ne
-conditionne pas l'usage du standard : un fichier se vérifie sans lui.
+The standard favours no adopter in the directory, and the directory does not
+condition the use of the standard: a file can be verified without it.
 
-## 4. La période de démarrage
+## 4. The start-up period
 
-Tant que le comité ne compte pas trois organisations :
+As long as the committee does not count three organisations:
 
-- le fondateur du projet tient les rôles de mainteneur et de comité ;
-- ses décisions sont marquées **provisoires** dans les propositions ;
-- aucun format ne passe à l'état stable, puisqu'il y faut deux mises en œuvre
-  indépendantes ;
-- à l'entrée de la troisième organisation, le comité se constitue, confirme ou
-  rouvre les décisions provisoires, et nomme les mainteneurs.
+- the founder of the project holds the roles of maintainer and of committee;
+- the founder's decisions are marked **provisional** in the proposals;
+- no format moves to the stable state, since two independent implementations
+  are needed for that;
+- when the third organisation enters, the committee is formed, confirms or
+  reopens the provisional decisions, and names the maintainers.
 
-## 5. Ce que le projet n'est pas
+## 5. What the project is not
 
-Algeria Open Standard est une initiative d'éditeurs de logiciels. Ce n'est pas
-un organisme public ni un organisme de normalisation, et il ne se présente pas
-comme tel. Un format stable a vocation à être proposé aux organismes compétents
-quand ses adoptants le jugent mûr.
+Algeria Open Standard is an initiative of software publishers. It is not a
+public body nor a standardisation body, and does not present itself as one. A
+stable format is meant to be proposed to the competent bodies when its adopters
+judge it mature.
 
-## 6. Les droits
+## 6. Rights
 
-- Les contributions à la spécification sont publiées sous CC BY 4.0, celles au
-  code sous Apache 2.0. Qui contribue accepte ces licences pour ce qu'il
-  apporte, et atteste qu'il a le droit de l'apporter (une ligne
-  `Signed-off-by` dans chaque commit, selon le Developer Certificate of
-  Origin).
-- Qui contribue à la spécification s'engage à ne pas faire valoir de brevet
-  contre ceux qui la mettent en œuvre, pour ce que sa contribution rend
-  nécessaire. La rédaction de cet engagement est à faire relire par un juriste
-  avant que le comité ne se constitue.
-- Le nom « Algeria Open Standard » désigne ce projet. Une mise en œuvre peut
-  dire qu'elle le suit si elle passe les exemples ; elle ne peut pas se dire
-  approuvée par le projet.
+- Contributions to the specification are published under CC BY 4.0, those to
+  the code under Apache 2.0. Whoever contributes accepts these licences for
+  what they bring, and certifies that they have the right to bring it (a line
+  `Signed-off-by` in each commit, under the Developer Certificate of Origin).
+- Whoever contributes to the specification undertakes not to assert a patent
+  against those who implement it, for what their contribution makes necessary.
+  The wording of this undertaking is to be reviewed by a jurist before the
+  committee is formed.
+- The name "Algeria Open Standard" designates this project. An implementation
+  may say that it follows it if it passes the examples; it may not say that it
+  is approved by the project.

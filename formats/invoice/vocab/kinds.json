@@ -1,0 +1,60 @@
+{
+  "about": "The kinds of documents of .invoice 0.1 (invoice.document, field kind): a closed list, which the schema holds as it is. The same codes name these documents in a reference (common/vocab/reference-kinds.json). The Arabic labels were not compared with the Arabic edition of décret exécutif n° 05-468, which was not read.",
+  "version": "0.1",
+  "attachments": [
+    {
+      "code": "printed-copy",
+      "en": "Printed copy, stamped and signed",
+      "ar": "نسخة مطبوعة مختومة وموقعة"
+    },
+    {
+      "code": "purchase-order",
+      "en": "Purchase order",
+      "ar": "طلبية الشراء"
+    },
+    {
+      "code": "delivery-proof",
+      "en": "Proof of delivery",
+      "ar": "إثبات التسليم"
+    },
+    {
+      "code": "other",
+      "en": "Other document",
+      "ar": "وثيقة أخرى"
+    }
+  ],
+  "codes": [
+    {
+      "code": "invoice",
+      "label": {
+        "en": "Invoice",
+        "ar": "فاتورة"
+      },
+      "basis": "Décret exécutif n° 05-468, art. 2 to 11; loi n° 04-02, art. 10 to 13"
+    },
+    {
+      "code": "summary-invoice",
+      "label": {
+        "en": "Summary invoice",
+        "ar": "فاتورة إجمالية"
+      },
+      "basis": "Décret exécutif n° 05-468, art. 14 and 17"
+    },
+    {
+      "code": "delivery-note",
+      "label": {
+        "en": "Delivery note",
+        "ar": "وصل التسليم"
+      },
+      "basis": "Décret exécutif n° 05-468, art. 14 to 16"
+    },
+    {
+      "code": "credit-note",
+      "label": {
+        "en": "Credit note",
+        "ar": "إشعار دائن"
+      },
+      "basis": "No text read defines it. It records a reduction granted after an invoice (décret exécutif n° 05-468, art. 6) or an operation cancelled or terminated after it (code des taxes sur le chiffre d'affaires, art. 18)"
+    }
+  ]
+}

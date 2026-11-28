@@ -1,15 +1,74 @@
 {
-  "about": "Les formats du standard. Un format entre ici quand sa proposition est acceptée ; son état dit ce qu’on peut en attendre : draft (peut changer sans préavis), candidate (figé sauf défaut, cherche des mises en œuvre), stable (ne change plus que de façon compatible), retired.",
+  "about": "The formats of the standard. A format enters here when its proposal is accepted; its status says what can be expected of it: draft (may change without notice), candidate (frozen except for defects, looking for implementations), stable (changes only in a compatible way), retired. `readable` lists the versions of the parts a reader of the current version must still read: a file keeps the segments of earlier versions for ever.",
   "formats": [
     {
       "id": "hr",
       "extension": ".hr",
       "mediaType": "application/vnd.aos.hr+zip",
-      "title": { "fr": "Ressources humaines et paie", "ar": "الموارد البشرية والأجور" },
-      "version": "0.1",
+      "title": {
+        "en": "Human resources and payroll",
+        "ar": "الموارد البشرية والأجور"
+      },
+      "version": "0.2",
+      "readable": [
+        "0.1",
+        "0.2"
+      ],
       "status": "draft",
       "path": "formats/hr",
-      "profiles": ["employee-file"]
+      "profiles": [
+        "employee-file"
+      ],
+      "common": "0.1"
+    },
+    {
+      "id": "firm",
+      "extension": ".firm",
+      "mediaType": "application/vnd.aos.firm+zip",
+      "title": {
+        "en": "Company card",
+        "ar": "بطاقة المؤسسة"
+      },
+      "version": "0.1",
+      "status": "draft",
+      "path": "formats/firm",
+      "profiles": [
+        "company-card"
+      ],
+      "common": "0.1"
+    },
+    {
+      "id": "books",
+      "extension": ".books",
+      "mediaType": "application/vnd.aos.books+zip",
+      "title": {
+        "en": "Accounting books",
+        "ar": "الدفاتر المحاسبية"
+      },
+      "version": "0.1",
+      "status": "draft",
+      "path": "formats/books",
+      "profiles": [
+        "entries"
+      ],
+      "common": "0.1",
+      "note": "Written first as ledger; renamed books on 2026-11-28 because the extension .ledger is already used by plain-text accounting tools (Ledger, hledger). The only other use of .books found is the library backup of a reading app for phones (proposal 0005)."
+    },
+    {
+      "id": "invoice",
+      "extension": ".invoice",
+      "mediaType": "application/vnd.aos.invoice+zip",
+      "title": {
+        "en": "Invoice",
+        "ar": "الفاتورة"
+      },
+      "version": "0.1",
+      "status": "draft",
+      "path": "formats/invoice",
+      "profiles": [
+        "trade-document"
+      ],
+      "common": "0.1"
     }
   ]
 }

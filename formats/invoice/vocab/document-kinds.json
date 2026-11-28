@@ -1,0 +1,34 @@
+{
+  "about": "The kinds of the papers attached to an invoice, in invoice.documents. The kinds of the document itself (invoice.document, field kind) are a closed list, in kinds.json.",
+  "version": "0.1",
+  "codes": [
+    {
+      "code": "printed-copy",
+      "label": {
+        "en": "Printed copy, stamped and signed",
+        "ar": "نسخة مطبوعة مختومة وموقعة"
+      }
+    },
+    {
+      "code": "purchase-order",
+      "label": {
+        "en": "Purchase order",
+        "ar": "طلبية شراء"
+      }
+    },
+    {
+      "code": "delivery-proof",
+      "label": {
+        "en": "Proof of delivery",
+        "ar": "إثبات التسليم"
+      }
+    },
+    {
+      "code": "other",
+      "label": {
+        "en": "Other",
+        "ar": "أخرى"
+      }
+    }
+  ]
+}

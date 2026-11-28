@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aos:format:hr:0.2:leave",
+  "title": "hr.leave 0.2: annual leave, at a date",
+  "description": "Paid annual leave only. It carries no absence for illness and no other health data. Every span of days is a common period that has ended: its `to` is a day, never null.",
+  "type": "object",
+  "required": [
+    "type",
+    "version",
+    "asOf",
+    "annual"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "type": {
+      "const": "hr.leave"
+    },
+    "version": {
+      "const": "0.2"
+    },
+    "salt": {
+      "$ref": "urn:aos:common:0.1:types#/$defs/salt",
+      "description": "A random string that states nothing (urn:aos:common:0.1:types#/$defs/salt). A writer SHOULD give one to every part of a file handed to the person: it keeps the content of a part the person withholds from being found by trying values against its digest (formats/hr/README.md, 2.6)"
+    },
+    "asOf": {
+      "$ref": "urn:aos:common:0.1:types#/$defs/date"
+    },
+    "annual": {
+      "type": "object",
+      "required": [
+        "entitledDays",
+        "takenDays",
+        "balanceDays"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "referencePeriod": {
+          "$ref": "urn:aos:common:0.1:period#/$defs/closed"
+        },
+        "entitledDays": {
+          "type": "number",
+          "minimum": 0
+        },
+        "takenDays": {
+          "type": "number",
+          "minimum": 0
+        },
+        "balanceDays": {
+          "type": "number"
+        }
+      }
+    },
+    "taken": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "period",
+          "days"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "period": {
+            "$ref": "urn:aos:common:0.1:period#/$defs/closed"
+          },
+          "days": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        }
+      }
+    }
+  }
+}

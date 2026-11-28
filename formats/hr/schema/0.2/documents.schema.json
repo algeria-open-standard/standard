@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aos:format:hr:0.2:documents",
+  "title": "hr.documents 0.2: what the documents attached to the segment are",
+  "description": "Each attached document is a file of files/, listed in the header of the segment with its digest. Each entry is a common document (urn:aos:common:0.1:document); its kind is a code of vocab/document-kinds.json, or x-… for a kind of one's own.",
+  "type": "object",
+  "required": [
+    "type",
+    "version",
+    "documents"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "type": {
+      "const": "hr.documents"
+    },
+    "version": {
+      "const": "0.2"
+    },
+    "salt": {
+      "$ref": "urn:aos:common:0.1:types#/$defs/salt",
+      "description": "A random string that states nothing (urn:aos:common:0.1:types#/$defs/salt). A writer SHOULD give one to every part of a file handed to the person: it keeps the content of a part the person withholds from being found by trying values against its digest (formats/hr/README.md, 2.6)"
+    },
+    "documents": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:aos:common:0.1:document"
+      }
+    }
+  }
+}

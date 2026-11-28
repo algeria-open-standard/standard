@@ -1,0 +1,55 @@
+{
+  "about": "The kinds of auxiliary accounts (comptes de tiers individualisés) under a collective account. An auxiliary account of kind employee names a person: a file that holds one carries personal data (formats/books/README.md, 5).",
+  "version": "0.1",
+  "codes": [
+    {
+      "code": "client",
+      "label": {
+        "en": "Client",
+        "ar": "زبون"
+      }
+    },
+    {
+      "code": "supplier",
+      "label": {
+        "en": "Supplier",
+        "ar": "مورد"
+      }
+    },
+    {
+      "code": "employee",
+      "label": {
+        "en": "Employee",
+        "ar": "مستخدَم"
+      }
+    },
+    {
+      "code": "social-body",
+      "label": {
+        "en": "Social body",
+        "ar": "هيئة اجتماعية"
+      }
+    },
+    {
+      "code": "state",
+      "label": {
+        "en": "State or public body",
+        "ar": "الدولة أو هيئة عمومية"
+      }
+    },
+    {
+      "code": "partner",
+      "label": {
+        "en": "Partner or shareholder",
+        "ar": "شريك أو مساهم"
+      }
+    },
+    {
+      "code": "other",
+      "label": {
+        "en": "Other",
+        "ar": "آخر"
+      }
+    }
+  ]
+}

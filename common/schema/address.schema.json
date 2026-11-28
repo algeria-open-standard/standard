@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aos:common:0.1:address",
+  "title": "common address 0.1: where a person or a company can be found",
+  "description": "In Algeria an address names its commune and its wilaya, and nothing else stands for them. The wilaya is its number, from common/vocab/wilayas.json. Communes are named, not coded: no official code list was confirmed for this version. An address abroad gives its city, and its region when it has one.",
+  "type": "object",
+  "required": [
+    "country"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "lines": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "The street, the building, the district, as written on a letter, without the commune and the wilaya"
+    },
+    "linesAr": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "The same in Arabic, when it is known"
+    },
+    "commune": {
+      "type": "string",
+      "minLength": 1,
+      "description": "In Algeria: the commune, as the law that creates it names it"
+    },
+    "communeAr": {
+      "type": "string",
+      "minLength": 1
+    },
+    "wilaya": {
+      "type": "string",
+      "pattern": "^(0[1-9]|[1-5][0-9]|6[0-9])$",
+      "description": "In Algeria: the number of the wilaya, two digits, from 01 to 69 (common/vocab/wilayas.json)"
+    },
+    "city": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Abroad: the city or the locality"
+    },
+    "region": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Abroad: the state, the province or the region, when the address needs it"
+    },
+    "postalCode": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 16
+    },
+    "country": {
+      "$ref": "urn:aos:common:0.1:types#/$defs/country"
+    }
+  },
+  "if": {
+    "properties": {
+      "country": {
+        "const": "DZ"
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "commune": true,
+      "wilaya": true,
+      "city": false,
+      "region": false
+    },
+    "required": [
+      "commune",
+      "wilaya"
+    ]
+  },
+  "else": {
+    "properties": {
+      "commune": false,
+      "communeAr": false,
+      "wilaya": false
+    }
+  }
+}

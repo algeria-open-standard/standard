@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aos:format:firm:0.1:activities",
+  "title": "firm.activities 0.1: what the company does",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "version",
+    "activities"
+  ],
+  "properties": {
+    "type": {
+      "const": "firm.activities"
+    },
+    "version": {
+      "const": "0.1"
+    },
+    "salt": {
+      "$ref": "urn:aos:common:0.1:types#/$defs/salt",
+      "description": "A random string that states nothing (urn:aos:common:0.1:types#/$defs/salt). A writer SHOULD give one to a part the company may withhold, the bank part first (formats/firm/README.md, 2.3)"
+    },
+    "activities": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "label"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The activity in words, as registered"
+          },
+          "labelAr": {
+            "type": "string",
+            "minLength": 1
+          },
+          "code": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Its code in a nomenclature, when the company gives one"
+          },
+          "scheme": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Which nomenclature the code belongs to. No nomenclature was read for this version: a reader shows the code and the scheme as they are"
+          },
+          "main": {
+            "type": "boolean",
+            "description": "True for the main activity"
+          }
+        }
+      }
+    }
+  }
+}

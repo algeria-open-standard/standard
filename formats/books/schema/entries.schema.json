@@ -1,0 +1,214 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aos:format:books:0.1:entries",
+  "title": "books.entries 0.1: the entries",
+  "description": "Each entry: its journal, its number, its date, its label, the reference of its supporting document, and at least two lines whose debits equal their credits (loi n° 07-11, art. 16 to 18). Amounts are decimal strings, never negative: a line is a debit or a credit.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "version",
+    "entries"
+  ],
+  "properties": {
+    "type": {
+      "const": "books.entries"
+    },
+    "version": {
+      "const": "0.1"
+    },
+    "salt": {
+      "$ref": "urn:aos:common:0.1:types#/$defs/salt",
+      "description": "A random string that states nothing (urn:aos:common:0.1:types#/$defs/salt). Withholding is not a use of this format, and a salt is seldom needed (formats/books/README.md, 5)"
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/entry"
+      }
+    },
+    "totals": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "entries",
+        "debit",
+        "credit"
+      ],
+      "description": "Control totals of this part: the number of entries and the sums of all debits and of all credits. When given, a reader checks them",
+      "properties": {
+        "entries": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "debit": {
+          "$ref": "urn:aos:common:0.1:types#/$defs/unsignedDecimal"
+        },
+        "credit": {
+          "$ref": "urn:aos:common:0.1:types#/$defs/unsignedDecimal"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "entryRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "journal",
+        "number"
+      ],
+      "properties": {
+        "journal": {
+          "$ref": "urn:aos:format:books:0.1:header#/$defs/journalCode"
+        },
+        "number": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        }
+      }
+    },
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "journal",
+        "number",
+        "date",
+        "label",
+        "lines"
+      ],
+      "properties": {
+        "journal": {
+          "$ref": "urn:aos:format:books:0.1:header#/$defs/journalCode"
+        },
+        "number": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "description": "Unique within its journal in the whole file. No text read fixes how entries are numbered"
+        },
+        "date": {
+          "$ref": "urn:aos:common:0.1:types#/$defs/date",
+          "description": "The day the operation is recorded on"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "labelAr": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reference": {
+          "description": "The supporting document, named and not copied (loi n° 07-11, art. 17 and 18): a common reference whose kind is given",
+          "allOf": [
+            {
+              "$ref": "urn:aos:common:0.1:reference"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": true
+              },
+              "required": [
+                "kind"
+              ]
+            }
+          ]
+        },
+        "attachment": {
+          "type": "string",
+          "pattern": "^files/[A-Za-z0-9._/-]+$",
+          "description": "The copy of the supporting document attached to this segment, when there is one"
+        },
+        "validatedOn": {
+          "$ref": "urn:aos:common:0.1:types#/$defs/date",
+          "description": "The day the entry was validated: from then on it is not changed (décret exécutif n° 09-110, art. 6). Absent: an entry not yet validated"
+        },
+        "corrects": {
+          "$ref": "#/$defs/entryRef",
+          "description": "The entry this one corrects or reverses. An entry is never rewritten: it is corrected by another"
+        },
+        "lines": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/$defs/line"
+          }
+        }
+      }
+    },
+    "line": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "account"
+      ],
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "debit"
+          ],
+          "properties": {
+            "debit": true,
+            "credit": false
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "credit"
+          ],
+          "properties": {
+            "credit": true,
+            "debit": false
+          }
+        }
+      ],
+      "properties": {
+        "account": {
+          "$ref": "urn:aos:format:books:0.1:accounts#/$defs/accountNumber"
+        },
+        "auxiliary": {
+          "$ref": "urn:aos:format:books:0.1:accounts#/$defs/auxiliaryCode",
+          "description": "The auxiliary account, whose collective account is `account`"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "debit": {
+          "$ref": "urn:aos:common:0.1:types#/$defs/unsignedDecimal"
+        },
+        "credit": {
+          "$ref": "urn:aos:common:0.1:types#/$defs/unsignedDecimal"
+        },
+        "currencyAmount": {
+          "$ref": "urn:aos:common:0.1:money",
+          "description": "For an operation in a foreign currency: the amount in that currency, the line being translated into the currency of the books (loi n° 07-11, art. 13)"
+        },
+        "lettering": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "code",
+            "date"
+          ],
+          "description": "The lines that settle each other (an invoice and its payment) share a code",
+          "properties": {
+            "code": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9]{1,8}$"
+            },
+            "date": {
+              "$ref": "urn:aos:common:0.1:types#/$defs/date"
+            }
+          }
+        }
+      }
+    }
+  }
+}

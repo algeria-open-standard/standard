@@ -1,0 +1,31 @@
+{
+  "about": "The rates of value added tax a reader of .invoice knows, each with the text it was read in and the days it applies. A change of rate is a change of this vocabulary, not of the format. A rate that is not here, or not in force on the day of a document, is reported as unknown (warning invoice-vat-rate-unknown), not refused: the reader may be older than the rate.",
+  "version": "0.1",
+  "readOn": "2026-11-28",
+  "rates": [
+    {
+      "code": "normal",
+      "rate": "19",
+      "label": {
+        "en": "Normal rate",
+        "ar": "المعدل العادي"
+      },
+      "validFrom": null,
+      "validUntil": null,
+      "basis": "Code des taxes sur le chiffre d'affaires, art. 21, as printed in the 2026 edition of the Direction générale des impôts (PDF page 17); its footnote gives loi de finances 2017, art. 26, as the last amendment",
+      "note": "validFrom is null: the day the rate took effect was not read; the rate is in force in the 2026 edition"
+    },
+    {
+      "code": "reduced",
+      "rate": "9",
+      "label": {
+        "en": "Reduced rate",
+        "ar": "المعدل المخفض"
+      },
+      "validFrom": null,
+      "validUntil": null,
+      "basis": "Code des taxes sur le chiffre d'affaires, art. 23, as printed in the 2026 edition of the Direction générale des impôts (PDF page 17)",
+      "note": "The goods and services the article lists were not read, nor the text that set the rate: which line bears this rate is the seller's statement, not checked by a reader"
+    }
+  ]
+}

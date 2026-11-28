@@ -1,14 +1,14 @@
-## Ce que change cette demande
+## What this pull request changes
 
-## Sorte de changement
+## Kind of change
 
-<!-- A correction, B vocabulaire, C évolution d'un format, D nouveau format, E socle / cachets / confiance / méthode. Voir process/README.md. -->
+<!-- A correction, B vocabulary, C evolution of a format, D new format, E core / seals / trust / process. See process/README.md. -->
 
-## Vérifications
+## Checks
 
-- [ ] La spécification, les schémas, les exemples et les tests changent ensemble
-- [ ] `pnpm test` passe dans `impl/js`
-- [ ] Les exemples se reconstruisent à l'octet près, ou le changement est expliqué
-- [ ] Chaque règle fondée sur la loi cite le texte et l'article, lus à la source
-- [ ] Aucune donnée réelle, aucune clé privée
-- [ ] Les commits portent `Signed-off-by`
+- [ ] The specification, the schemas, the examples and the tests change together
+- [ ] `pnpm test` passes in `impl/js`
+- [ ] The examples rebuild to the byte, or the change is explained
+- [ ] Each rule that rests on the law cites the text and the article, read at the source
+- [ ] No real data, no private key
+- [ ] The commits bear `Signed-off-by`

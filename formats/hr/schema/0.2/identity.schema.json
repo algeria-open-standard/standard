@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aos:format:hr:0.2:identity",
+  "title": "hr.identity 0.2: the person the file is about",
+  "description": "The person is a common person (urn:aos:common:0.1:person) whose date of birth is required. What .hr needs beyond the block sits beside it: the gender, the details of the birth, a contact and an address.",
+  "type": "object",
+  "required": [
+    "type",
+    "version",
+    "person"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "type": {
+      "const": "hr.identity"
+    },
+    "version": {
+      "const": "0.2"
+    },
+    "salt": {
+      "$ref": "urn:aos:common:0.1:types#/$defs/salt",
+      "description": "A random string that states nothing (urn:aos:common:0.1:types#/$defs/salt). A writer SHOULD give one to every part of a file handed to the person: it keeps the content of a part the person withholds from being found by trying values against its digest (formats/hr/README.md, 2.6)"
+    },
+    "person": {
+      "description": "Names in Latin characters as on the identity document and in Arabic when known, the date of birth, the nationality, and the identifiers of the person (dz:nin, dz:nss: registry/identifier-schemes.json)",
+      "allOf": [
+        {
+          "$ref": "urn:aos:common:0.1:person"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "birthDate": true
+          },
+          "required": [
+            "birthDate"
+          ]
+        }
+      ]
+    },
+    "gender": {
+      "enum": [
+        "M",
+        "F"
+      ]
+    },
+    "birth": {
+      "type": "object",
+      "description": "The birth beyond its date, which is person.birthDate",
+      "additionalProperties": false,
+      "properties": {
+        "presumed": {
+          "type": "boolean",
+          "description": "True when the civil register gives only the year (presumed birth): the day and the month of person.birthDate are then 01-01"
+        },
+        "place": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The place of birth, as the civil register writes it"
+        },
+        "country": {
+          "$ref": "urn:aos:common:0.1:types#/$defs/country"
+        }
+      }
+    },
+    "contact": {
+      "$ref": "urn:aos:common:0.1:contact",
+      "description": "How to reach the person. Optional, and to be left out if nothing calls for it"
+    },
+    "address": {
+      "$ref": "urn:aos:common:0.1:address",
+      "description": "Where the person lives. Optional, and to be left out if nothing calls for it"
+    }
+  }
+}

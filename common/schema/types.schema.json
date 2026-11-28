@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aos:common:0.1:types",
+  "title": "common types 0.1: the forms of a day, a number, a code",
+  "description": "The forms that every block and every format refer to, defined once. No other schema writes a pattern for a date, a decimal number, a currency, a country, a language or a salt: it refers to these.",
+  "$defs": {
+    "date": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+      "description": "A day, YYYY-MM-DD (ISO 8601)"
+    },
+    "month": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$",
+      "description": "A month, YYYY-MM"
+    },
+    "dateTime": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?Z$",
+      "description": "A moment, in UTC, ending in Z (RFC 3339)"
+    },
+    "decimal": {
+      "type": "string",
+      "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]{1,6})?$",
+      "description": "A decimal number written as a string, with a point, at most six decimals, no leading zero: \"125000.00\", \"-12.5\". Never a JSON number where money is computed"
+    },
+    "unsignedDecimal": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]{1,6})?$",
+      "description": "A decimal that is never negative: a debit, a credit"
+    },
+    "percent": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,2})(\\.[0-9]{1,4})?$",
+      "description": "A rate in per cent, as a decimal string: \"19\" for 19 %, \"0.5\" for 0.5 %. From 0 to 999.9999, at most four decimals; a format that knows a narrower range says so"
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$",
+      "description": "ISO 4217 code: DZD for the Algerian dinar"
+    },
+    "country": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}$",
+      "description": "ISO 3166-1 alpha-2 code: DZ for Algeria"
+    },
+    "language": {
+      "type": "string",
+      "pattern": "^[a-z]{2}$",
+      "description": "ISO 639-1 code: ar, fr, en"
+    },
+    "code": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$",
+      "maxLength": 64,
+      "description": "A code of a vocabulary that may grow. A code the vocabulary does not hold is written x-<vendor>-<name>; a reader that meets a code it does not know says so and does not refuse the file"
+    },
+    "salt": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{22,128}$",
+      "description": "A random string of the writer of a part, at least 128 bits in base64url (22 characters or more), which states nothing. It keeps whoever knows what a part is likely to hold from finding the content of a withheld part by trying values against its digest (spec/core.md, 3.4)"
+    }
+  }
+}

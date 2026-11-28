@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aos:format:books:0.1:accounts",
+  "title": "books.accounts 0.1: the accounts the entries use",
+  "description": "The general accounts with the entity's own titles, and the auxiliary accounts of third parties under their collective account. A segment declares the accounts it uses that no earlier segment of the file declared. With the SCF chart, every general account lies inside the cadre comptable (formats/books/README.md, 4).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "version",
+    "accounts"
+  ],
+  "properties": {
+    "type": {
+      "const": "books.accounts"
+    },
+    "version": {
+      "const": "0.1"
+    },
+    "salt": {
+      "$ref": "urn:aos:common:0.1:types#/$defs/salt",
+      "description": "A random string that states nothing (urn:aos:common:0.1:types#/$defs/salt). Withholding is not a use of this format, and a salt is seldom needed (formats/books/README.md, 5)"
+    },
+    "accounts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "number",
+          "label"
+        ],
+        "properties": {
+          "number": {
+            "$ref": "#/$defs/accountNumber"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The title the entity gives the account"
+          },
+          "labelAr": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "auxiliary": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "label",
+          "collective",
+          "kind"
+        ],
+        "properties": {
+          "code": {
+            "$ref": "#/$defs/auxiliaryCode"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "labelAr": {
+            "type": "string",
+            "minLength": 1
+          },
+          "collective": {
+            "$ref": "#/$defs/accountNumber",
+            "description": "The general account the auxiliary account sits under (411 for a client, 401 for a supplier…)"
+          },
+          "kind": {
+            "$ref": "urn:aos:common:0.1:types#/$defs/code",
+            "description": "A code of vocab/auxiliary-kinds.json: client, supplier, employee, social-body, state, partner, other"
+          },
+          "identifiers": {
+            "type": "array",
+            "minItems": 1,
+            "description": "For a company: its numbers, so that its card (.firm) is found. Not for a person: an employee is named by the label alone",
+            "items": {
+              "$ref": "urn:aos:common:0.1:identifier"
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "accountNumber": {
+      "type": "string",
+      "pattern": "^[0-9]{2,16}$",
+      "description": "Numbered decimally, two digits or more (arrêté du 26 juillet 2008, 311-1)"
+    },
+    "auxiliaryCode": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]{1,24}$",
+      "description": "The code of an auxiliary account, as the entity writes it"
+    }
+  }
+}

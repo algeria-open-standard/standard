@@ -1,29 +1,33 @@
-# Sécurité
+# Security
 
-Algeria Open Standard sert à prouver l'origine et l'intégrité de données. Un
-défaut dans la spécification ou dans la mise en œuvre de référence touche tous
-ceux qui l'adoptent.
+Algeria Open Standard serves to prove the origin and the integrity of data. A
+defect in the specification or in the reference implementation affects everyone
+who adopts it.
 
-## Signaler un défaut
+## Reporting a defect
 
-Ne l'écrivez pas dans une discussion publique. Utilisez le signalement privé de
-vulnérabilité du dépôt (onglet « Security »). Dites ce que vous avez trouvé,
-comment le reproduire, et joignez si possible un fichier qui le montre.
+Do not write it in a public discussion. Use the private vulnerability reporting
+of the repository ("Security" tab). Say what you found, how to reproduce it,
+and attach a file that shows it if you can.
 
-Un défaut de la spécification compte autant qu'un défaut du code : une règle
-ambiguë que deux mises en œuvre lisent différemment est une faille.
+A defect of the specification counts as much as a defect of the code: an
+ambiguous rule that two implementations read differently is a flaw.
 
-## Ce que le standard garantit, et ce qu'il ne garantit pas
+## What the standard guarantees, and what it does not
 
-La liste des menaces et de ce qui les arrête est dans
-[spec/seal.md](spec/seal.md), section 9. Trois limites sont connues et dites :
+The list of threats and of what stops them is in [spec/seal.md](spec/seal.md),
+section 9. These limits are known and stated:
 
-- un fichier dont le dernier segment a été retiré reste valide ;
-- sans preuve de date par un tiers, un faux antidaté avec une clé volée n'est
-  pas détecté ;
-- un fichier est en clair en 0.1.
+- a file from which the last segment was removed stays valid;
+- the seal of the last segment can be removed: the file then reads as not
+  sealed at its end, and a file that bears no seal at all proves nothing;
+- a forgery sealed with a stolen key and witnessed by the directory before the
+  key is revoked is believed, unless the holder sets the date of the
+  revocation before it; a receipt is worth what the clock of the directory is
+  worth;
+- a file is in clear.
 
-## Les clés d'essai
+## The test keys
 
-Les clés de `formats/*/examples/keys/` sont publiées exprès. Elles ne protègent
-rien. Ne les utilisez jamais pour sceller autre chose que des exemples.
+The keys of `formats/*/examples/keys/` are published on purpose. They protect
+nothing. Never use them to seal anything other than examples.

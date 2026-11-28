@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aos:common:0.1:reference",
+  "title": "common reference 0.1: a document held elsewhere, named and not copied",
+  "description": "How one file points to a document that another file holds, or that is on paper: by its number, its date, and when they are known its kind and the numbers of whoever issued it. With the number and the issuer, a reader that holds the file of that document finds it. Nothing of the document is copied.",
+  "type": "object",
+  "required": [
+    "number",
+    "issuedOn"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "kind": {
+      "$ref": "urn:aos:common:0.1:types#/$defs/code",
+      "description": "What the document is, from common/vocab/reference-kinds.json: invoice, credit-note, delivery-note, bank-statement…"
+    },
+    "number": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "The number the document bears"
+    },
+    "issuedOn": {
+      "$ref": "urn:aos:common:0.1:types#/$defs/date",
+      "description": "The date the document bears"
+    },
+    "issuer": {
+      "type": "object",
+      "required": [
+        "identifiers"
+      ],
+      "additionalProperties": false,
+      "description": "Who issued the document, by its numbers: for an invoice, the seller",
+      "properties": {
+        "identifiers": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "urn:aos:common:0.1:identifier"
+          }
+        }
+      }
+    }
+  }
+}

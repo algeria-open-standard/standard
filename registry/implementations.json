@@ -1,26 +1,99 @@
 {
-  "about": "Les mises en œuvre qui jugent les fichiers d’exemple d’un format comme la mise en œuvre de référence. C’est cette liste qui dit si un format a ses deux mises en œuvre indépendantes.",
+  "about": "The implementations that judge the example files of a format as the reference implementation does. This list is what says whether a format has its two independent implementations.",
+  "note": "Every implementation listed today has the same author: none of them counts as independent of the others for the state stable.",
+  "levels": {
+    "1": "Format: reads and writes the files, and says of every seal it meets that it was not checked. It handles no key.",
+    "2": "Seals: also seals and verifies."
+  },
+  "seals": "The version of the seals and of trust (spec/seal.md, spec/trust.md) that an implementation of level 2 follows. They are numbered apart from the core since 0.3. An implementation that follows 0.3 gives the verdicts of formats/hr/examples/vectors.json on every example, the time of each seal included.",
+  "vectors": "What an implementation is held to: the file examples/vectors.json of each format it lists, which says for every example the answers, the state of each segment with the time of its seals, and the findings by code, level and segment. The wording of a finding is each implementation's own.",
   "implementations": [
     {
       "name": "aos-reference",
       "organisation": "Algeria Open Standard",
       "language": "JavaScript (Node)",
       "source": "impl/js",
+      "core": "0.2",
+      "level": 2,
+      "seals": "0.3",
       "formats": [
         {
           "id": "hr",
+          "version": "0.2",
+          "reads": true,
+          "writes": true,
+          "readsEarlier": [
+            "0.1"
+          ]
+        },
+        {
+          "id": "firm",
+          "version": "0.1",
+          "reads": true,
+          "writes": true
+        },
+        {
+          "id": "books",
+          "version": "0.1",
+          "reads": true,
+          "writes": true
+        },
+        {
+          "id": "invoice",
           "version": "0.1",
           "reads": true,
           "writes": true
         }
       ],
-      "examplesPassedOn": "2026-11-27"
+      "examplesPassedOn": "2026-11-28",
+      "note": "Seals and verifies, asks a directory to witness a seal (aos witness) and checks receipts. Its stand-in directory (impl/js/src/directory.mjs) is for tests and examples only. Held to examples/vectors.json of the four formats by its tests. It writes and reads payslips by month (.hr, 2.3 and section 10), and withholds the parts of the months a person does not give (aos withhold --keep-months)."
+    },
+    {
+      "name": "AOS Signer",
+      "organisation": "Algeria Open Standard",
+      "language": "Go",
+      "source": "https://github.com/algeria-open-standard/signer (internal/aos)",
+      "core": "0.2",
+      "level": 2,
+      "seals": "0.3",
+      "formats": [
+        {
+          "id": "hr",
+          "version": "0.1",
+          "reads": true,
+          "writes": false
+        }
+      ],
+      "examplesPassedOn": "2026-11-27",
+      "note": "The desktop application that keeps the keys of a company. It seals the last segment of a file written by other software and verifies files; it writes no segment of its own. Right after sealing it asks the directory it was given to witness the seal, and keeps the receipt in the file; it checks receipts and gives the time of each seal. It reads the parts 0.1 and 0.2. The parts 0.2 of .hr were revised on 2026-11-28, before publication (the activity of the employer inside the party, the contact and the address of the person apart): not yet run against them, nor against examples/vectors.json. Payslips by month (formats/hr/README.md, 2.3, rules 6 and 7, and section 10; examples of 2032): not yet run against them."
+    },
+    {
+      "name": "AOS site reader",
+      "organisation": "Algeria Open Standard",
+      "language": "TypeScript (browser)",
+      "source": "https://github.com/algeria-open-standard/directory (web/src/lib/aos)",
+      "core": "0.2",
+      "level": 2,
+      "seals": "0.3",
+      "formats": [
+        {
+          "id": "hr",
+          "version": "0.1",
+          "reads": true,
+          "writes": false
+        }
+      ],
+      "examplesPassedOn": "2026-11-27",
+      "note": "Reads and verifies a file in the browser, where the file stays. It writes nothing and makes no seal. It checks the receipts of its own directory and gives the time of each seal. It reads the parts 0.1 and 0.2. The parts 0.2 of .hr were revised on 2026-11-28, before publication (the activity of the employer inside the party, the contact and the address of the person apart): not yet run against them, nor against examples/vectors.json. Payslips by month (formats/hr/README.md, 2.3, rules 6 and 7, and section 10; examples of 2032): not yet run against them."
     },
     {
       "name": "Ojoor",
       "organisation": "Ojoor",
       "language": "Go",
       "source": "in the product, not published",
+      "core": "0.2",
+      "level": 2,
+      "seals": "0.3",
       "formats": [
         {
           "id": "hr",
@@ -30,7 +103,22 @@
         }
       ],
       "examplesPassedOn": "2026-11-27",
-      "note": "Reads the files of the reference implementation and is read by it. The two implementations have the same author: they do not count as two independent ones for the state stable."
+      "note": "Reads and writes the format and verifies every seal it meets. It makes no seal, holds no key and asks for no receipt: it writes unsealed segments, and the company seals them with AOS Signer. It checks receipts against the key of the directory it was given, and gives the time of each seal. It writes the parts 0.2 as they were first written and reads 0.1 and 0.2. The parts 0.2 of .hr were revised on 2026-11-28, before publication (the activity of the employer inside the party, the contact and the address of the person apart): not yet run against them, nor against examples/vectors.json. Payslips by month (formats/hr/README.md, 2.3, rules 6 and 7, and section 10; examples of 2032): not yet run against them."
     }
-  ]
+  ],
+  "directories": {
+    "about": "The servers that keep a key directory and witness seals by the protocol of spec/trust.md, section 5. They judge no file: they are listed apart from the implementations above.",
+    "list": [
+      {
+        "name": "AOS key directory",
+        "organisation": "Algeria Open Standard",
+        "language": "Go",
+        "source": "https://github.com/algeria-open-standard/directory (server)",
+        "trust": "0.3",
+        "witnesses": true,
+        "checkedOn": "2026-11-27",
+        "note": "Answers about keys and holders, and witnesses seals (POST /witness, section 5.8). The reference implementation accepts its receipts and it accepts the requests of the reference. Same author as the implementations above."
+      }
+    ]
+  }
 }

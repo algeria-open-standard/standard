@@ -1,0 +1,62 @@
+{
+  "about": "The kinds of a journal, in books.header. Optional: it tells an importer which of its own journals a journal of the file is, whatever its code and label. No text read lists the journals an entity must keep.",
+  "version": "0.1",
+  "codes": [
+    {
+      "code": "sales",
+      "label": {
+        "en": "Sales",
+        "ar": "المبيعات"
+      }
+    },
+    {
+      "code": "purchases",
+      "label": {
+        "en": "Purchases",
+        "ar": "المشتريات"
+      }
+    },
+    {
+      "code": "bank",
+      "label": {
+        "en": "Bank",
+        "ar": "البنك"
+      }
+    },
+    {
+      "code": "cash",
+      "label": {
+        "en": "Cash",
+        "ar": "الصندوق"
+      }
+    },
+    {
+      "code": "payroll",
+      "label": {
+        "en": "Payroll",
+        "ar": "الأجور"
+      }
+    },
+    {
+      "code": "general",
+      "label": {
+        "en": "General (miscellaneous operations)",
+        "ar": "عمليات مختلفة"
+      }
+    },
+    {
+      "code": "opening",
+      "label": {
+        "en": "Opening balances",
+        "ar": "أرصدة الافتتاح"
+      }
+    },
+    {
+      "code": "closing",
+      "label": {
+        "en": "Closing entries",
+        "ar": "قيود الإقفال"
+      }
+    }
+  ]
+}

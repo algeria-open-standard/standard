@@ -1,0 +1,69 @@
+{
+  "about": "What a seller adds to the lines of an invoice when it is not in a unit price (invoice.document, charges). The Arabic labels were not compared with an Arabic edition.",
+  "version": "0.1",
+  "codes": [
+    {
+      "code": "transport",
+      "label": {
+        "en": "Transport",
+        "ar": "النقل"
+      },
+      "basis": "Décret exécutif n° 05-468, art. 7"
+    },
+    {
+      "code": "interest",
+      "label": {
+        "en": "Interest",
+        "ar": "فوائد"
+      },
+      "basis": "Décret exécutif n° 05-468, art. 8"
+    },
+    {
+      "code": "commission",
+      "label": {
+        "en": "Commission",
+        "ar": "عمولة"
+      },
+      "basis": "Décret exécutif n° 05-468, art. 8"
+    },
+    {
+      "code": "brokerage",
+      "label": {
+        "en": "Brokerage",
+        "ar": "سمسرة"
+      },
+      "basis": "Décret exécutif n° 05-468, art. 8"
+    },
+    {
+      "code": "insurance",
+      "label": {
+        "en": "Insurance premium",
+        "ar": "قسط التأمين"
+      },
+      "basis": "Décret exécutif n° 05-468, art. 8"
+    },
+    {
+      "code": "packaging-deposit",
+      "label": {
+        "en": "Deposit on returnable packaging",
+        "ar": "وديعة التغليف المسترجع"
+      },
+      "basis": "Décret exécutif n° 05-468, art. 9"
+    },
+    {
+      "code": "disbursement",
+      "label": {
+        "en": "Costs advanced for a third party",
+        "ar": "مصاريف مدفوعة لحساب الغير"
+      },
+      "basis": "Décret exécutif n° 05-468, art. 9"
+    },
+    {
+      "code": "other",
+      "label": {
+        "en": "Other",
+        "ar": "أخرى"
+      }
+    }
+  ]
+}

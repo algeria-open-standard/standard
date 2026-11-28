@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aos:common:0.1:money",
+  "title": "common money 0.1: a sum in a currency",
+  "description": "A sum of money that names its currency: { value, currency }. A part that has one currency gives it once and writes its figures as decimals (types, decimal); a figure that may be in another currency is a money.",
+  "type": "object",
+  "required": [
+    "value",
+    "currency"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "value": {
+      "$ref": "urn:aos:common:0.1:types#/$defs/decimal"
+    },
+    "currency": {
+      "$ref": "urn:aos:common:0.1:types#/$defs/currency"
+    }
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aos:format:books:0.1:header",
+  "title": "books.header 0.1: whose books, which year, which period, which chart",
+  "description": "Every segment of a .books file carries this part. The entity, the financial year and the scope are those of the first segment for the whole file (formats/books/README.md, 6).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "version",
+    "entity",
+    "scope",
+    "writtenAs",
+    "financialYear",
+    "period",
+    "currency",
+    "chart",
+    "journals"
+  ],
+  "properties": {
+    "type": {
+      "const": "books.header"
+    },
+    "version": {
+      "const": "0.1"
+    },
+    "salt": {
+      "$ref": "urn:aos:common:0.1:types#/$defs/salt",
+      "description": "A random string that states nothing (urn:aos:common:0.1:types#/$defs/salt). Withholding is not a use of this format, and a salt is seldom needed (formats/books/README.md, 5)"
+    },
+    "entity": {
+      "$ref": "urn:aos:common:0.1:party",
+      "description": "The entity whose books these are. Named by its numbers; its card (.firm) holds the rest"
+    },
+    "scope": {
+      "enum": [
+        "books",
+        "extract"
+      ],
+      "description": "books: the books of the entity, complete for the periods its segments cover. extract: some entries only, those of a subsidiary system (the payroll, the invoicing) or of one journal, handed over to be entered in the books; no claim that anything else is there. The same for every segment of a file"
+    },
+    "writtenAs": {
+      "enum": [
+        "entity",
+        "accountant"
+      ],
+      "description": "Who the issuer of the segment says it is for these books: the entity itself, or its accountant (expert-comptable, comptable agréé, or an accounting firm). The claim is the issuer's own: no text read gives a reader a way to check a mandate"
+    },
+    "financialYear": {
+      "$ref": "urn:aos:common:0.1:period#/$defs/closed",
+      "description": "The financial year: twelve months, the calendar year unless authorised otherwise (loi n° 07-11, art. 30)"
+    },
+    "period": {
+      "$ref": "urn:aos:common:0.1:period#/$defs/closed",
+      "description": "The days the entries of this segment fall in. Every entry of the segment is dated within it"
+    },
+    "currency": {
+      "$ref": "urn:aos:common:0.1:types#/$defs/currency",
+      "description": "The currency the books are kept in: the national currency for an Algerian entity (loi n° 07-11, art. 12)"
+    },
+    "chart": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "system"
+      ],
+      "properties": {
+        "system": {
+          "type": "string",
+          "pattern": "^(scf-2008|x-[a-z0-9-]+)$",
+          "description": "scf-2008: the nomenclature of the arrêté du 26 juillet 2008 (formats/books/vocab/scf-accounts.json). x-…: another chart, which a reader shows without checking the cadre"
+        }
+      }
+    },
+    "journals": {
+      "type": "array",
+      "description": "The journals the entries of this segment are written in. A journal declared by an earlier segment of the file need not be repeated",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "label"
+        ],
+        "properties": {
+          "code": {
+            "$ref": "#/$defs/journalCode"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "labelAr": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "$ref": "urn:aos:common:0.1:types#/$defs/code",
+            "description": "What the journal is for, from vocab/journal-kinds.json (sales, purchases, bank, cash, payroll, general, opening, closing), so that an importer maps it to its own. Optional"
+          }
+        }
+      }
+    },
+    "closedOn": {
+      "$ref": "urn:aos:common:0.1:types#/$defs/date",
+      "description": "Set by the segment that closes the financial year (loi n° 07-11, art. 19; décret exécutif n° 09-110, art. 13): no later segment of the file may add an entry. Not in an extract: an extract closes nothing"
+    }
+  },
+  "$defs": {
+    "journalCode": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,16}$",
+      "description": "The code of a journal, as the entity writes it"
+    }
+  }
+}

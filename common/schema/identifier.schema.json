@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aos:common:0.1:identifier",
+  "title": "common identifier 0.1: a number given by a body",
+  "description": "The scheme says which number it is (registry/identifier-schemes.json); the value is the number as the body that gives it writes it. A scheme is <namespace>:<name>: the namespace is a country (two letters, ISO 3166-1 in lower case), an international numbering body listed in the registry (three to eight characters: gs1), or x-<vendor> for a number of one's own. Two identifiers are the same number when their schemes are equal and their values are, spaces and case set aside.",
+  "type": "object",
+  "required": [
+    "scheme",
+    "value"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "scheme": {
+      "type": "string",
+      "pattern": "^([a-z]{2}:[a-z0-9-]+|[a-z][a-z0-9]{2,7}:[a-z0-9-]+|domain|x-[a-z0-9]+:[a-z0-9-]+)$"
+    },
+    "value": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    }
+  }
+}

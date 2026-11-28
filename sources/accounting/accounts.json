@@ -1,0 +1,6521 @@
+{
+  "about": "Nomenclature of accounts of the Algerian financial accounting system (SCF), three digits and more, as printed in the Journal officiel.",
+  "source": {
+    "text": "Arrêté du 26 juillet 2008 fixant les règles d’évaluation et de comptabilisation, le contenu et la présentation des états financiers ainsi que la nomenclature et les règles de fonctionnement des comptes",
+    "basis": "Loi n° 07-11 du 25 novembre 2007, art. 9; décret exécutif n° 08-156 du 26 mai 2008, art. 31",
+    "jo": {
+      "number": 19,
+      "date": "2009-03-25",
+      "pages": {
+        "fr": "40-45",
+        "ar": "45-52"
+      }
+    },
+    "files": {
+      "fr": "JO-2009-019-arrete-26-07-2008-SCF-comptes.pdf",
+      "ar": "JO-2009-019-arrete-26-07-2008-SCF-comptes-ar.pdf"
+    },
+    "urls": {
+      "fr": "https://www.joradp.dz/FTP/jo-francais/2009/F2009019.pdf",
+      "ar": "https://www.joradp.dz/FTP/jo-arabe/2009/A2009019.pdf"
+    }
+  },
+  "rules": {
+    "mandatory": "The two-digit accounts form the \"cadre comptable\", mandatory for every entity (312-1, page 39); entities may open any subdivision inside it. The three-digit list is \"proposée\" (312-1).",
+    "freeClasses": "Classes 0, 8 and 9 are not part of the cadre and are used freely (312.3, page 40)."
+  },
+  "classes": [
+    {
+      "class": 1,
+      "title": {
+        "fr": "COMPTES DE CAPITAUX",
+        "ar": "الصنف الأول – حسابات رؤوس الأموال"
+      },
+      "source": {
+        "fr": {
+          "page": 40
+        },
+        "ar": {
+          "page": 45
+        }
+      }
+    },
+    {
+      "class": 2,
+      "title": {
+        "fr": "COMPTES D'IMMOBILISATIONS",
+        "ar": "الصنف 2 – حسابات التثبيتات"
+      },
+      "source": {
+        "fr": {
+          "page": 41
+        },
+        "ar": {
+          "page": 46
+        }
+      }
+    },
+    {
+      "class": 3,
+      "title": {
+        "fr": "COMPTES DE STOCKS ET ENCOURS",
+        "ar": "الصنف 3 – حسابات المخزونات والمنتوجات قيد التنفيذ"
+      },
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 48
+        }
+      }
+    },
+    {
+      "class": 4,
+      "title": {
+        "fr": "COMPTES DE TIERS",
+        "ar": "الصنف 4 – حسابات الغير"
+      },
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 48
+        }
+      }
+    },
+    {
+      "class": 5,
+      "title": {
+        "fr": "COMPTES FINANCIERS",
+        "ar": "الصنف 5 – الحسابات المالية"
+      },
+      "source": {
+        "fr": {
+          "page": 43
+        },
+        "ar": {
+          "page": 49
+        }
+      }
+    },
+    {
+      "class": 6,
+      "title": {
+        "fr": "COMPTES DE CHARGES",
+        "ar": "الصنف 6 – حسابات الأعباء"
+      },
+      "source": {
+        "fr": {
+          "page": 43
+        },
+        "ar": {
+          "page": 50
+        }
+      }
+    },
+    {
+      "class": 7,
+      "title": {
+        "fr": "COMPTES DE PRODUITS",
+        "ar": "الصنف 7 – حسابات المنتوجات"
+      },
+      "source": {
+        "fr": {
+          "page": 44
+        },
+        "ar": {
+          "page": 51
+        }
+      }
+    }
+  ],
+  "accounts": [
+    {
+      "number": "10",
+      "class": 1,
+      "parent": null,
+      "title": {
+        "fr": "Capital, réserves et assimilés",
+        "ar": "رأس المال و الاحتياطات، وما يماثلها"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 40
+        },
+        "ar": {
+          "page": 45,
+          "read": "page image"
+        }
+      }
+    },
+    {
+      "number": "101",
+      "class": 1,
+      "parent": "10",
+      "title": {
+        "fr": "Capital émis ou capital social ou fonds de dotation, ou fonds d’exploitation",
+        "ar": "رأس المال الصادر أو رأس مال الشركة أوالأموال المخصصة أو أموال الاستغلال"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 40
+        },
+        "ar": {
+          "page": 45,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "103",
+      "class": 1,
+      "parent": "10",
+      "title": {
+        "fr": "Primes liées au capital social",
+        "ar": "العلاوات المرتبطة برأس مال الشركة"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 40
+        },
+        "ar": {
+          "page": 45,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "104",
+      "class": 1,
+      "parent": "10",
+      "title": {
+        "fr": "Ecart d’évaluation",
+        "ar": "فارق التقييم"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 40
+        },
+        "ar": {
+          "page": 45,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "105",
+      "class": 1,
+      "parent": "10",
+      "title": {
+        "fr": "Ecart de réévaluation",
+        "ar": "فارق إعادة التقييم"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 40
+        },
+        "ar": {
+          "page": 45,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "106",
+      "class": 1,
+      "parent": "10",
+      "title": {
+        "fr": "Réserves (légale, statutaire, ordinaire, réglementée)",
+        "ar": "الاحتياطات (القانونية، القانونية الأساسية، العادية، المقننة)"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 40
+        },
+        "ar": {
+          "page": 45,
+          "read": "page image"
+        }
+      }
+    },
+    {
+      "number": "107",
+      "class": 1,
+      "parent": "10",
+      "title": {
+        "fr": "Ecart d'équivalence",
+        "ar": "فارق المعادلة"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 40
+        },
+        "ar": {
+          "page": 45,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "108",
+      "class": 1,
+      "parent": "10",
+      "title": {
+        "fr": "Compte de l'exploitant",
+        "ar": "حساب المستغل"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 40
+        },
+        "ar": {
+          "page": 46,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "109",
+      "class": 1,
+      "parent": "10",
+      "title": {
+        "fr": "Capital souscrit non appelé",
+        "ar": "رأس المال المكتتب غير المطلوب"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 40
+        },
+        "ar": {
+          "page": 46,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "11",
+      "class": 1,
+      "parent": null,
+      "title": {
+        "fr": "Report à nouveau",
+        "ar": "الترحيل من جديد"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 40
+        },
+        "ar": {
+          "page": 46,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "12",
+      "class": 1,
+      "parent": null,
+      "title": {
+        "fr": "Résultat de l'exercice",
+        "ar": "نتيجة السنة المالية"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 40
+        },
+        "ar": {
+          "page": 46,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "13",
+      "class": 1,
+      "parent": null,
+      "title": {
+        "fr": "Produits et charges différés - hors cycle d’exploitation",
+        "ar": "المنتوجات والأعباء المؤجلة – خارج دورة الاستغلال"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 40
+        },
+        "ar": {
+          "page": 46,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "131",
+      "class": 1,
+      "parent": "13",
+      "title": {
+        "fr": "Subventions d’équipement",
+        "ar": "إعانات التجهيز"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 40
+        },
+        "ar": {
+          "page": 46,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "132",
+      "class": 1,
+      "parent": "13",
+      "title": {
+        "fr": "Autres subventions d’investissements",
+        "ar": "إعانات أخرى للاستثمار"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 40
+        },
+        "ar": {
+          "page": 46,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "133",
+      "class": 1,
+      "parent": "13",
+      "title": {
+        "fr": "Impôts différés actif",
+        "ar": "الضرائب المؤجلة على الأصول"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 40
+        },
+        "ar": {
+          "page": 46,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "134",
+      "class": 1,
+      "parent": "13",
+      "title": {
+        "fr": "Impôts différés passif",
+        "ar": "الضرائب المؤجلة على الخصوم"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 40
+        },
+        "ar": {
+          "page": 46,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "138",
+      "class": 1,
+      "parent": "13",
+      "title": {
+        "fr": "Autres produits et charges différés",
+        "ar": "منتوجات أخرى وأعباء مؤجلة"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 40
+        },
+        "ar": {
+          "page": 46,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "14",
+      "class": 1,
+      "parent": null,
+      "title": {
+        "fr": "(Disponible)",
+        "ar": "(متاح)"
+      },
+      "available": true,
+      "source": {
+        "fr": {
+          "page": 40
+        },
+        "ar": {
+          "page": 46,
+          "read": "page image"
+        }
+      }
+    },
+    {
+      "number": "15",
+      "class": 1,
+      "parent": null,
+      "title": {
+        "fr": "Provisions pour charges - passifs non courants",
+        "ar": "المؤونات للأعباء – الخصوم غير الجارية"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 40
+        },
+        "ar": {
+          "page": 46,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "153",
+      "class": 1,
+      "parent": "15",
+      "title": {
+        "fr": "Provisions pour pensions et obligations similaires",
+        "ar": "المؤونات للمعاشات والإلتزامات المماثلة"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 40
+        },
+        "ar": {
+          "page": 46,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "155",
+      "class": 1,
+      "parent": "15",
+      "title": {
+        "fr": "Provisions pour impôts",
+        "ar": "المؤونات للضرائب"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 40
+        },
+        "ar": {
+          "page": 46,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "156",
+      "class": 1,
+      "parent": "15",
+      "title": {
+        "fr": "Provisions pour renouvellement des immobilisations (concession)",
+        "ar": "المؤونات لتجديد التثبيتات (الامتياز)"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 40
+        },
+        "ar": {
+          "page": 46,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "158",
+      "class": 1,
+      "parent": "15",
+      "title": {
+        "fr": "Autres provisions pour charges - passifs non courants",
+        "ar": "المؤونات الأخرى للأعباء – الخصوم غير الجارية"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 40
+        },
+        "ar": {
+          "page": 46,
+          "read": "page image"
+        }
+      }
+    },
+    {
+      "number": "16",
+      "class": 1,
+      "parent": null,
+      "title": {
+        "fr": "Emprunts et dettes assimilés",
+        "ar": "الاقتراضات والديون المماثلة"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 40
+        },
+        "ar": {
+          "page": 46,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "161",
+      "class": 1,
+      "parent": "16",
+      "title": {
+        "fr": "Titres participatifs",
+        "ar": "السندات التساهمية"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 40
+        },
+        "ar": {
+          "page": 46,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "162",
+      "class": 1,
+      "parent": "16",
+      "title": {
+        "fr": "Emprunts obligataires convertibles",
+        "ar": "الاقتراضات السندية القابلة للتحويل"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 40
+        },
+        "ar": {
+          "page": 46,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "163",
+      "class": 1,
+      "parent": "16",
+      "title": {
+        "fr": "Autres emprunts obligataires",
+        "ar": "الاقتراضات السندية الأخرى"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 40
+        },
+        "ar": {
+          "page": 46,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "164",
+      "class": 1,
+      "parent": "16",
+      "title": {
+        "fr": "Emprunts auprès des établissements de crédit",
+        "ar": "الاقتراضات لدى مؤسسات القرض"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 40
+        },
+        "ar": {
+          "page": 46,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "165",
+      "class": 1,
+      "parent": "16",
+      "title": {
+        "fr": "Dépôts et cautionnements reçus",
+        "ar": "الودائع والكفالات المقبوضة"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 40
+        },
+        "ar": {
+          "page": 46,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "167",
+      "class": 1,
+      "parent": "16",
+      "title": {
+        "fr": "Dettes sur contrat de location-financement",
+        "ar": "الديون المترتبة على عقد الإيجار – التمويل"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 40
+        },
+        "ar": {
+          "page": 46,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "168",
+      "class": 1,
+      "parent": "16",
+      "title": {
+        "fr": "Autres emprunts et dettes assimilés",
+        "ar": "اقتراضات أخرى وديون مماثلة"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 40
+        },
+        "ar": {
+          "page": 46,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "169",
+      "class": 1,
+      "parent": "16",
+      "title": {
+        "fr": "Primes de remboursement des obligations",
+        "ar": "علاوات تسديد السندات"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 40
+        },
+        "ar": {
+          "page": 46,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "17",
+      "class": 1,
+      "parent": null,
+      "title": {
+        "fr": "Dettes rattachées à des participations",
+        "ar": "الديون المرتبطة بالمساهمات"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 40
+        },
+        "ar": {
+          "page": 46,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "171",
+      "class": 1,
+      "parent": "17",
+      "title": {
+        "fr": "Dettes rattachées à des participations groupe",
+        "ar": "الديون المرتبطة بمساهمات المجمع"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 40
+        },
+        "ar": {
+          "page": 46,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "172",
+      "class": 1,
+      "parent": "17",
+      "title": {
+        "fr": "Dettes rattachées à des participations hors groupe",
+        "ar": "الديون المرتبطة بمساهمات خارج المجمع"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 40
+        },
+        "ar": {
+          "page": 46,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "173",
+      "class": 1,
+      "parent": "17",
+      "title": {
+        "fr": "Dettes rattachées à des sociétés en participation",
+        "ar": "الديون المرتبطة بشركات في شكل مساهمة"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 40
+        },
+        "ar": {
+          "page": 46,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "178",
+      "class": 1,
+      "parent": "17",
+      "title": {
+        "fr": "Autres dettes rattachées à des participations",
+        "ar": "الديون الأخرى المرتبطة بمساهمات"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 40
+        },
+        "ar": {
+          "page": 46,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "18",
+      "class": 1,
+      "parent": null,
+      "title": {
+        "fr": "Comptes de liaison des établissements et sociétés en participation",
+        "ar": "حسابات الارتباط الخاصة بالمؤسسات والشركات في شكل مساهمة"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 41
+        },
+        "ar": {
+          "page": 46,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "181",
+      "class": 1,
+      "parent": "18",
+      "title": {
+        "fr": "Comptes de liaison entre établissements",
+        "ar": "حسابات الارتباط بين مؤسسات"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 41
+        },
+        "ar": {
+          "page": 46,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "188",
+      "class": 1,
+      "parent": "18",
+      "title": {
+        "fr": "Comptes de liaison entre sociétés en participation",
+        "ar": "حسابات الارتباط بين شركات في شكل مساهمة"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 41
+        },
+        "ar": {
+          "page": 46,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "19",
+      "class": 1,
+      "parent": null,
+      "title": {
+        "fr": "(Disponible)",
+        "ar": "(متاح)"
+      },
+      "available": true,
+      "source": {
+        "fr": {
+          "page": 41
+        },
+        "ar": {
+          "page": 46,
+          "read": "page image"
+        }
+      }
+    },
+    {
+      "number": "20",
+      "class": 2,
+      "parent": null,
+      "title": {
+        "fr": "Immobilisations incorporelles",
+        "ar": "التثبيتات المعنوية"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 41
+        },
+        "ar": {
+          "page": 46,
+          "read": "page image"
+        }
+      }
+    },
+    {
+      "number": "203",
+      "class": 2,
+      "parent": "20",
+      "title": {
+        "fr": "Frais de développement immobilisables",
+        "ar": "مصاريف التنمية القابلة للتثبيت"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 41
+        },
+        "ar": {
+          "page": 46,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "204",
+      "class": 2,
+      "parent": "20",
+      "title": {
+        "fr": "Logiciels informatiques et assimilés",
+        "ar": "برمجيات المعلوماتية وما شابهها"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 41
+        },
+        "ar": {
+          "page": 46,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "205",
+      "class": 2,
+      "parent": "20",
+      "title": {
+        "fr": "Concessions et droits similaires, brevets, licences, marques",
+        "ar": "الامتيازات والحقوق المماثلة والبراءات والرخص والعلامات"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 41
+        },
+        "ar": {
+          "page": 46,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "207",
+      "class": 2,
+      "parent": "20",
+      "title": {
+        "fr": "Ecart d’acquisition",
+        "ar": "فارق الاقتناء"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 41
+        },
+        "ar": {
+          "page": 46,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "208",
+      "class": 2,
+      "parent": "20",
+      "title": {
+        "fr": "Autres immobilisations incorporelles",
+        "ar": "التثبيتات المعنوية الأخرى"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 41
+        },
+        "ar": {
+          "page": 46,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "21",
+      "class": 2,
+      "parent": null,
+      "title": {
+        "fr": "Immobilisations corporelles",
+        "ar": "التثبيتات العينية"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 41
+        },
+        "ar": {
+          "page": 46,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "211",
+      "class": 2,
+      "parent": "21",
+      "title": {
+        "fr": "Terrains",
+        "ar": "الأراضي"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 41
+        },
+        "ar": {
+          "page": 46,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "212",
+      "class": 2,
+      "parent": "21",
+      "title": {
+        "fr": "Agencements et aménagements de terrain",
+        "ar": "عمليات ترتيب وتهيئة الأراضي"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 41
+        },
+        "ar": {
+          "page": 46,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "213",
+      "class": 2,
+      "parent": "21",
+      "title": {
+        "fr": "Constructions",
+        "ar": "البناءات"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 41
+        },
+        "ar": {
+          "page": 46,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "215",
+      "class": 2,
+      "parent": "21",
+      "title": {
+        "fr": "Installations techniques, matériel et outillage industriels",
+        "ar": "المنشآت التقنية، المعدات والأدوات الصناعية"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 41
+        },
+        "ar": {
+          "page": 46,
+          "read": "page image"
+        }
+      }
+    },
+    {
+      "number": "218",
+      "class": 2,
+      "parent": "21",
+      "title": {
+        "fr": "Autres immobilisations corporelles",
+        "ar": "التثبيتات العينية الأخرى"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 41
+        },
+        "ar": {
+          "page": 46,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "22",
+      "class": 2,
+      "parent": null,
+      "title": {
+        "fr": "Immobilisations en concession",
+        "ar": "التثبيتات في شكل امتياز"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 41
+        },
+        "ar": {
+          "page": 46,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "221",
+      "class": 2,
+      "parent": "22",
+      "title": {
+        "fr": "Terrains en concession",
+        "ar": "الأراضي الممنوح امتيازها"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 41
+        },
+        "ar": {
+          "page": 46,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "222",
+      "class": 2,
+      "parent": "22",
+      "title": {
+        "fr": "Agencements et aménagements de terrain en concession",
+        "ar": "عمليات ترتيب وتهيئة الأراضي الممنوح امتيازها"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 41
+        },
+        "ar": {
+          "page": 46,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "223",
+      "class": 2,
+      "parent": "22",
+      "title": {
+        "fr": "Constructions en concession",
+        "ar": "البناءات الممنوح امتيازها"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 41
+        },
+        "ar": {
+          "page": 46,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "225",
+      "class": 2,
+      "parent": "22",
+      "title": {
+        "fr": "Installations techniques en concession",
+        "ar": "المنشآت (التركيبات) التقنية الممنوح امتيازها"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 41
+        },
+        "ar": {
+          "page": 46,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "228",
+      "class": 2,
+      "parent": "22",
+      "title": {
+        "fr": "Autres immobilisations corporelles en concession",
+        "ar": "التثبيتات العينية الأخرى الممنوح امتيازها"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 41
+        },
+        "ar": {
+          "page": 46,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "229",
+      "class": 2,
+      "parent": "22",
+      "title": {
+        "fr": "Droits du concédant",
+        "ar": "حقوق مانح الامتياز"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 41
+        },
+        "ar": {
+          "page": 46,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "23",
+      "class": 2,
+      "parent": null,
+      "title": {
+        "fr": "Immobilisations en cours",
+        "ar": "التثبيتات الجاري إنجازها"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 41
+        },
+        "ar": {
+          "page": 46,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "232",
+      "class": 2,
+      "parent": "23",
+      "title": {
+        "fr": "Immobilisations corporelles en cours",
+        "ar": "التثبيتات العينية الجاري إنجازها"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 41
+        },
+        "ar": {
+          "page": 46,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "237",
+      "class": 2,
+      "parent": "23",
+      "title": {
+        "fr": "Immobilisations incorporelles en cours",
+        "ar": "التثبيتات المعنوية الجاري إنجازها"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 41
+        },
+        "ar": {
+          "page": 46,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "238",
+      "class": 2,
+      "parent": "23",
+      "title": {
+        "fr": "Avances et acomptes versés sur commandes d'immobilisations",
+        "ar": "التسبيقات والحسابات المدفوعة عن طلبات بالتثبيتات"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 41
+        },
+        "ar": {
+          "page": 47,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "24",
+      "class": 2,
+      "parent": null,
+      "title": {
+        "fr": "(disponible)",
+        "ar": "(متاح)"
+      },
+      "available": true,
+      "source": {
+        "fr": {
+          "page": 41
+        },
+        "ar": {
+          "page": 47,
+          "read": "page image"
+        }
+      }
+    },
+    {
+      "number": "25",
+      "class": 2,
+      "parent": null,
+      "title": {
+        "fr": "(disponible)",
+        "ar": "(متاح)"
+      },
+      "available": true,
+      "source": {
+        "fr": {
+          "page": 41
+        },
+        "ar": {
+          "page": 47,
+          "read": "page image"
+        }
+      }
+    },
+    {
+      "number": "26",
+      "class": 2,
+      "parent": null,
+      "title": {
+        "fr": "Participations et créances rattachées à des participations",
+        "ar": "مساهمات و حسابات دائنة ملحقة بمساهمات"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 41
+        },
+        "ar": {
+          "page": 47,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "261",
+      "class": 2,
+      "parent": "26",
+      "title": {
+        "fr": "Titres de filiales",
+        "ar": "سندات الفروع المنتسبة"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 41
+        },
+        "ar": {
+          "page": 47,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "262",
+      "class": 2,
+      "parent": "26",
+      "title": {
+        "fr": "Autres titres de participation",
+        "ar": "سندات المساهمة الأخرى"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 41
+        },
+        "ar": {
+          "page": 47,
+          "read": "page image"
+        }
+      },
+      "note": "The Arabic edition prints this line under the number 261 (a misprint: 261 appears twice on page 47)."
+    },
+    {
+      "number": "265",
+      "class": 2,
+      "parent": "26",
+      "title": {
+        "fr": "Titres de participation évalués par équivalence (entreprises associées)",
+        "ar": "سندات المساهمة المقومة بواسطة المعادلة (المؤسسات المشاركة)"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 41
+        },
+        "ar": {
+          "page": 47,
+          "read": "page image"
+        }
+      }
+    },
+    {
+      "number": "266",
+      "class": 2,
+      "parent": "26",
+      "title": {
+        "fr": "Créances rattachées à des participations groupe",
+        "ar": "الحسابات الدائنة الملحقة بمساهمات المجمع"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 41
+        },
+        "ar": {
+          "page": 47,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "267",
+      "class": 2,
+      "parent": "26",
+      "title": {
+        "fr": "Créances rattachées à des participations hors groupe",
+        "ar": "الحسابات الدائنة الملحقة بمساهمات خارج المجمع"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 41
+        },
+        "ar": {
+          "page": 47,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "268",
+      "class": 2,
+      "parent": "26",
+      "title": {
+        "fr": "Créances rattachées à des sociétés en participation",
+        "ar": "الحسابات الدائنة الملحقة بشركات في حالة مساهمة"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 41
+        },
+        "ar": {
+          "page": 47,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "269",
+      "class": 2,
+      "parent": "26",
+      "title": {
+        "fr": "Versements restant à effectuer sur titres de participation non libérés",
+        "ar": "عمليات الدفع الباقية الواجب القيام بها عن سندات مساهمة غير مسددة"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 41
+        },
+        "ar": {
+          "page": 47,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "27",
+      "class": 2,
+      "parent": null,
+      "title": {
+        "fr": "Autres immobilisations financières",
+        "ar": "تثبيتات مالية أخرى"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 41
+        },
+        "ar": {
+          "page": 47,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "271",
+      "class": 2,
+      "parent": "27",
+      "title": {
+        "fr": "Titres immobilisés autres que les titres immobilisés de l'activité de portefeuille",
+        "ar": "السندات المثبتة الأخرى غير السندات المثبتة التابعة لنشاط الحافظة"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 41
+        },
+        "ar": {
+          "page": 47,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "272",
+      "class": 2,
+      "parent": "27",
+      "title": {
+        "fr": "Titres représentatifs de droit de créance (obligations, bons)",
+        "ar": "السندات التي تمثل حق الدين الدائن (السندات والقسائم)"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 41
+        },
+        "ar": {
+          "page": 47,
+          "read": "page image"
+        }
+      }
+    },
+    {
+      "number": "273",
+      "class": 2,
+      "parent": "27",
+      "title": {
+        "fr": "Titres immobilisés de l'activité de portefeuille",
+        "ar": "السندات المثبتة التابعة لنشاط الحافظة"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 41
+        },
+        "ar": {
+          "page": 47,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "274",
+      "class": 2,
+      "parent": "27",
+      "title": {
+        "fr": "Prêts et créances sur contrat de location - financement",
+        "ar": "القروض و الحسابات الدائنة المترتبة على عقد إيجار – التمويل"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 41
+        },
+        "ar": {
+          "page": 47,
+          "read": "page image"
+        }
+      }
+    },
+    {
+      "number": "275",
+      "class": 2,
+      "parent": "27",
+      "title": {
+        "fr": "Dépôts et cautionnements versés",
+        "ar": "الودائع والكفالات المدفوعة"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 41
+        },
+        "ar": {
+          "page": 47,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "276",
+      "class": 2,
+      "parent": "27",
+      "title": {
+        "fr": "Autres créances immobilisées",
+        "ar": "الحسابات الدائنة الأخرى المثبتة"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 41
+        },
+        "ar": {
+          "page": 47,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "279",
+      "class": 2,
+      "parent": "27",
+      "title": {
+        "fr": "Versements restant à effectuer sur titres immobilisés non libérés",
+        "ar": "ما بقي من عمليات الدفع الواجب القيام به عن السندات المثبتة غير المسددة"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 41
+        },
+        "ar": {
+          "page": 47,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "28",
+      "class": 2,
+      "parent": null,
+      "title": {
+        "fr": "Amortissement des immobilisations",
+        "ar": "اهتلاك التثبيتات"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 41
+        },
+        "ar": {
+          "page": 47,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "280",
+      "class": 2,
+      "parent": "28",
+      "title": {
+        "fr": "Amortissement des immobilisations incorporelles",
+        "ar": "اهتلاك التثبيتات المعنوية"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 41
+        },
+        "ar": {
+          "page": 47,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "2803",
+      "class": 2,
+      "parent": "280",
+      "title": {
+        "fr": "Amortissement des frais de recherche et développement immobilisables",
+        "ar": "اهتلاك مصاريف البحث والتنمية القابلة للتثبيت"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 41
+        },
+        "ar": {
+          "page": 47,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "2804",
+      "class": 2,
+      "parent": "280",
+      "title": {
+        "fr": "Amortissement des logiciels informatiques et assimilés",
+        "ar": "اهتلاك برمجيات المعلوماتية وما شابهها"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 41
+        },
+        "ar": {
+          "page": 47,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "2805",
+      "class": 2,
+      "parent": "280",
+      "title": {
+        "fr": "Amortissement concessions et droits similaires, brevets, licences, marques",
+        "ar": "اهتلاك الامتيازات والحقوق المماثلة، والبراءات، والرخص والعلامات"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 41
+        },
+        "ar": {
+          "page": 47,
+          "read": "page image"
+        }
+      }
+    },
+    {
+      "number": "2807",
+      "class": 2,
+      "parent": "280",
+      "title": {
+        "fr": "Amortissement écart d’acquisition (goodwill)",
+        "ar": "اهتلاك فارق الاقتناء (goodwill)"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 41
+        },
+        "ar": {
+          "page": 47,
+          "read": "page image"
+        }
+      }
+    },
+    {
+      "number": "2808",
+      "class": 2,
+      "parent": "280",
+      "title": {
+        "fr": "Amortissement autres immobilisations incorporelles",
+        "ar": "اهتلاك التثبيتات المعنوية الأخرى"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 41
+        },
+        "ar": {
+          "page": 47,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "281",
+      "class": 2,
+      "parent": "28",
+      "title": {
+        "fr": "Amortissement des immobilisations corporelles",
+        "ar": "اهتلاك التثبيتات العينية"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 41
+        },
+        "ar": {
+          "page": 47,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "2812",
+      "class": 2,
+      "parent": "281",
+      "title": {
+        "fr": "Amortissement agencements et aménagements de terrain",
+        "ar": "اهتلاك أعمال ترتيب وتهيئة الأراضي"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 41
+        },
+        "ar": {
+          "page": 47,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "2813",
+      "class": 2,
+      "parent": "281",
+      "title": {
+        "fr": "Amortissement constructions",
+        "ar": "اهتلاك البناءات"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 41
+        },
+        "ar": {
+          "page": 47,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "2815",
+      "class": 2,
+      "parent": "281",
+      "title": {
+        "fr": "Amortissement installations techniques",
+        "ar": "اهتلاك المنشآت التقنية"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 41
+        },
+        "ar": {
+          "page": 47,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "2818",
+      "class": 2,
+      "parent": "281",
+      "title": {
+        "fr": "Amortissement autres immobilisations corporelles",
+        "ar": "اهتلاك التثبيتات العينية الأخرى"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 41
+        },
+        "ar": {
+          "page": 47,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "282",
+      "class": 2,
+      "parent": "28",
+      "title": {
+        "fr": "Amortissement des immobilisations mises en concession",
+        "ar": "اهتلاك التثبيتات الموضوعة موضع امتياز"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 41
+        },
+        "ar": {
+          "page": 47,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "29",
+      "class": 2,
+      "parent": null,
+      "title": {
+        "fr": "Pertes de valeur sur immobilisations",
+        "ar": "خسائر القيمة عن التثبيتات"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 41
+        },
+        "ar": {
+          "page": 47,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "290",
+      "class": 2,
+      "parent": "29",
+      "title": {
+        "fr": "Pertes de valeur sur immobilisations incorporelles",
+        "ar": "خسائر القيمة عن التثبيتات المعنوية"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 41
+        },
+        "ar": {
+          "page": 47,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "2903",
+      "class": 2,
+      "parent": "290",
+      "title": {
+        "fr": "Pertes de valeur sur frais de recherche et développement immobilisables",
+        "ar": "خسائر القيمة عن مصاريف البحث والتنمية القابلة للتثبيت"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 41
+        },
+        "ar": {
+          "page": 47,
+          "read": "page image"
+        }
+      }
+    },
+    {
+      "number": "2904",
+      "class": 2,
+      "parent": "290",
+      "title": {
+        "fr": "Pertes de valeur sur logiciels informatiques et assimilés",
+        "ar": "خسائر القيمة عن برمجيات المعلوماتية وما شابهها"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 41
+        },
+        "ar": {
+          "page": 47,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "2905",
+      "class": 2,
+      "parent": "290",
+      "title": {
+        "fr": "Pertes de valeur sur concessions et droits similaires, brevets, licences, marques",
+        "ar": "خسائر القيمة عن الامتيازات والحقوق المماثلة والبراءات والرخص والعلامات"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 41
+        },
+        "ar": {
+          "page": 47,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "2907",
+      "class": 2,
+      "parent": "290",
+      "title": {
+        "fr": "Pertes de valeur sur écart d’acquisition",
+        "ar": "خسائر القيمة عن فارق الشراء"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 41
+        },
+        "ar": {
+          "page": 47,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "2908",
+      "class": 2,
+      "parent": "290",
+      "title": {
+        "fr": "Pertes de valeur sur autres immobilisations incorporelles",
+        "ar": "خسائر القيمة عن التثبيتات المعنوية الأخرى"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 41
+        },
+        "ar": {
+          "page": 47,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "291",
+      "class": 2,
+      "parent": "29",
+      "title": {
+        "fr": "Pertes de valeur sur immobilisations corporelles",
+        "ar": "خسائر القيمة عن التثبيتات العينية"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 41
+        },
+        "ar": {
+          "page": 47,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "2912",
+      "class": 2,
+      "parent": "291",
+      "title": {
+        "fr": "Pertes de valeur sur agencements et aménagements de terrain",
+        "ar": "خسائر القيمة عن أعمال ترتيب و تهيئة الأراضي"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 41
+        },
+        "ar": {
+          "page": 47,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "2913",
+      "class": 2,
+      "parent": "291",
+      "title": {
+        "fr": "Pertes de valeur sur constructions",
+        "ar": "خسائر القيمة عن البناءات"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 41
+        },
+        "ar": {
+          "page": 47,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "2915",
+      "class": 2,
+      "parent": "291",
+      "title": {
+        "fr": "Pertes de valeur sur installations techniques",
+        "ar": "خسائر القيمة عن المنشآت التقنية"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 41
+        },
+        "ar": {
+          "page": 47,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "2918",
+      "class": 2,
+      "parent": "291",
+      "title": {
+        "fr": "Pertes de valeur sur autres immobilisations corporelles",
+        "ar": "خسائر القيمة عن التثبيتات العينية الأخرى"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 47,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "292",
+      "class": 2,
+      "parent": "29",
+      "title": {
+        "fr": "Pertes de valeur sur immobilisations mises en concession",
+        "ar": "خسائر القيمة عن التثبيتات الموضوعة موضع امتياز"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 47,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "293",
+      "class": 2,
+      "parent": "29",
+      "title": {
+        "fr": "Pertes de valeur sur immobilisations encours",
+        "ar": "خسائر القيمة عن التثبيتات الجاري إنجازها"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 47,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "296",
+      "class": 2,
+      "parent": "29",
+      "title": {
+        "fr": "Pertes de valeur sur participations et créances rattachées à participations",
+        "ar": "خسائر القيمة عن المساهمات و الحسابات الدائنة المرتبطة بالمساهمات"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 47,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "297",
+      "class": 2,
+      "parent": "29",
+      "title": {
+        "fr": "Pertes de valeur sur autres titres immobilisés",
+        "ar": "خسائر القيمة عن السندات الأخرى المثبتة"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 47,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "298",
+      "class": 2,
+      "parent": "29",
+      "title": {
+        "fr": "Pertes de valeur sur autres actifs financiers immobilisés",
+        "ar": "خسائر القيمة عن الأصول المالية الأخرى المثبتة"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 47,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "30",
+      "class": 3,
+      "parent": null,
+      "title": {
+        "fr": "Stocks de marchandises",
+        "ar": "مخزونات البضائع"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 48,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "31",
+      "class": 3,
+      "parent": null,
+      "title": {
+        "fr": "Matières premières et fournitures",
+        "ar": "المواد الأولية واللوازم"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 48,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "32",
+      "class": 3,
+      "parent": null,
+      "title": {
+        "fr": "Autres approvisionnements",
+        "ar": "تموينات أخرى"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 48,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "321",
+      "class": 3,
+      "parent": "32",
+      "title": {
+        "fr": "Matières consommables",
+        "ar": "المواد القابلة للاستهلاك"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 48,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "322",
+      "class": 3,
+      "parent": "32",
+      "title": {
+        "fr": "Fournitures consommables",
+        "ar": "اللوازم القابلة للاستهلاك"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 48,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "326",
+      "class": 3,
+      "parent": "32",
+      "title": {
+        "fr": "Emballages",
+        "ar": "التغليفات"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 48,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "33",
+      "class": 3,
+      "parent": null,
+      "title": {
+        "fr": "En cours de production de biens",
+        "ar": "سلع قيد الإنتاج"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 48,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "331",
+      "class": 3,
+      "parent": "33",
+      "title": {
+        "fr": "Produits en cours",
+        "ar": "المنتجات الجاري إنجازها"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 48,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "335",
+      "class": 3,
+      "parent": "33",
+      "title": {
+        "fr": "Travaux en cours",
+        "ar": "الأشغال الجاري إنجازها"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 48,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "34",
+      "class": 3,
+      "parent": null,
+      "title": {
+        "fr": "Encours de production de services",
+        "ar": "خدمات قيد الإنتاج"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 48,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "341",
+      "class": 3,
+      "parent": "34",
+      "title": {
+        "fr": "Etudes en cours",
+        "ar": "الدراسات الجاري إنجازها"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 48,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "345",
+      "class": 3,
+      "parent": "34",
+      "title": {
+        "fr": "Prestations de services en cours",
+        "ar": "الخدمات الجاري تقديمها"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 48,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "35",
+      "class": 3,
+      "parent": null,
+      "title": {
+        "fr": "Stocks de produits",
+        "ar": "مخزونات المنتجات"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 48,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "351",
+      "class": 3,
+      "parent": "35",
+      "title": {
+        "fr": "Produits intermédiaires",
+        "ar": "المنتجات الوسيطة"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 48,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "355",
+      "class": 3,
+      "parent": "35",
+      "title": {
+        "fr": "Produits finis",
+        "ar": "المنتجات المصنعة"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 48,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "358",
+      "class": 3,
+      "parent": "35",
+      "title": {
+        "fr": "Produits résiduels ou matières de récupération (déchets, rebuts)",
+        "ar": "المنتجات المتبقية أو المواد المسترجعة (النفايات، السقطات)"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 48,
+          "read": "page image"
+        }
+      }
+    },
+    {
+      "number": "36",
+      "class": 3,
+      "parent": null,
+      "title": {
+        "fr": "Stocks provenant d’immobilisations",
+        "ar": "المخزونات المتأتية من التثبيتات"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 48,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "37",
+      "class": 3,
+      "parent": null,
+      "title": {
+        "fr": "Stocks à l'extérieur (en cours de route, en dépôt ou en consignation)",
+        "ar": "المخزونات في الخارج (التي هي في الطريق، في المستودع أو في الإيداع)"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 48,
+          "read": "page image"
+        }
+      }
+    },
+    {
+      "number": "38",
+      "class": 3,
+      "parent": null,
+      "title": {
+        "fr": "Achats stockés",
+        "ar": "المشتريات المخزنة"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 48,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "380",
+      "class": 3,
+      "parent": "38",
+      "title": {
+        "fr": "Marchandises stockées",
+        "ar": "البضائع المخزنة"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 48,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "381",
+      "class": 3,
+      "parent": "38",
+      "title": {
+        "fr": "Matières premières et fournitures stockées",
+        "ar": "المواد الأولية و اللوازم المخزنة"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 48,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "382",
+      "class": 3,
+      "parent": "38",
+      "title": {
+        "fr": "Autres approvisionnements stockés",
+        "ar": "التموينات الأخرى المخزنة"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 48,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "39",
+      "class": 3,
+      "parent": null,
+      "title": {
+        "fr": "Pertes de valeur sur stocks et encours",
+        "ar": "خسائر القيمة عن المخزونات والمنتوجات قيد التنفيذ"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 48,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "390",
+      "class": 3,
+      "parent": "39",
+      "title": {
+        "fr": "Pertes de valeur sur stocks de marchandises",
+        "ar": "خسائر القيمة عن مخزونات البضائع"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 48,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "391",
+      "class": 3,
+      "parent": "39",
+      "title": {
+        "fr": "Pertes de valeur sur matières premières et fournitures",
+        "ar": "خسائر القيمة عن المواد الأولية والتوريدات"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 48,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "392",
+      "class": 3,
+      "parent": "39",
+      "title": {
+        "fr": "Pertes de valeur sur autres approvisionnements",
+        "ar": "خسائر القيمة عن التموينات الأخرى"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 48,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "393",
+      "class": 3,
+      "parent": "39",
+      "title": {
+        "fr": "Pertes de valeur sur en-cours de production de biens",
+        "ar": "خسائر القيمة عن إنتاج السلع الجاري إنجازه"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 48,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "394",
+      "class": 3,
+      "parent": "39",
+      "title": {
+        "fr": "Pertes de valeur sur en-cours de production de services",
+        "ar": "خسائر القيمة عن إنتاج الخدمات الجاري إنجازه"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 48,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "395",
+      "class": 3,
+      "parent": "39",
+      "title": {
+        "fr": "Pertes de valeur sur stocks de produits",
+        "ar": "خسائر القيمة عن المخزونات من المنتجات"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 48,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "397",
+      "class": 3,
+      "parent": "39",
+      "title": {
+        "fr": "Pertes de valeur sur stocks à l'extérieur",
+        "ar": "خسائر القيمة عن المخزونات الخارجية"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 48,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "40",
+      "class": 4,
+      "parent": null,
+      "title": {
+        "fr": "Fournisseurs et comptes rattachés",
+        "ar": "الموردون والحسابات الملحقة"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 48,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "401",
+      "class": 4,
+      "parent": "40",
+      "title": {
+        "fr": "Fournisseurs de stocks et services",
+        "ar": "موردو المخزونات والخدمات"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 48,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "403",
+      "class": 4,
+      "parent": "40",
+      "title": {
+        "fr": "Fournisseurs, effets à payer",
+        "ar": "موردو السندات الواجب دفعها"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 48,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "404",
+      "class": 4,
+      "parent": "40",
+      "title": {
+        "fr": "Fournisseurs d'immobilisations",
+        "ar": "موردو التثبيتات"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 48,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "405",
+      "class": 4,
+      "parent": "40",
+      "title": {
+        "fr": "Fournisseurs d'immobilisations, effets à payer",
+        "ar": "موردو تثبيتات السندات المطلوب دفعها"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 48,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "408",
+      "class": 4,
+      "parent": "40",
+      "title": {
+        "fr": "Fournisseurs factures non parvenues",
+        "ar": "موردو الفواتير التي لم تصل إلى صاحبها"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 48,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "409",
+      "class": 4,
+      "parent": "40",
+      "title": {
+        "fr": "Fournisseurs - débiteurs : avances et acomptes versés, RRR à obtenir, autres créances",
+        "ar": "الموردون المدينون: التسبيقات والمدفوعات على الحساب، RRR الواجب الحصول عليه، و الحسابات الدائنة الأخرى"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 48,
+          "read": "page image"
+        }
+      }
+    },
+    {
+      "number": "41",
+      "class": 4,
+      "parent": null,
+      "title": {
+        "fr": "Clients et comptes rattachés",
+        "ar": "الزبائن والحسابات الملحقة"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 48,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "411",
+      "class": 4,
+      "parent": "41",
+      "title": {
+        "fr": "Clients",
+        "ar": "الزبائن"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 48,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "413",
+      "class": 4,
+      "parent": "41",
+      "title": {
+        "fr": "Clients, effets à recevoir",
+        "ar": "الزبائن والسندات المطلوب تحصيلها"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 48,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "416",
+      "class": 4,
+      "parent": "41",
+      "title": {
+        "fr": "Clients douteux",
+        "ar": "الزبائن المشكوك فيهم"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 48,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "417",
+      "class": 4,
+      "parent": "41",
+      "title": {
+        "fr": "Créances sur travaux ou prestations en cours",
+        "ar": "الحسابات الدائنة عن أشغال أو خدمات جار إنجازها"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 48,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "418",
+      "class": 4,
+      "parent": "41",
+      "title": {
+        "fr": "Clients - produits non encore facturés",
+        "ar": "الزبائن – المنتجات التي لم تعد فواتيرها بعد"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 48,
+          "read": "page image"
+        }
+      }
+    },
+    {
+      "number": "419",
+      "class": 4,
+      "parent": "41",
+      "title": {
+        "fr": "Clients créditeurs, avances reçues, RRR à accorder et autres avoirs à établir",
+        "ar": "الزبائن الدائنون – التسبيقات المستلمة RRR المطلوب منحه والموجودات الأخرى الواجب إعدادها"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 48,
+          "read": "page image"
+        }
+      }
+    },
+    {
+      "number": "42",
+      "class": 4,
+      "parent": null,
+      "title": {
+        "fr": "Personnel et comptes rattachés",
+        "ar": "المستخدمون والحسابات الملحقة"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 48,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "421",
+      "class": 4,
+      "parent": "42",
+      "title": {
+        "fr": "Personnel, rémunérations dues",
+        "ar": "المستخدمون – الأجور المستحقة"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 48,
+          "read": "page image"
+        }
+      }
+    },
+    {
+      "number": "422",
+      "class": 4,
+      "parent": "42",
+      "title": {
+        "fr": "Fonds des œuvres sociales",
+        "ar": "أموال الخدمات الاجتماعية"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 48,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "423",
+      "class": 4,
+      "parent": "42",
+      "title": {
+        "fr": "Participation des salariés au résultat",
+        "ar": "مساهمة الأجراء في النتيجة"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 48,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "425",
+      "class": 4,
+      "parent": "42",
+      "title": {
+        "fr": "Personnel, avances et acomptes accordés",
+        "ar": "المستخدمون – التسبيقات والمدفوعات على الحساب الممنوحة"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 48,
+          "read": "page image"
+        }
+      }
+    },
+    {
+      "number": "426",
+      "class": 4,
+      "parent": "42",
+      "title": {
+        "fr": "Personnel, dépôts reçus",
+        "ar": "المستخدمون – الودائع المستلمة"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 48,
+          "read": "page image"
+        }
+      }
+    },
+    {
+      "number": "427",
+      "class": 4,
+      "parent": "42",
+      "title": {
+        "fr": "Personnel, oppositions sur salaires",
+        "ar": "المستخدمون – الاعتراضات على الأجور"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 48,
+          "read": "page image"
+        }
+      }
+    },
+    {
+      "number": "428",
+      "class": 4,
+      "parent": "42",
+      "title": {
+        "fr": "Personnel, charges à payer et produits à recevoir",
+        "ar": "المستخدمون – الأعباء الواجب دفعها والمنتوجات المطلوب استلامها"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 48,
+          "read": "page image"
+        }
+      }
+    },
+    {
+      "number": "43",
+      "class": 4,
+      "parent": null,
+      "title": {
+        "fr": "Organismes sociaux et comptes rattachés",
+        "ar": "الهيئات الاجتماعية والحسابات الملحقة"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 49,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "431",
+      "class": 4,
+      "parent": "43",
+      "title": {
+        "fr": "Sécurité sociale",
+        "ar": "الضمان الاجتماعي"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 49,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "432",
+      "class": 4,
+      "parent": "43",
+      "title": {
+        "fr": "Autres organismes sociaux",
+        "ar": "الهيئات الاجتماعية الأخرى"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 49,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "438",
+      "class": 4,
+      "parent": "43",
+      "title": {
+        "fr": "Organismes sociaux, charges à payer et produits à recevoir",
+        "ar": "الهيئات الاجتماعية – الأعباء الواجب دفعها والمنتوجات المطلوب استلامها"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 49,
+          "read": "page image"
+        }
+      }
+    },
+    {
+      "number": "44",
+      "class": 4,
+      "parent": null,
+      "title": {
+        "fr": "Etat, collectivités publiques, organismes internationaux et comptes rattachés",
+        "ar": "الدولة، والجماعات العمومية، والهيئات الدولية والحسابات الملحقة"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 49,
+          "read": "page image"
+        }
+      }
+    },
+    {
+      "number": "441",
+      "class": 4,
+      "parent": "44",
+      "title": {
+        "fr": "Etat et autres collectivités publiques, subventions à recevoir",
+        "ar": "الدولة والجماعات العمومية الأخرى، الإعانات المطلوب استلامها"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 49,
+          "read": "page image"
+        }
+      }
+    },
+    {
+      "number": "442",
+      "class": 4,
+      "parent": "44",
+      "title": {
+        "fr": "Etat, impôts et taxes recouvrables sur des tiers",
+        "ar": "الدولة، الضرائب والرسوم القابلة للتحصيل من أطراف أخرى"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 49,
+          "read": "page image"
+        }
+      }
+    },
+    {
+      "number": "443",
+      "class": 4,
+      "parent": "44",
+      "title": {
+        "fr": "Opérations particulières avec l'Etat et les collectivités publiques",
+        "ar": "العمليات الخاصة مع الدولة والجماعات العمومية"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 49,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "444",
+      "class": 4,
+      "parent": "44",
+      "title": {
+        "fr": "Etat, impôts sur les résultats",
+        "ar": "الدولة – الضرائب على النتائج"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 49,
+          "read": "page image"
+        }
+      }
+    },
+    {
+      "number": "445",
+      "class": 4,
+      "parent": "44",
+      "title": {
+        "fr": "Etat, taxes sur le chiffre d'affaires",
+        "ar": "الدولة – الرسوم على رقم الأعمال"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 49,
+          "read": "page image"
+        }
+      }
+    },
+    {
+      "number": "446",
+      "class": 4,
+      "parent": "44",
+      "title": {
+        "fr": "Organismes internationaux",
+        "ar": "الهيئات الدولية"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 49,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "447",
+      "class": 4,
+      "parent": "44",
+      "title": {
+        "fr": "Autres impôts, taxes et versements assimilés",
+        "ar": "الضرائب الأخرى والرسوم والتسديدات المماثلة"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 49,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "448",
+      "class": 4,
+      "parent": "44",
+      "title": {
+        "fr": "Etat, charges à payer et produits à recevoir (hors impôts)",
+        "ar": "الدولة، الأعباء الواجب دفعها والمنتجات المطلوب استلامها (خارج الضرائب)"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 42
+        },
+        "ar": {
+          "page": 49,
+          "read": "page image"
+        }
+      }
+    },
+    {
+      "number": "45",
+      "class": 4,
+      "parent": null,
+      "title": {
+        "fr": "Groupe et associés",
+        "ar": "المجمع والشركاء"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 43
+        },
+        "ar": {
+          "page": 49,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "451",
+      "class": 4,
+      "parent": "45",
+      "title": {
+        "fr": "Opérations groupe",
+        "ar": "عمليات المجمع"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 43
+        },
+        "ar": {
+          "page": 49,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "455",
+      "class": 4,
+      "parent": "45",
+      "title": {
+        "fr": "Associés, comptes courants",
+        "ar": "الشركاء – الحسابات الجارية"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 43
+        },
+        "ar": {
+          "page": 49,
+          "read": "page image"
+        }
+      }
+    },
+    {
+      "number": "456",
+      "class": 4,
+      "parent": "45",
+      "title": {
+        "fr": "Associés, opérations sur le capital",
+        "ar": "الشركاء العمليات عن رأس المال"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 43
+        },
+        "ar": {
+          "page": 49,
+          "read": "page image"
+        }
+      }
+    },
+    {
+      "number": "457",
+      "class": 4,
+      "parent": "45",
+      "title": {
+        "fr": "Associés, dividendes à payer",
+        "ar": "الشركاء – الحصص الواجب دفعها"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 43
+        },
+        "ar": {
+          "page": 49,
+          "read": "page image"
+        }
+      }
+    },
+    {
+      "number": "458",
+      "class": 4,
+      "parent": "45",
+      "title": {
+        "fr": "Associés, opérations faites en commun ou en groupement",
+        "ar": "الشركاء، العمليات التي تمت بالاشتراك معا أو في تجمع"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 43
+        },
+        "ar": {
+          "page": 49,
+          "read": "page image"
+        }
+      }
+    },
+    {
+      "number": "46",
+      "class": 4,
+      "parent": null,
+      "title": {
+        "fr": "Débiteurs divers et créditeurs divers",
+        "ar": "مختلف الدائنين ومختلف المدينين"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 43
+        },
+        "ar": {
+          "page": 49,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "462",
+      "class": 4,
+      "parent": "46",
+      "title": {
+        "fr": "Créances sur cessions d'immobilisations",
+        "ar": "الحسابات الدائنة عن عمليات التنازل عن تثبيتات"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 43
+        },
+        "ar": {
+          "page": 49,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "464",
+      "class": 4,
+      "parent": "46",
+      "title": {
+        "fr": "Dettes sur acquisitions valeurs mobilières de placement et instruments financiers dérivés",
+        "ar": "الديون عن عمليات اقتناء قيم منقولة توظيفية، وأدوات مالية مشتقة"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 43
+        },
+        "ar": {
+          "page": 49,
+          "read": "page image"
+        }
+      }
+    },
+    {
+      "number": "465",
+      "class": 4,
+      "parent": "46",
+      "title": {
+        "fr": "Créances sur cessions valeurs mobilières de placement et instruments financiers dérivés",
+        "ar": "الحسابات الدائنة عن عمليات التنازل عن قيم منقولة توظيفية، وأدوات مالية مشتقة"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 43
+        },
+        "ar": {
+          "page": 49,
+          "read": "page image"
+        }
+      }
+    },
+    {
+      "number": "467",
+      "class": 4,
+      "parent": "46",
+      "title": {
+        "fr": "Autres comptes débiteurs ou créditeurs",
+        "ar": "الحسابات الأخرى الدائنة أو المدينة"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 43
+        },
+        "ar": {
+          "page": 49,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "468",
+      "class": 4,
+      "parent": "46",
+      "title": {
+        "fr": "Diverses charges à payer et produits à recevoir",
+        "ar": "الأعباء الأخرى الواجب دفعها والمنتجات المطلوب استلامها"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 43
+        },
+        "ar": {
+          "page": 49,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "47",
+      "class": 4,
+      "parent": null,
+      "title": {
+        "fr": "Comptes transitoires ou d'attente",
+        "ar": "الحسابات الانتقالية أو الانتظارية"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 43
+        },
+        "ar": {
+          "page": 49,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "48",
+      "class": 4,
+      "parent": null,
+      "title": {
+        "fr": "Charges ou produits constatés d'avance et provisions",
+        "ar": "الأعباء أو المنتجات المعاينة مسبقا والمؤونات"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 43
+        },
+        "ar": {
+          "page": 49,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "481",
+      "class": 4,
+      "parent": "48",
+      "title": {
+        "fr": "Provisions, passifs courants",
+        "ar": "المؤونات – الخصوم الجارية"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 43
+        },
+        "ar": {
+          "page": 49,
+          "read": "page image"
+        }
+      }
+    },
+    {
+      "number": "486",
+      "class": 4,
+      "parent": "48",
+      "title": {
+        "fr": "Charges constatées d'avance",
+        "ar": "الأعباء المعاينة مسبقا"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 43
+        },
+        "ar": {
+          "page": 49,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "487",
+      "class": 4,
+      "parent": "48",
+      "title": {
+        "fr": "Produits constatés d'avance",
+        "ar": "المنتوجات المعاينة مسبقا"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 43
+        },
+        "ar": {
+          "page": 49,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "49",
+      "class": 4,
+      "parent": null,
+      "title": {
+        "fr": "Pertes de valeur sur comptes de tiers",
+        "ar": "خسائر القيمة عن حسابات الغير"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 43
+        },
+        "ar": {
+          "page": 49,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "491",
+      "class": 4,
+      "parent": "49",
+      "title": {
+        "fr": "Pertes de valeur sur comptes de clients",
+        "ar": "خسائر القيمة عن حسابات الزبائن"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 43
+        },
+        "ar": {
+          "page": 49,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "495",
+      "class": 4,
+      "parent": "49",
+      "title": {
+        "fr": "Pertes de valeur sur comptes du groupe et sur associés",
+        "ar": "خسائر القيمة عن حسابات المجمع وعن الشركاء"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 43
+        },
+        "ar": {
+          "page": 49,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "496",
+      "class": 4,
+      "parent": "49",
+      "title": {
+        "fr": "Pertes de valeur sur comptes de débiteurs divers",
+        "ar": "خسائر القيمة عن حسابات مدينين مختلفين"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 43
+        },
+        "ar": {
+          "page": 49,
+          "read": "page image"
+        }
+      }
+    },
+    {
+      "number": "498",
+      "class": 4,
+      "parent": "49",
+      "title": {
+        "fr": "Pertes de valeur sur autres comptes de tiers",
+        "ar": "خسائر القيمة عن حسابات أخرى للغير"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 43
+        },
+        "ar": {
+          "page": 49,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "50",
+      "class": 5,
+      "parent": null,
+      "title": {
+        "fr": "Valeurs mobilières de placement",
+        "ar": "القيم المنقولة للتوظيف"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 43
+        },
+        "ar": {
+          "page": 49,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "501",
+      "class": 5,
+      "parent": "50",
+      "title": {
+        "fr": "Part dans des entreprises liées",
+        "ar": "الحصص في المؤسسات المرتبطة"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 43
+        },
+        "ar": {
+          "page": 49,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "502",
+      "class": 5,
+      "parent": "50",
+      "title": {
+        "fr": "Actions propres",
+        "ar": "الأسهم الخاصة"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 43
+        },
+        "ar": {
+          "page": 49,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "503",
+      "class": 5,
+      "parent": "50",
+      "title": {
+        "fr": "Autres actions ou titres conférant un droit de propriété",
+        "ar": "الأسهم الأخرى أو السندات المخولة حقا في الملكية"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 43
+        },
+        "ar": {
+          "page": 49,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "506",
+      "class": 5,
+      "parent": "50",
+      "title": {
+        "fr": "Obligations, bons du Trésor et bons de caisse à court terme",
+        "ar": "السندات، قسائم الخزينة وقسائم الصندوق القصيرة الأجل"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 43
+        },
+        "ar": {
+          "page": 49,
+          "read": "page image"
+        }
+      }
+    },
+    {
+      "number": "508",
+      "class": 5,
+      "parent": "50",
+      "title": {
+        "fr": "Autres valeurs mobilières de placement et créances assimilées",
+        "ar": "قيم التوظيف المنقولة الأخرى و الحسابات الدائنة المماثلة"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 43
+        },
+        "ar": {
+          "page": 49,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "509",
+      "class": 5,
+      "parent": "50",
+      "title": {
+        "fr": "Versements restant à effectuer sur valeurs mobilières de placement non libérées",
+        "ar": "التسديدات الباقي القيام بها عن قيم التوظيف المنقولة غير المسددة"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 43
+        },
+        "ar": {
+          "page": 49,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "51",
+      "class": 5,
+      "parent": null,
+      "title": {
+        "fr": "Banque, établissements financiers et assimilés",
+        "ar": "البنوك والمؤسسات المالية، وما يماثلها"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 43
+        },
+        "ar": {
+          "page": 49,
+          "read": "page image"
+        }
+      }
+    },
+    {
+      "number": "511",
+      "class": 5,
+      "parent": "51",
+      "title": {
+        "fr": "Valeurs à l'encaissement",
+        "ar": "قيم التحصيل"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 43
+        },
+        "ar": {
+          "page": 49,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "512",
+      "class": 5,
+      "parent": "51",
+      "title": {
+        "fr": "Banques comptes courants",
+        "ar": "بنوك الحسابات الجارية"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 43
+        },
+        "ar": {
+          "page": 49,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "515",
+      "class": 5,
+      "parent": "51",
+      "title": {
+        "fr": "Trésor public et établissements publics",
+        "ar": "الخزينة العمومية والمؤسسات العمومية"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 43
+        },
+        "ar": {
+          "page": 49,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "517",
+      "class": 5,
+      "parent": "51",
+      "title": {
+        "fr": "Autres organismes financiers",
+        "ar": "الهيئات المالية الأخرى"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 43
+        },
+        "ar": {
+          "page": 49,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "518",
+      "class": 5,
+      "parent": "51",
+      "title": {
+        "fr": "Intérêts courus",
+        "ar": "الفوائد المنتظرة"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 43
+        },
+        "ar": {
+          "page": 49,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "519",
+      "class": 5,
+      "parent": "51",
+      "title": {
+        "fr": "Concours bancaires courants",
+        "ar": "المساهمات البنكية الجارية"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 43
+        },
+        "ar": {
+          "page": 49,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "52",
+      "class": 5,
+      "parent": null,
+      "title": {
+        "fr": "Instruments financiers dérivés",
+        "ar": "الأدوات المالية المشتقة"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 43
+        },
+        "ar": {
+          "page": 50,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "53",
+      "class": 5,
+      "parent": null,
+      "title": {
+        "fr": "Caisse",
+        "ar": "الصندوق"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 43
+        },
+        "ar": {
+          "page": 50,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "54",
+      "class": 5,
+      "parent": null,
+      "title": {
+        "fr": "Régies d'avances et accréditifs",
+        "ar": "وكالات التسبيقات والاعتمادات"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 43
+        },
+        "ar": {
+          "page": 50,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "541",
+      "class": 5,
+      "parent": "54",
+      "title": {
+        "fr": "Régies d’avances",
+        "ar": "وكالات التسبيقات"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 43
+        },
+        "ar": {
+          "page": 50,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "542",
+      "class": 5,
+      "parent": "54",
+      "title": {
+        "fr": "Accréditifs",
+        "ar": "الاعتمادات"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 43
+        },
+        "ar": {
+          "page": 50,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "55",
+      "class": 5,
+      "parent": null,
+      "title": {
+        "fr": "(Disponible)",
+        "ar": "(متاح)"
+      },
+      "available": true,
+      "source": {
+        "fr": {
+          "page": 43
+        },
+        "ar": {
+          "page": 50,
+          "read": "page image"
+        }
+      }
+    },
+    {
+      "number": "56",
+      "class": 5,
+      "parent": null,
+      "title": {
+        "fr": "(Disponible)",
+        "ar": "(متاح)"
+      },
+      "available": true,
+      "source": {
+        "fr": {
+          "page": 43
+        },
+        "ar": {
+          "page": 50,
+          "read": "page image"
+        }
+      }
+    },
+    {
+      "number": "57",
+      "class": 5,
+      "parent": null,
+      "title": {
+        "fr": "(Disponible)",
+        "ar": "(متاح)"
+      },
+      "available": true,
+      "source": {
+        "fr": {
+          "page": 43
+        },
+        "ar": {
+          "page": 50,
+          "read": "page image"
+        }
+      }
+    },
+    {
+      "number": "58",
+      "class": 5,
+      "parent": null,
+      "title": {
+        "fr": "Virements internes",
+        "ar": "التحويلات الداخلية"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 43
+        },
+        "ar": {
+          "page": 50,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "581",
+      "class": 5,
+      "parent": "58",
+      "title": {
+        "fr": "Virements de fonds",
+        "ar": "تحويلات الأموال"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 43
+        },
+        "ar": {
+          "page": 50,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "588",
+      "class": 5,
+      "parent": "58",
+      "title": {
+        "fr": "Autres virements internes",
+        "ar": "تحويلات داخلية أخرى"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 43
+        },
+        "ar": {
+          "page": 50,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "59",
+      "class": 5,
+      "parent": null,
+      "title": {
+        "fr": "Pertes de valeur sur actifs financiers courants",
+        "ar": "خسائر القيمة عن الأصول المالية الجارية"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 43
+        },
+        "ar": {
+          "page": 50,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "591",
+      "class": 5,
+      "parent": "59",
+      "title": {
+        "fr": "Pertes de valeur sur valeurs en banque et établissements financiers",
+        "ar": "خسائر القيمة عن القيم المودعة في البنوك والمؤسسات المالية"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 43
+        },
+        "ar": {
+          "page": 50,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "594",
+      "class": 5,
+      "parent": "59",
+      "title": {
+        "fr": "Pertes de valeurs sur régies d'avances et accréditifs",
+        "ar": "خسائر القيمة عن الوكالات المالية للتسبيقات والإعتمادات"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 43
+        },
+        "ar": {
+          "page": 50,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "60",
+      "class": 6,
+      "parent": null,
+      "title": {
+        "fr": "Achats consommés",
+        "ar": "المشتريات المستهلكة"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 43
+        },
+        "ar": {
+          "page": 50,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "600",
+      "class": 6,
+      "parent": "60",
+      "title": {
+        "fr": "Achats de marchandises vendues",
+        "ar": "مشتريات البضائع المبيعة"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 43
+        },
+        "ar": {
+          "page": 50,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "601",
+      "class": 6,
+      "parent": "60",
+      "title": {
+        "fr": "Matières premières",
+        "ar": "المواد الأولية"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 43
+        },
+        "ar": {
+          "page": 50,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "602",
+      "class": 6,
+      "parent": "60",
+      "title": {
+        "fr": "Autres approvisionnements",
+        "ar": "التموينات الأخرى"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 43
+        },
+        "ar": {
+          "page": 50,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "603",
+      "class": 6,
+      "parent": "60",
+      "title": {
+        "fr": "Variations des stocks",
+        "ar": "تغيرات المخزونات"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 43
+        },
+        "ar": {
+          "page": 50,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "604",
+      "class": 6,
+      "parent": "60",
+      "title": {
+        "fr": "Achats d'études et de prestations de services",
+        "ar": "مشتريات الدراسات والخدمات المؤداة"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 43
+        },
+        "ar": {
+          "page": 50,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "605",
+      "class": 6,
+      "parent": "60",
+      "title": {
+        "fr": "Achats de matériels, équipements et travaux",
+        "ar": "مشتريات المعدات والتجهيزات والأشغال"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 43
+        },
+        "ar": {
+          "page": 50,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "607",
+      "class": 6,
+      "parent": "60",
+      "title": {
+        "fr": "Achats non stockés de matières et fournitures",
+        "ar": "المشتريات غير المخزنة من المواد، والتوريدات"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 43
+        },
+        "ar": {
+          "page": 50,
+          "read": "page image"
+        }
+      }
+    },
+    {
+      "number": "608",
+      "class": 6,
+      "parent": "60",
+      "title": {
+        "fr": "Frais accessoires d'achat",
+        "ar": "مصاريف الشراء التابعة"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 43
+        },
+        "ar": {
+          "page": 50,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "609",
+      "class": 6,
+      "parent": "60",
+      "title": {
+        "fr": "Rabais, remises, ristournes obtenus sur achats",
+        "ar": "التخفيضات، والتنزيلات، والمحسومات المتحصل عليها عن مشتريات"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 43
+        },
+        "ar": {
+          "page": 50,
+          "read": "page image"
+        }
+      }
+    },
+    {
+      "number": "61",
+      "class": 6,
+      "parent": null,
+      "title": {
+        "fr": "Services extérieurs",
+        "ar": "الخدمات الخارجية"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 43
+        },
+        "ar": {
+          "page": 50,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "611",
+      "class": 6,
+      "parent": "61",
+      "title": {
+        "fr": "Sous-traitance générale",
+        "ar": "التقاول العام"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 43
+        },
+        "ar": {
+          "page": 50,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "613",
+      "class": 6,
+      "parent": "61",
+      "title": {
+        "fr": "Locations",
+        "ar": "الإيجارات"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 43
+        },
+        "ar": {
+          "page": 50,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "614",
+      "class": 6,
+      "parent": "61",
+      "title": {
+        "fr": "Charges locatives et charges de copropriété",
+        "ar": "الأعباء الإيجارية وأعباء الملكية المشتركة"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 43
+        },
+        "ar": {
+          "page": 50,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "615",
+      "class": 6,
+      "parent": "61",
+      "title": {
+        "fr": "Entretien, réparations et maintenance",
+        "ar": "الصيانة والتصليحات، والرعاية"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 43
+        },
+        "ar": {
+          "page": 50,
+          "read": "page image"
+        }
+      }
+    },
+    {
+      "number": "616",
+      "class": 6,
+      "parent": "61",
+      "title": {
+        "fr": "Primes d'assurances",
+        "ar": "أقساط التأمينات"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 43
+        },
+        "ar": {
+          "page": 50,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "617",
+      "class": 6,
+      "parent": "61",
+      "title": {
+        "fr": "Etudes et recherches",
+        "ar": "الدراسات والأبحاث"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 43
+        },
+        "ar": {
+          "page": 50,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "618",
+      "class": 6,
+      "parent": "61",
+      "title": {
+        "fr": "Documentation et divers",
+        "ar": "التوثيق والمستجدات"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 43
+        },
+        "ar": {
+          "page": 50,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "619",
+      "class": 6,
+      "parent": "61",
+      "title": {
+        "fr": "Rabais, remises, ristournes obtenus sur services extérieurs",
+        "ar": "التنزيلات و التخفيضات والمحسومات المتحصل عليها عن خدمات خارجية"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 43
+        },
+        "ar": {
+          "page": 50,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "62",
+      "class": 6,
+      "parent": null,
+      "title": {
+        "fr": "Autres services extérieurs",
+        "ar": "الخدمات الخارجية الأخرى"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 44
+        },
+        "ar": {
+          "page": 50,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "621",
+      "class": 6,
+      "parent": "62",
+      "title": {
+        "fr": "Personnel extérieur à l'entreprise",
+        "ar": "العاملون الخارجيون عن المؤسسة"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 44
+        },
+        "ar": {
+          "page": 50,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "622",
+      "class": 6,
+      "parent": "62",
+      "title": {
+        "fr": "Rémunérations d'intermédiaires et honoraires",
+        "ar": "أجور الوسطاء والأتعاب"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 44
+        },
+        "ar": {
+          "page": 50,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "623",
+      "class": 6,
+      "parent": "62",
+      "title": {
+        "fr": "Publicité, publication, relations publiques",
+        "ar": "الإشهار والنشر والعلاقات العمومية"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 44
+        },
+        "ar": {
+          "page": 50,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "624",
+      "class": 6,
+      "parent": "62",
+      "title": {
+        "fr": "Transports de biens et transport collectif du personnel",
+        "ar": "نقل السلع والنقل الجماعي للمستخدمين"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 44
+        },
+        "ar": {
+          "page": 50,
+          "read": "page image"
+        }
+      }
+    },
+    {
+      "number": "625",
+      "class": 6,
+      "parent": "62",
+      "title": {
+        "fr": "Déplacements, missions et réceptions",
+        "ar": "التنقلات والمهمات والاستقبالات"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 44
+        },
+        "ar": {
+          "page": 50,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "626",
+      "class": 6,
+      "parent": "62",
+      "title": {
+        "fr": "Frais postaux et de télécommunications",
+        "ar": "مصاريف البريد والاتصالات السلكية واللاسلكية"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 44
+        },
+        "ar": {
+          "page": 50,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "627",
+      "class": 6,
+      "parent": "62",
+      "title": {
+        "fr": "Services bancaires et assimilés",
+        "ar": "الخدمات المصرفية وما شابهها"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 44
+        },
+        "ar": {
+          "page": 50,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "628",
+      "class": 6,
+      "parent": "62",
+      "title": {
+        "fr": "Cotisations et divers",
+        "ar": "الاشتراكات والمستجدات"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 44
+        },
+        "ar": {
+          "page": 50,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "629",
+      "class": 6,
+      "parent": "62",
+      "title": {
+        "fr": "Rabais, remises, ristournes obtenus sur autres services extérieurs",
+        "ar": "التخفيضات والتنزيلات والمحسومات المتحصل عليها عن الخدمات الخارجية الأخرى"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 44
+        },
+        "ar": {
+          "page": 50,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "63",
+      "class": 6,
+      "parent": null,
+      "title": {
+        "fr": "Charges de personnel",
+        "ar": "أعباء المستخدمين"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 44
+        },
+        "ar": {
+          "page": 50,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "631",
+      "class": 6,
+      "parent": "63",
+      "title": {
+        "fr": "Rémunérations du personnel",
+        "ar": "أجور المستخدمين"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 44
+        },
+        "ar": {
+          "page": 50,
+          "read": "page image"
+        }
+      }
+    },
+    {
+      "number": "634",
+      "class": 6,
+      "parent": "63",
+      "title": {
+        "fr": "Rémunérations de l'exploitant individuel",
+        "ar": "أجور المستغل الفردي"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 44
+        },
+        "ar": {
+          "page": 50,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "635",
+      "class": 6,
+      "parent": "63",
+      "title": {
+        "fr": "Cotisations aux organismes sociaux",
+        "ar": "الاشتراكات المدفوعة للهيئات الاجتماعية"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 44
+        },
+        "ar": {
+          "page": 50,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "636",
+      "class": 6,
+      "parent": "63",
+      "title": {
+        "fr": "Charges sociales de l'exploitant individuel",
+        "ar": "الأعباء الاجتماعية للمستغل الفردي"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 44
+        },
+        "ar": {
+          "page": 50,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "637",
+      "class": 6,
+      "parent": "63",
+      "title": {
+        "fr": "Autres charges sociales",
+        "ar": "الأعباء الاجتماعية الأخرى"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 44
+        },
+        "ar": {
+          "page": 50,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "638",
+      "class": 6,
+      "parent": "63",
+      "title": {
+        "fr": "Autres charges de personnel",
+        "ar": "أعباء المستخدمين الأخرى"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 44
+        },
+        "ar": {
+          "page": 50,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "64",
+      "class": 6,
+      "parent": null,
+      "title": {
+        "fr": "Impôts, taxes et versements assimilés",
+        "ar": "الضرائب والرسوم والمدفوعات المماثلة"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 44
+        },
+        "ar": {
+          "page": 50,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "641",
+      "class": 6,
+      "parent": "64",
+      "title": {
+        "fr": "Impôts, taxes et versements assimilés sur rémunérations",
+        "ar": "الضرائب والرسوم والمدفوعات المماثلة عن الأجور"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 44
+        },
+        "ar": {
+          "page": 50,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "642",
+      "class": 6,
+      "parent": "64",
+      "title": {
+        "fr": "Impôts et taxes non récupérables sur chiffre d’affaires",
+        "ar": "الضرائب والرسوم غير المسترجعة عن رقم الأعمال"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 44
+        },
+        "ar": {
+          "page": 50,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "645",
+      "class": 6,
+      "parent": "64",
+      "title": {
+        "fr": "Autres impôts et taxes (hors impôts sur les résultats)",
+        "ar": "الضرائب والرسوم الأخرى (خارج الضرائب عن النتائج)"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 44
+        },
+        "ar": {
+          "page": 50,
+          "read": "page image"
+        }
+      }
+    },
+    {
+      "number": "65",
+      "class": 6,
+      "parent": null,
+      "title": {
+        "fr": "Autres charges opérationnelles",
+        "ar": "الأعباء العملياتية الأخرى"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 44
+        },
+        "ar": {
+          "page": 50,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "651",
+      "class": 6,
+      "parent": "65",
+      "title": {
+        "fr": "Redevances pour concessions, brevets, licences, logiciels, droits et valeurs similaires",
+        "ar": "الأتاوى المترتبة على الامتيازات والبراءات والرخص و برامج المعلوماتية والحقوق والقيم المماثلة"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 44
+        },
+        "ar": {
+          "page": 50,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "652",
+      "class": 6,
+      "parent": "65",
+      "title": {
+        "fr": "Moins-values sur sortie d'actifs immobilisés non financiers",
+        "ar": "نواقص القيم عن خروج أصول مثبتة غير مالية"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 44
+        },
+        "ar": {
+          "page": 50,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "653",
+      "class": 6,
+      "parent": "65",
+      "title": {
+        "fr": "Jetons de présence",
+        "ar": "أتعاب حضور"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 44
+        },
+        "ar": {
+          "page": 50,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "654",
+      "class": 6,
+      "parent": "65",
+      "title": {
+        "fr": "Pertes sur créances irrécouvrables",
+        "ar": "خسائر عن حسابات دائنة غير قابلة للتحصيل"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 44
+        },
+        "ar": {
+          "page": 51,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "655",
+      "class": 6,
+      "parent": "65",
+      "title": {
+        "fr": "Quote-part de résultat sur opérations faites en commun",
+        "ar": "قسط النتائج عن العمليات المنجزة بصورة مشتركة"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 44
+        },
+        "ar": {
+          "page": 51,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "656",
+      "class": 6,
+      "parent": "65",
+      "title": {
+        "fr": "Amendes et pénalités, subventions accordées, dons et libéralités",
+        "ar": "الغرامات والعقوبات والإعانات الممنوحة، والهبات والتبرعات"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 44
+        },
+        "ar": {
+          "page": 51,
+          "read": "page image"
+        }
+      }
+    },
+    {
+      "number": "657",
+      "class": 6,
+      "parent": "65",
+      "title": {
+        "fr": "Charges exceptionnelles de gestion courante",
+        "ar": "الأعباء الاستثنائية للتسيير الجاري"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 44
+        },
+        "ar": {
+          "page": 51,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "658",
+      "class": 6,
+      "parent": "65",
+      "title": {
+        "fr": "Autres charges de gestion courante",
+        "ar": "أعباء أخرى للتسيير الجاري"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 44
+        },
+        "ar": {
+          "page": 51,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "66",
+      "class": 6,
+      "parent": null,
+      "title": {
+        "fr": "Charges financières",
+        "ar": "الأعباء المالية"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 44
+        },
+        "ar": {
+          "page": 51,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "661",
+      "class": 6,
+      "parent": "66",
+      "title": {
+        "fr": "Charges d'intérêts",
+        "ar": "أعباء الفوائد"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 44
+        },
+        "ar": {
+          "page": 51,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "664",
+      "class": 6,
+      "parent": "66",
+      "title": {
+        "fr": "Pertes sur créances liées a des participations",
+        "ar": "الخسائر عن الحسابات الدائنة المرتبطة بمساهمات"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 44
+        },
+        "ar": {
+          "page": 51,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "665",
+      "class": 6,
+      "parent": "66",
+      "title": {
+        "fr": "Ecart d’évaluation sur actifs financiers - moins-values",
+        "ar": "فارق التقييم عن أصول مالية – نواقص القيمة"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 44
+        },
+        "ar": {
+          "page": 51,
+          "read": "page image"
+        }
+      }
+    },
+    {
+      "number": "666",
+      "class": 6,
+      "parent": "66",
+      "title": {
+        "fr": "Pertes de change",
+        "ar": "خسائر الصرف"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 44
+        },
+        "ar": {
+          "page": 51,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "667",
+      "class": 6,
+      "parent": "66",
+      "title": {
+        "fr": "Pertes nettes sur cessions d’actifs financiers",
+        "ar": "الخسائر الصافية عن التنازل عن الأصول المالية"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 44
+        },
+        "ar": {
+          "page": 51,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "668",
+      "class": 6,
+      "parent": "66",
+      "title": {
+        "fr": "Autres charges financières",
+        "ar": "الأعباء المالية الأخرى"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 44
+        },
+        "ar": {
+          "page": 51,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "67",
+      "class": 6,
+      "parent": null,
+      "title": {
+        "fr": "Eléments extraordinaires (charges)",
+        "ar": "العناصر غير العادية – الأعباء"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 44
+        },
+        "ar": {
+          "page": 51,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "68",
+      "class": 6,
+      "parent": null,
+      "title": {
+        "fr": "Dotations aux amortissements, provisions et pertes de valeur",
+        "ar": "المخصصات للاهتلاكات والمؤونات وخسائر القيمة"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 44
+        },
+        "ar": {
+          "page": 51,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "681",
+      "class": 6,
+      "parent": "68",
+      "title": {
+        "fr": "Dotations aux amortissements, provisions et pertes de valeur, actifs non courants",
+        "ar": "المخصصات للاهتلاكات والمؤونات وخسائر القيمة والأصول غير الجارية"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 44
+        },
+        "ar": {
+          "page": 51,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "682",
+      "class": 6,
+      "parent": "68",
+      "title": {
+        "fr": "Dotations aux amortissements, provisions et pertes de valeur des biens mis en concession",
+        "ar": "المخصصات للاهتلاكات والمؤونات وخسائر قيمة السلع الموضوعة موضع الامتياز"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 44
+        },
+        "ar": {
+          "page": 51,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "685",
+      "class": 6,
+      "parent": "68",
+      "title": {
+        "fr": "Dotations aux amortissements, provisions et pertes de valeur, actifs courants",
+        "ar": "المخصصات للاهتلاكات والمؤونات وخسائر القيمة – الأصول الجارية"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 44
+        },
+        "ar": {
+          "page": 51,
+          "read": "page image"
+        }
+      }
+    },
+    {
+      "number": "686",
+      "class": 6,
+      "parent": "68",
+      "title": {
+        "fr": "Dotations aux amortissements, provisions et pertes de valeur, éléments financiers",
+        "ar": "المخصصات للاهتلاكات والمؤونات وخسائر القيمة – العناصر المالية"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 44
+        },
+        "ar": {
+          "page": 51,
+          "read": "page image"
+        }
+      }
+    },
+    {
+      "number": "69",
+      "class": 6,
+      "parent": null,
+      "title": {
+        "fr": "Impôts sur les résultats et assimilés",
+        "ar": "الضرائب عن النتائج وما يماثلها"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 44
+        },
+        "ar": {
+          "page": 51,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "692",
+      "class": 6,
+      "parent": "69",
+      "title": {
+        "fr": "Imposition différée actif",
+        "ar": "فرض الضريبة المؤجلة عن الأصول"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 44
+        },
+        "ar": {
+          "page": 51,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "693",
+      "class": 6,
+      "parent": "69",
+      "title": {
+        "fr": "Imposition différée passif",
+        "ar": "فرض الضريبة المؤجلة عن الخصوم"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 44
+        },
+        "ar": {
+          "page": 51,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "695",
+      "class": 6,
+      "parent": "69",
+      "title": {
+        "fr": "Impôts sur les bénéfices basés sur le résultat des activités ordinaires",
+        "ar": "الضرائب عن الأرباح المبنية على نتائج الأنشطة العادية"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 44
+        },
+        "ar": {
+          "page": 51,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "698",
+      "class": 6,
+      "parent": "69",
+      "title": {
+        "fr": "Autres impôts sur les résultats",
+        "ar": "الضرائب الأخرى عن النتائج"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 44
+        },
+        "ar": {
+          "page": 51,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "70",
+      "class": 7,
+      "parent": null,
+      "title": {
+        "fr": "Ventes de marchandises et de produits fabriqués, ventes de prestations de service et produits annexes",
+        "ar": "المبيعات من البضائع والمنتجات المصنعة، الخدمات المقدمة والمنتوجات الملحقة"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 44
+        },
+        "ar": {
+          "page": 51,
+          "read": "page image"
+        }
+      }
+    },
+    {
+      "number": "700",
+      "class": 7,
+      "parent": "70",
+      "title": {
+        "fr": "Ventes de marchandises",
+        "ar": "المبيعات من البضائع"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 44
+        },
+        "ar": {
+          "page": 51,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "701",
+      "class": 7,
+      "parent": "70",
+      "title": {
+        "fr": "Ventes de produits finis",
+        "ar": "المبيعات من المنتوجات التامة المصنعة"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 44
+        },
+        "ar": {
+          "page": 51,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "702",
+      "class": 7,
+      "parent": "70",
+      "title": {
+        "fr": "Ventes de produits intermédiaires",
+        "ar": "المبيعات من المنتوجات الوسيطة"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 44
+        },
+        "ar": {
+          "page": 51,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "703",
+      "class": 7,
+      "parent": "70",
+      "title": {
+        "fr": "Ventes de produits résiduels",
+        "ar": "المبيعات من المنتوجات المتبقية"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 44
+        },
+        "ar": {
+          "page": 51,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "704",
+      "class": 7,
+      "parent": "70",
+      "title": {
+        "fr": "Vente de travaux",
+        "ar": "مبيعات الأشغال"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 44
+        },
+        "ar": {
+          "page": 51,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "705",
+      "class": 7,
+      "parent": "70",
+      "title": {
+        "fr": "Vente d'études",
+        "ar": "مبيعات الدراسات"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 44
+        },
+        "ar": {
+          "page": 51,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "706",
+      "class": 7,
+      "parent": "70",
+      "title": {
+        "fr": "Autres prestations de services",
+        "ar": "تقديم الخدمات الأخرى"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 44
+        },
+        "ar": {
+          "page": 51,
+          "read": "page image"
+        }
+      }
+    },
+    {
+      "number": "708",
+      "class": 7,
+      "parent": "70",
+      "title": {
+        "fr": "Produits des activités annexes",
+        "ar": "منتوجات الأنشطة الملحقة"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 44
+        },
+        "ar": {
+          "page": 51,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "709",
+      "class": 7,
+      "parent": "70",
+      "title": {
+        "fr": "Rabais, remises et ristournes accordés",
+        "ar": "التخفيضات و التنزيلات و المحسومات الممنوحة"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 44
+        },
+        "ar": {
+          "page": 51,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "72",
+      "class": 7,
+      "parent": null,
+      "title": {
+        "fr": "Production stockée ou déstockée",
+        "ar": "الإنتاج المخزن أو المنتقص من المخزون"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 44
+        },
+        "ar": {
+          "page": 51,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "723",
+      "class": 7,
+      "parent": "72",
+      "title": {
+        "fr": "Variation de stocks d'encours",
+        "ar": "تغيّر المخزونات الجارية"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 44
+        },
+        "ar": {
+          "page": 51,
+          "read": "page image"
+        }
+      }
+    },
+    {
+      "number": "724",
+      "class": 7,
+      "parent": "72",
+      "title": {
+        "fr": "Variation de stocks de produits",
+        "ar": "تغيّر المخزونات من المنتجات"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 44
+        },
+        "ar": {
+          "page": 51,
+          "read": "page image"
+        }
+      }
+    },
+    {
+      "number": "73",
+      "class": 7,
+      "parent": null,
+      "title": {
+        "fr": "Production immobilisée",
+        "ar": "الإنتاج المثبت"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 44
+        },
+        "ar": {
+          "page": 51,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "731",
+      "class": 7,
+      "parent": "73",
+      "title": {
+        "fr": "Production immobilisée d'actifs incorporels",
+        "ar": "الإنتاج المثبت للأصول المعنوية"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 44
+        },
+        "ar": {
+          "page": 51,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "732",
+      "class": 7,
+      "parent": "73",
+      "title": {
+        "fr": "Production immobilisée d'actifs corporels",
+        "ar": "الإنتاج المثبت للأصول العينية"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 44
+        },
+        "ar": {
+          "page": 51,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "74",
+      "class": 7,
+      "parent": null,
+      "title": {
+        "fr": "Subventions d’exploitation",
+        "ar": "إعانات الاستغلال"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 44
+        },
+        "ar": {
+          "page": 51,
+          "read": "page image"
+        }
+      }
+    },
+    {
+      "number": "741",
+      "class": 7,
+      "parent": "74",
+      "title": {
+        "fr": "Subvention d'équilibre",
+        "ar": "إعانة التوازن"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 44
+        },
+        "ar": {
+          "page": 51,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "748",
+      "class": 7,
+      "parent": "74",
+      "title": {
+        "fr": "Autres subventions d'exploitation",
+        "ar": "إعانات أخرى للاستغلال"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 44
+        },
+        "ar": {
+          "page": 51,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "75",
+      "class": 7,
+      "parent": null,
+      "title": {
+        "fr": "Autres produits opérationnels",
+        "ar": "المنتوجات العملياتية الأخرى"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 45
+        },
+        "ar": {
+          "page": 51,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "751",
+      "class": 7,
+      "parent": "75",
+      "title": {
+        "fr": "Redevances pour concessions, brevets, licences, logiciels et valeurs similaires",
+        "ar": "الأتاوى عن الامتياز والبراءات والتراخيص وبرامج المعلوماتية والقيم المماثلة"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 45
+        },
+        "ar": {
+          "page": 51,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "752",
+      "class": 7,
+      "parent": "75",
+      "title": {
+        "fr": "Plus-values sur sorties d’actifs immobilisés non financiers",
+        "ar": "فوائض القيمة عن خروج الأصول المثبتة غير المالية"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 45
+        },
+        "ar": {
+          "page": 51,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "753",
+      "class": 7,
+      "parent": "75",
+      "title": {
+        "fr": "Jetons de présence et rémunérations d'administrateurs ou de gérants",
+        "ar": "أتعاب الحضور وأتعاب الإداريين أو المسير"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 45
+        },
+        "ar": {
+          "page": 51,
+          "read": "page image"
+        }
+      }
+    },
+    {
+      "number": "754",
+      "class": 7,
+      "parent": "75",
+      "title": {
+        "fr": "Quotes-parts de subventions d’investissement virées au résultat de l’exercice",
+        "ar": "أقساط إعانات الاستثمار المحولة لنتيجة السنة المالية"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 45
+        },
+        "ar": {
+          "page": 51,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "755",
+      "class": 7,
+      "parent": "75",
+      "title": {
+        "fr": "Quote-part de résultat sur opérations faites en commun",
+        "ar": "قسط النتيجة عن العمليات التي تمت بصورة مشتركة"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 45
+        },
+        "ar": {
+          "page": 51,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "756",
+      "class": 7,
+      "parent": "75",
+      "title": {
+        "fr": "Rentrées sur créances amorties",
+        "ar": "المدخولات عن الحسابات الدائنة المهتلكة"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 45
+        },
+        "ar": {
+          "page": 51,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "757",
+      "class": 7,
+      "parent": "75",
+      "title": {
+        "fr": "Produits exceptionnels sur opérations de gestion",
+        "ar": "المنتوجات الاستثنائية عن عمليات التسيير"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 45
+        },
+        "ar": {
+          "page": 51,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "758",
+      "class": 7,
+      "parent": "75",
+      "title": {
+        "fr": "Autres produits de gestion courante",
+        "ar": "المنتوجات الأخرى للتسيير الجاري"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 45
+        },
+        "ar": {
+          "page": 51,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "76",
+      "class": 7,
+      "parent": null,
+      "title": {
+        "fr": "Produits financiers",
+        "ar": "المنتوجات المالية"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 45
+        },
+        "ar": {
+          "page": 52,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "761",
+      "class": 7,
+      "parent": "76",
+      "title": {
+        "fr": "Produits des participations",
+        "ar": "منتوجات المساهمات"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 45
+        },
+        "ar": {
+          "page": 52,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "762",
+      "class": 7,
+      "parent": "76",
+      "title": {
+        "fr": "Revenus des actifs financiers",
+        "ar": "عائدات الأصول المالية"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 45
+        },
+        "ar": {
+          "page": 52,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "763",
+      "class": 7,
+      "parent": "76",
+      "title": {
+        "fr": "Revenus de créances",
+        "ar": "عائدات الحسابات الدائنة"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 45
+        },
+        "ar": {
+          "page": 52,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "765",
+      "class": 7,
+      "parent": "76",
+      "title": {
+        "fr": "Ecart d’évaluation sur actifs financiers, plus-values",
+        "ar": "فارق التقييم عن الأصول المالية – فوائض القيمة"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 45
+        },
+        "ar": {
+          "page": 52,
+          "read": "page image"
+        }
+      }
+    },
+    {
+      "number": "766",
+      "class": 7,
+      "parent": "76",
+      "title": {
+        "fr": "Gains de change",
+        "ar": "أرباح الصرف"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 45
+        },
+        "ar": {
+          "page": 52,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "767",
+      "class": 7,
+      "parent": "76",
+      "title": {
+        "fr": "Profits nets sur cessions d’actifs financiers",
+        "ar": "الأرباح الصافية عن عمليات التنازل عن أصول مالية"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 45
+        },
+        "ar": {
+          "page": 52,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "768",
+      "class": 7,
+      "parent": "76",
+      "title": {
+        "fr": "Autres produits financiers",
+        "ar": "المنتوجات المالية الأخرى"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 45
+        },
+        "ar": {
+          "page": 52,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "77",
+      "class": 7,
+      "parent": null,
+      "title": {
+        "fr": "Eléments extraordinaires (produits)",
+        "ar": "العناصر غير العادية – المنتجات"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 45
+        },
+        "ar": {
+          "page": 52,
+          "read": "page image"
+        }
+      }
+    },
+    {
+      "number": "78",
+      "class": 7,
+      "parent": null,
+      "title": {
+        "fr": "Reprises sur pertes de valeur et provisions",
+        "ar": "الاسترجاعات عن خسائر القيمة والمؤونات"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 45
+        },
+        "ar": {
+          "page": 52,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "781",
+      "class": 7,
+      "parent": "78",
+      "title": {
+        "fr": "Reprises d'exploitation sur pertes de valeur et provisions - actifs non courants",
+        "ar": "استرجاعات الاستغلال عن خسائر القيمة والمؤونات – الأصول غير الجارية"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 45
+        },
+        "ar": {
+          "page": 52,
+          "read": "page image"
+        }
+      }
+    },
+    {
+      "number": "785",
+      "class": 7,
+      "parent": "78",
+      "title": {
+        "fr": "Reprises d'exploitation sur pertes de valeur et provisions - actifs courants",
+        "ar": "استرجاعات الاستغلال عن خسائر القيمة والمؤونات – الأصول الجارية"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 45
+        },
+        "ar": {
+          "page": 52,
+          "read": "page image"
+        }
+      }
+    },
+    {
+      "number": "786",
+      "class": 7,
+      "parent": "78",
+      "title": {
+        "fr": "Reprises financières sur pertes de valeur et provisions",
+        "ar": "الاسترجاعات المالية عن خسائر القيم والمؤونات"
+      },
+      "available": false,
+      "source": {
+        "fr": {
+          "page": 45
+        },
+        "ar": {
+          "page": 52,
+          "read": "text layer, compared with the page image"
+        }
+      }
+    },
+    {
+      "number": "79",
+      "class": 7,
+      "parent": null,
+      "title": {
+        "fr": "(Disponible)",
+        "ar": "(متاح)"
+      },
+      "available": true,
+      "source": {
+        "fr": {
+          "page": 45
+        },
+        "ar": {
+          "page": 52,
+          "read": "page image"
+        }
+      }
+    }
+  ]
+}

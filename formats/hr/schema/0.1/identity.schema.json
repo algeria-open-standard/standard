@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aos:format:hr:0.1:identity",
+  "title": "hr.identity 0.1: the person the file is about",
+  "type": "object",
+  "required": [
+    "type",
+    "version",
+    "person"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "type": {
+      "const": "hr.identity"
+    },
+    "version": {
+      "const": "0.1"
+    },
+    "person": {
+      "type": "object",
+      "required": [
+        "familyName",
+        "givenNames",
+        "birth"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "familyName": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Family name, in Latin characters, as on the identity document"
+        },
+        "givenNames": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Given names, in Latin characters"
+        },
+        "familyNameAr": {
+          "type": "string",
+          "description": "Family name in Arabic"
+        },
+        "givenNamesAr": {
+          "type": "string",
+          "description": "Given names in Arabic"
+        },
+        "gender": {
+          "enum": [
+            "M",
+            "F"
+          ]
+        },
+        "birth": {
+          "type": "object",
+          "required": [
+            "date"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "date": {
+              "$ref": "#/$defs/date"
+            },
+            "presumed": {
+              "type": "boolean",
+              "description": "True when the civil register gives only the year (presumed birth): the day and the month are then 01-01"
+            },
+            "place": {
+              "type": "string"
+            },
+            "country": {
+              "type": "string",
+              "pattern": "^[A-Z]{2}$"
+            }
+          }
+        },
+        "nationality": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$",
+          "description": "ISO 3166-1 alpha-2"
+        },
+        "identifiers": {
+          "type": "array",
+          "description": "For example dz:nin (national identification number) and dz:nss (social security number). See registry/identifier-schemes.json.",
+          "items": {
+            "$ref": "#/$defs/identifier"
+          }
+        },
+        "contact": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "email": {
+              "type": "string"
+            },
+            "phone": {
+              "type": "string"
+            },
+            "address": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "date": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
+    },
+    "identifier": {
+      "type": "object",
+      "required": [
+        "scheme",
+        "value"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "scheme": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        }
+      }
+    }
+  }
+}
