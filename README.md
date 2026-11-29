@@ -19,7 +19,7 @@ a standard of the State or of a public body, and does not claim to be one.
 | --- | --- | --- |
 | Core | The container, the segments, the digests, the chain, what a reader says of a file, the versions | [spec/core.md](spec/core.md) |
 | Seals | How an issuer seals what it issues, at once or afterwards, how a seal is verified, and how its time is proved | [spec/seal.md](spec/seal.md) |
-| Trust | How a verifier knows whose key a key is, the key directory, and what the law says | [spec/trust.md](spec/trust.md) |
+| Trust | How a verifier knows whose key a key is, the key directory, and the legal context | [spec/trust.md](spec/trust.md) |
 | Common building blocks | The forms of a day and of a number, a company, a person, an address, a contact, a sum of money, an identifier, a period, an attached document, a reference to a document held elsewhere, a bank account: what every format is built from, and the design rules it follows | [common/](common/README.md) |
 | Formats | The data of a use: `.hr`, `.firm`, `.books` and `.invoice` today | [formats/](formats/) |
 
@@ -84,9 +84,9 @@ The list that prevails is [registry/formats.json](registry/formats.json).
    Ed25519 (RFC 8032), X.509: building blocks every language can read.
 6. **The specification is proved by code.** Every rule has a test, and every
    format has example files that every implementation must judge the same way.
-7. **Nothing the law does not allow.** The standard stays within the law on
-   trust services and the law on personal data, and says what it does not
-   guarantee.
+7. **Limits are stated.** The standard says what it does not guarantee
+   ([SECURITY.md](SECURITY.md)), and which questions the legal texts it read
+   leave open ([spec/trust.md](spec/trust.md), 1).
 
 ## Trying it
 
@@ -178,9 +178,8 @@ implementations**, from two organisations, read each other's files.
   given directly or published on its holder's domain.
 - The witnessing of seals by the directory: specified in
   [spec/seal.md](spec/seal.md), 6, and proved by the reference implementation
-  with a stand-in directory, not in service. Whether witnessing is a timestamp
-  within the meaning of the law on trust services is to be settled by a legal
-  audit before it is ([spec/trust.md](spec/trust.md), 1).
+  with a stand-in directory, not in service (legal context:
+  [spec/trust.md](spec/trust.md), 1).
 - A proof of time by a timestamping provider (RFC 3161): the place is there,
   its content is not defined.
 

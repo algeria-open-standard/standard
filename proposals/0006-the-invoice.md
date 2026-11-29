@@ -110,14 +110,9 @@ data review of the process (5.2) has not taken place.
 The table of the README, 10.4. The texts, their pages and their SHA-256 are in
 [sources/invoicing/README.md](../sources/invoicing/README.md).
 
-**Readings left to the legal audit before production** (README, 10.1): whether
-a `.invoice` is an invoice "établie sous la forme dématérialisée" (art. 10);
-whether sending it is the telematic transmission of art. 11, whose joint
-arrêté was not found; whether the wet stamp and signature of art. 4 are then
-still required (**the format does not say that the AOS seal replaces them**);
-whether the total in words must be given in Arabic; whether an invoice without
-a fax number is "non conforme"; whether the credit note as defined here is what
-the tax administration expects.
+**Questions the texts read do not settle**: the six of the README, 10.1. The
+three on the dematerialised invoice, its telematic transmission and the wet
+stamp and signature are also in [trust.md](../spec/trust.md), 1.
 
 **Not read or not confirmed**: the Arabic editions; the goods and services of
 the reduced rate and the text that set it; the day each rate took effect; the
@@ -157,7 +152,7 @@ The reference implementation does. No other organisation has committed yet;
   with transport documents.
 - **Refusing an invoice without a fax number.** The text reads as mandatory,
   practice has dropped the fax; the format reports it and leaves the question
-  to the legal audit.
+  open (README, 10.1).
 - **Checking the total in words against the figures.** The format asks that
   the words be there; reading French and Arabic numbers in words is left to
   software, not to the rules.

@@ -21,9 +21,8 @@ Three consequences showed as soon as a second implementation was written.
 2. **The key went where the software was.** Software that runs as an online
    service would have to create and keep the key of each customer, or have it
    uploaded. That is the opposite of what the standard asks ([seal.md](../spec/seal.md),
-   8: a private key does not leave its holder), and it raises, for the vendor,
-   the question of what loi n° 26-02 calls a trust service
-   ([trust.md](../spec/trust.md), 1).
+   8: a private key does not leave its holder); see also
+   [trust.md](../spec/trust.md), 1.
 3. **Moving data needs no proof.** The same file serves to move a company's
    data from one payroll program to another. Nobody relies on that file as
    evidence, and it had to be sealed all the same.
@@ -149,20 +148,17 @@ The data carried do not change. Two effects:
 
 ## Legal basis
 
-Read in the Journal officiel n° 14 of 18 February 2026 (loi n° 26-02), French
-edition; the application texts were not read.
+Loi n° 26-02, read in the Journal officiel n° 14 of 18 February 2026, French
+edition:
 
-- Art. 2: the electronic seal is created by a legal person, to guarantee the
-  origin and the integrity of data. A segment without a seal bears none: the
-  standard claims nothing for it under this law.
-- Art. 4: an advanced seal is created with data that its creator can use
-  under its control. Sealing afterwards, with a tool the company runs on its
-  own premises, is what lets the key stay there.
-- Art. 2, 14°, art. 33 and art. 104: the methods of creation and management of
-  a seal are a trust service, subject to authorisation when provided in the
-  economic domain. Whether software that only reads and writes the format is
-  outside this, as it creates and manages no seal, is a reading to be
-  confirmed by a jurist. The proposal does not depend on the answer.
+- art. 2: a seal is created by a legal person, to guarantee the origin and the
+  integrity of data. A segment without a seal bears none;
+- art. 4: an advanced seal is created with data that its creator can use under
+  its control. Sealing afterwards, with a tool the company runs itself, is
+  what lets the key stay with it.
+
+The legal context, and the questions the texts read do not settle, are in
+[trust.md](../spec/trust.md), 1. The proposal depends on none of them.
 
 ## Examples and tests
 

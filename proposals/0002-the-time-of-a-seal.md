@@ -55,7 +55,7 @@ the place open to the others.
 ## What is proposed
 
 The texts that prevail are [seal.md](../spec/seal.md) (section 6),
-[trust.md](../spec/trust.md) (1 point 6, 2.1, 3.1, 5.8) and
+[trust.md](../spec/trust.md) (1, 2.1, 3.1, 5.8) and
 [core.md](../spec/core.md) (3.2, 5, 6, 8). In short:
 
 1. **What is witnessed is one seal, by its fingerprint**: SHA-256 over the
@@ -207,29 +207,16 @@ cannot compute anything of them from a fingerprint.
 
 What it does learn is about the **company**: that a given key sealed
 something, and when. Counted over time, that is how often a company seals, and
-for a `.hr` that follows the departures of its employees. This is not personal
-data within the meaning of loi n° 18-07, and it is still not for everyone to
-read. Hence the entry of the log names neither the key nor its holder, and the
+for a `.hr` that follows the departures of its employees. It is about a
+company, not a person, and it is still not for everyone to read. Hence the entry of the log names neither the key nor its holder, and the
 directory is bound not to publish which key a fingerprint was witnessed for
 ([trust.md](../spec/trust.md), 5.8.4).
 
 ## Legal basis
 
-Loi n° 26-02 of 17 February 2026, read in the Journal officiel n° 14 of 18
-February 2026; the application texts were not read.
-
-- Art. 2, 14° counts "the methods of creation and management" of the
-  **electronic timestamp** among trust services.
-- Art. 33 subjects the provision of trust services in the economic domain to
-  an authorisation; art. 104 punishes providing them to the public without
-  one.
-
-A directory that writes the fingerprint of a seal in its log with the time,
-and gives a receipt, attests a time. **Whether that is providing an electronic
-timestamp within the meaning of the law is a reading that this proposal does
-not settle, one way or the other.** It is to be settled by a legal audit
-before the directory witnesses anything in production
-([trust.md](../spec/trust.md), 1, point 6).
+Loi n° 26-02 names the electronic timestamp among trust services (art. 2,
+14°). Whether witnessing a seal is one is question 3 of
+[trust.md](../spec/trust.md), 1, which the texts read do not settle.
 
 The standard does not depend on the answer:
 
@@ -320,6 +307,6 @@ objections, and the committee, once formed, confirms it or reopens it. The
 security review by a person who took no part in the writing is still owed, as
 for proposal 0001.
 
-Two points are held back from production whatever the state of this proposal:
-the legal reading of witnessing (above), and the keys of the directory over
-time ([trust.md](../spec/trust.md), 7).
+Two points stay open whatever the state of this proposal: question 3 of
+[trust.md](../spec/trust.md), 1, and the keys of the directory over time
+([trust.md](../spec/trust.md), 7).

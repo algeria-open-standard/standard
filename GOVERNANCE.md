@@ -71,8 +71,8 @@ judge it mature.
   `Signed-off-by` in each commit, under the Developer Certificate of Origin).
 - Whoever contributes to the specification undertakes not to assert a patent
   against those who implement it, for what their contribution makes necessary.
-  The wording of this undertaking is to be reviewed by a jurist before the
-  committee is formed.
+  The wording of this undertaking is provisional, and is to be reviewed
+  before the committee is formed.
 - The name "Algeria Open Standard" designates this project. An implementation
   may say that it follows it if it passes the examples; it may not say that it
   is approved by the project.

@@ -36,9 +36,9 @@ An unsealed `.invoice` file is a conforming file ([core](../../spec/core.md),
 3.5); the reader says what it is worth.
 
 What this format is **not**: it is not the electronic invoice of a state
-platform, and it does not say that it replaces the paper invoice with its wet
-stamp and signature. Section 10 says what was read on both and what is left to
-the legal audit.
+platform, and its seal does not replace the wet stamp and the signature that
+décret exécutif n° 05-468, art. 4, asks of an invoice, nor anything else a
+text requires on a document. Section 10 says what was read.
 
 ## 2. One file, one document
 
@@ -80,8 +80,8 @@ décret 05-468, art. 6, which defines the "ristourne", a reduction computed over
 a period, so granted after the invoices it concerns; and the code des taxes sur
 le chiffre d'affaires, art. 18, which lets the VAT of operations "résiliées,
 annulées ou qui restent impayées" be set off. The format therefore treats a
-credit note as follows, which is **its own reading**, to be confirmed by the
-legal audit:
+credit note as follows, which is **its own reading**; no text read confirms
+it:
 
 - it is a document of its own, with its own number in the seller's series and
   its own date, sealed by the seller;
@@ -195,7 +195,7 @@ text: no list of units was read.
   chiffres et en lettres"): `inWords` in Latin script, `inWordsAr` in Arabic.
 - **In which language the words are**: the decree does not say. One of the two
   is required, both are allowed. Whether the law on the use of the Arabic
-  language requires the Arabic was not read, and is left to the legal audit.
+  language requires the Arabic was not read.
 
 ### 4.5 Payment
 
@@ -287,7 +287,8 @@ The Algerian numbers (RC, NIS, NIF) are asked of a party whose `country` is
 together and keeps "le cas échéant" for the e-mail only: read literally, the fax
 is a mandatory mention. Many companies no longer have one. The format reports
 its absence and does not refuse the document; whether an invoice without a fax
-number is "non conforme" (loi n° 04-02, art. 34) is left to the legal audit.
+number is "non conforme" (loi n° 04-02, art. 34) is not settled by the texts
+read.
 
 **The NIF.** It is not in the list of décret 05-468, art. 3. Loi n° 04-02, art.
 34, names "leur numéro d'identification fiscale" among the elements whose
@@ -408,7 +409,7 @@ node ../../../impl/js/src/cli.mjs verify ATL-2026-0045-totals-wrong.invoice --tr
 node ../../../impl/js/src/cli.mjs verify ATL-2026-0042.invoice --trust trust.json --firm ../../firm/examples/atlas-conseil-2027-bank-changed.firm
 ```
 
-## 10. The law, what was read and what is left to the legal audit
+## 10. The texts: what was read, and what they leave open
 
 ### 10.1 Electronic invoices
 
@@ -435,21 +436,19 @@ node ../../../impl/js/src/cli.mjs verify ATL-2026-0042.invoice --trust trust.jso
 - **E-commerce.** Loi n° 18-05, art. 20: a sale by electronic communication
   gives rise to an invoice, and the consumer may ask for it on paper.
 
-**Readings left to the legal audit before production**, none of which this
-format asserts:
+**Questions the texts read do not settle.** The first three are also in
+[trust](../../spec/trust.md), 1.
 
 1. Whether a `.invoice` file made by software is an invoice "établie sous la
    forme dématérialisée à travers le recours à un procédé informatique" (art. 10).
 2. Whether sending it to the buyer is a transmission "par voie télématique" in
-   the sense of art. 11, which needs the joint arrêté that was not found.
+   the sense of art. 11, which refers to the joint arrêté that was not found.
 3. Whether, without that arrêté, the wet stamp and the signature of art. 4 are
-   still required, so that a printed copy, stamped and signed, must go with the
-   file (which the part `invoice.documents` can carry as `printed-copy`). **The
-   format does not say that the AOS seal replaces the wet stamp and the
-   signature.**
+   required. A printed copy, stamped and signed, can go with the file
+   (`invoice.documents`, kind `printed-copy`).
 4. Whether the total in words must be given in Arabic.
 5. Whether an invoice without a fax number is "non conforme".
-6. Whether the credit note, as the format defines it (2.3), meets what the tax
+6. Whether the credit note, as the format defines it (2.3), is what the tax
    administration expects.
 
 If the state publishes an electronic-invoice platform or format, `.invoice`

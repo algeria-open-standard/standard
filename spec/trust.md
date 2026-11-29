@@ -1,7 +1,7 @@
 # AOS Trust 0.3
 
-Status: draft. The technical choices are to be validated by the adopters, the
-points of law by a jurist.
+Status: draft. The legal context of seals and of the key directory is in
+section 1.
 
 A valid seal says that a segment was sealed by the holder of a key. This
 document deals with the questions that remain: **whose key is it**, and **was
@@ -17,72 +17,60 @@ The question arises only for a segment that bears a seal. A segment may be
 exchanged without one ([core.md](core.md), 3.5): section 2 says where that
 stands.
 
-## 1. The legal framework
+## 1. Legal context
 
-The text in force is **loi n° 26-02 of 17 February 2026** setting the general
-rules on trust services for electronic transactions and on electronic
-identification (Journal officiel n° 14 of 18 February 2026, page 6). It repeals
-loi n° 15-04 of 1 February 2015 (art. 115). What follows was read in the
-Journal officiel; the application texts were not read. The official editions
-are Arabic and French: the English below is our translation, and the article
-numbers are the reference.
+**The text.** Loi n° 26-02 of 17 February 2026, on trust services for
+electronic transactions and on electronic identification (Journal officiel
+n° 14 of 18 February 2026, page 6), which repeals loi n° 15-04 (art. 115). The
+articles below were read in the Journal officiel; the official editions are
+Arabic and French, and the article numbers are the reference. The application
+texts were not read.
 
-| What the law says | Article |
+| Article | What it covers |
 | --- | --- |
-| The electronic seal is created by a legal person, "to guarantee the origin and the integrity" of the data; the signature, by a natural person | 2 |
-| An **advanced** seal is linked to its creator in a unique way, allows the creator to be identified, makes any modification detectable, and is created with data that the creator "can, with a high level of confidence, use under its control" | 4 |
-| A **qualified** seal rests in addition on a qualified certificate and a qualified creation device | 5 |
-| Only the qualified signature is treated as equal to a handwritten signature | 7 |
-| The qualified seal benefits from a presumption of integrity and of accuracy of origin | 8 |
-| A seal or a signature cannot be deprived of its legal effect nor refused in court on the sole ground that it is electronic or that it does not meet the requirements of the law | 16 |
-| The provision of trust services in the economic domain is subject to an authorisation of the authority, delivered per service, with a specification of obligations | 33 |
-| Providing trust services to the public without authorisation is punished by one to three years of imprisonment and a fine of one to five million dinars | 104 |
+| 2 | Definitions: the electronic seal, of a legal person, and the signature, of a natural person; the seal certificate, which associates the validation data of a seal with its creator (4°); trust services, which include "the methods of creation and management" of the seal and of the electronic timestamp (14°); the trust list (21°) |
+| 4, 5 | The advanced seal: it identifies its creator, makes any modification detectable, and is created with data the creator "can, with a high level of confidence, use under its control". The qualified seal: in addition, a qualified certificate and creation device |
+| 7, 8 | The effects reserved to the qualified signature and the qualified seal |
+| 16 | A seal is not refused as evidence on the sole ground that it is electronic or not qualified |
+| 33 | An authorisation regime for providing trust services in the economic domain |
+| 104 | Sanctions for providing them to the public without authorisation |
 
-The law counts among trust services "the methods of creation and management" of
-the electronic seal and of the electronic timestamp (art. 2, 14°), and calls
-electronic seal certificate the "electronic document that associates the
-validation data of an electronic seal with the creator of the seal and confirms
-its name" (art. 2, 4°).
+**What the standard is.** A file format and a method of verification. A seal
+is made by its holder, with a key the holder creates and keeps. The key
+directory (section 5) publishes public keys and, when asked, records the
+fingerprint of a seal with the time; it receives neither a private key nor a
+file. The standard defines no qualified seal.
 
-### What this imposes on the standard
+**What the design takes from these articles.** A company seals and a natural
+person signs ([seal.md](seal.md), 1). Nobody creates another's key
+([seal.md](seal.md), 8). A seal can carry a certificate chain, `x5c`
+([seal.md](seal.md), 3). Sealing is apart from the format: software that reads
+and writes a format needs no key ([seal.md](seal.md), 2.1). Nothing depends on
+the directory: levels T1, T2 and T4 work without it, and a file verifies
+without a receipt ([seal.md](seal.md), 6).
 
-1. **An AOS seal aims at the advanced level of article 4.** It is admissible as
-   evidence (art. 16). It does not have the presumption of article 8, reserved
-   for the qualified seal.
-2. **The standard must be able to carry a qualified seal.** That is the role of
-   the parameter `x5c` and of the algorithm `ES256` ([seal.md](seal.md), 3): a
-   company that holds a certificate from an authorised provider seals with it,
-   and its seal then has all the force the law gives it.
-3. **The key directory must be placed with respect to this law before it
-   opens.** It creates no key. But it validates companies and publishes the
-   link between each one and its key, which is close to what the law calls a
-   seal certificate. Whether running it requires the authorisation of article
-   33 is a question of law that this document does not settle: it is to be put
-   to a jurist and to the authority. The standard does not depend on the
-   answer: levels T1, T2 and T4 work without a directory.
-4. **Nobody creates another's key.** Article 4 asks that the creator of the
-   seal keep its creation data under its control. A body that made the private
-   keys of companies would have had them in its hands: no seal made with them
-   could prove its origin any more.
-5. **Sealing is apart from the format.** The articles above speak of seals and
-   of signatures. A segment without a seal bears neither: the standard claims
-   nothing for it under these articles, and what such a file is worth as a
-   plain document is not a question this text settles. Software that only
-   reads and writes the format creates and manages no seal; the company seals
-   with its own key, on its own premises ([seal.md](seal.md), 2.1 and 8).
-6. **Witnessing a seal dates it, and the law names the electronic timestamp.**
-   Article 2, 14° counts "the methods of creation and management" of the
-   electronic timestamp among trust services, and article 33 subjects the
-   provision of trust services to an authorisation. When the directory writes
-   the fingerprint of a seal in its log with the time and gives a receipt
-   (5.8), it attests a time. Whether that is providing a timestamp within the
-   meaning of the law, and so whether it requires the authorisation of article
-   33, is a reading that this document does not settle, one way or the other:
-   it is to be settled by a legal audit **before the directory witnesses
-   anything in production**. The standard does not depend on the answer: a
-   file verifies without a receipt (its time is then declared), the place of
-   the evidence is open to the timestamp of an authorised provider
-   ([seal.md](seal.md), 6), and a directory may run without witnessing.
+**Questions the texts read do not settle.**
+
+1. Whether a seal of this standard is an advanced seal (art. 4), and what it
+   is worth as evidence in a given case (art. 8, 16).
+2. Whether keeping a directory that validates companies and publishes the
+   link between each one and its key is providing a trust service (art. 2, 4°
+   and 14°; art. 33).
+3. Whether witnessing a seal (5.8) is providing an electronic timestamp
+   (art. 2, 14°; art. 33).
+4. Whether software that reads and writes a format, a tool with which a
+   holder seals on its own machine, or an online service that seals for its
+   customers, provides a trust service (art. 2, 14°).
+5. What an unsealed file is worth as a document.
+6. What the application texts add.
+7. For an invoice, whether a file is a dematerialised invoice, whether sending
+   it is a telematic transmission, and whether the wet stamp and signature are
+   then required (décret exécutif n° 05-468, art. 4, 10 and 11;
+   [invoice](../formats/invoice/README.md), 10.1, with the questions on the
+   content of an invoice).
+
+Whoever operates a directory, or relies on a seal as evidence, is responsible
+for the legal assessment in their own situation.
 
 ## 2. Four ways of knowing a key
 
@@ -102,7 +90,7 @@ one it reached.
 | **T1** direct | Its holder gave it to the verifier | The origin, for this verifier | none |
 | **T2** domain | Its holder publishes it on a domain name it controls | The origin, tied to that domain | none |
 | **T3** directory | It is entered in the key directory | The origin, tied to a company that the directory validated | the directory |
-| **T4** certificate | It is certified by an authorised trust service provider | The origin, with the force the law gives the certificate | an authorised provider |
+| **T4** certificate | It is certified by an authorised trust service provider | The origin, as the certificate states it | an authorised provider |
 
 T0, T1 and T2 need nobody: they can be used today. T4 depends on what
 authorised providers offer. T3 is the key directory, decided and described in
@@ -186,8 +174,7 @@ written.
 ### 2.3 T4, the certificate of an authorised provider
 
 The seal carries the certificate chain (`x5c`). The verifier validates it up to
-a root of the trust list that the authority publishes (loi n° 26-02, art. 2,
-21°), checks revocation, and matches the holder of the certificate with the
+a root of the trust list (loi n° 26-02, art. 2, 21°), checks revocation, and matches the holder of the certificate with the
 issuer of the segment. The reference implementation carries `x5c` and does not
 validate it yet.
 
@@ -599,7 +586,7 @@ The organisation of the standard has two activities, which it keeps separate:
 | Activity | What it does | What it needs |
 | --- | --- | --- |
 | **The standard** | Writes the specifications, maintains the formats, publishes the tools and the examples | A public repository, a decision process, adopters |
-| **The directory** | Validates the accounts, publishes the keys | A legal person, a published policy (who is validated, how, by whom), a journal of its acts, audits, and the status the law requires, if it requires one (section 1, point 3) |
+| **The directory** | Validates the accounts, publishes the keys, witnesses seals | A legal person, a published policy (who is validated, how, by whom), a journal of its acts, and independent reviews of how it is run (legal context: section 1) |
 
 Publishing a specification commits only its text. Running the directory commits
 towards all those who rely on it: that is why its policy and its reports are
@@ -608,14 +595,10 @@ formats.
 
 ## 7. What remains open
 
-- The standing of the directory under loi n° 26-02 (section 1, point 3).
+- The questions of section 1.
 - The protocol of the directory: deposit, challenge, replacement, revocation,
   snapshot.
-- The application texts of loi n° 26-02, not read.
 - The protocol of publication on a domain (2.2).
-- The standing of witnessing under loi n° 26-02, which names the electronic
-  timestamp (section 1, point 6): to be settled by a legal audit before
-  production.
 - The validation of `x5c` (2.3).
 - Other proofs of time than the receipt of a directory: the timestamp token of
   RFC 3161, of an authorised provider.
